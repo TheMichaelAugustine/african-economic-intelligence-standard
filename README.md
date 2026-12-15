@@ -1,8 +1,8 @@
-# Open Economic Reading Standard
+# African Economic Intelligence Standard
 
-An open standard, with reference code, for turning economic conditions into plain readings that a small operator can trust and anyone can check.
+An open standard, with reference code, for how economic intelligence is made, explained and checked for small operators in Africa. It says what evidence a statement about the economy needs, how it is written so an operator can read it, and how anyone can test that it earned its confidence.
 
-**Status: v0.1, an early draft.** The specifications are written and the reference code runs, but every threshold is an initial value that still has to be tested. Nothing here is final.
+**Status: v0.2, an early draft.** The specifications are written and the reference code runs, but every threshold is an initial value that still has to be tested. Nothing here is final.
 
 ## The problem
 
@@ -16,7 +16,7 @@ Economic intelligence reads three realities together:
 2. **The operator's position in the economy around them**: the same income, margin and stock, measured against prices, the exchange rate and the cost of money.
 3. **The economy itself**, moving for everyone.
 
-Most systems hold only the first. This standard defines how to bring the three together, and the rules a reading must meet before it reaches an operator.
+Most systems hold only the first. This standard defines how to bring the three together, and the rules an intelligence record must meet before it reaches an operator.
 
 ## What is in this repository
 
@@ -25,20 +25,37 @@ Most systems hold only the first. This standard defines how to bring the three t
 | [`docs/`](docs) | The standard, written in plain language | CC BY 4.0 |
 | [`spec/primitives.json`](spec/primitives.json) | The register of twelve economic primitives, with freshness limits | CC BY 4.0 |
 | [`spec/stressors.json`](spec/stressors.json) | The eight stressors, their paths and the trigger rule | CC BY 4.0 |
-| [`spec/reading-record.schema.json`](spec/reading-record.schema.json) | The JSON Schema for a reading record | Apache 2.0 |
-| [`src/econreading/`](src/econreading) | The reference engine and audit checker, in Python with no dependencies | Apache 2.0 |
-| [`examples/`](examples) | Sample readings, one that passes and one that fails each rule | Apache 2.0 |
+| [`spec/intelligence-record.schema.json`](spec/intelligence-record.schema.json) | The JSON Schema for an intelligence record | Apache 2.0 |
+| [`spec/countries/`](spec/countries) | One profile per country. Nigeria is the first | CC BY 4.0 |
+| [`src/aeis/`](src/aeis) | The reference engine and audit checker, in Python with no dependencies | Apache 2.0 |
+| [`examples/`](examples) | Sample records, some that pass and one that fails each rule | Apache 2.0 |
 | [`tests/`](tests) | Tests for the engine and the checker | Apache 2.0 |
 
 ## The rules, in short
 
-- **Deterministic first.** A reading is computed from named conditions and the operator's own records. It can be traced to its evidence.
+- **Deterministic first.** Every record is computed from named conditions and the operator's own records. It can be traced to its evidence.
 - **Own history first.** Operators are compared with themselves before anyone else.
-- **A cause only when a rule is met.** A stressor is asserted only when at least two links on its path moved beyond their threshold, in the same window and in order. Otherwise the reading says two things moved together and names no cause.
-- **Stale means paused.** Every outside reading carries its date and a freshness limit. A reading that has aged past its limit is paused, not shown as current.
+- **A cause only when a rule is met.** A stressor is asserted only when at least two links on its path moved beyond their threshold, in the same window and in order. Otherwise the record says two things moved together and names no cause.
+- **Stale means paused.** Every outside reading carries its date and a freshness limit. A record that has aged past its limit is paused, not shown as current.
 - **Truth across time.** A nominal figure is shown with what it is worth in today's prices.
-- **Describe, never advise or predict.** Readings say what is happening and what it means. They do not tell the operator what to do, and v0.1 makes no predictions.
+- **Describe, never advise or predict.** Records say what is happening and what it means. They do not tell the operator what to do, and v0.2 makes no predictions.
 - **Plain language.** Three parts, five sentences at most.
+
+## Africa first, one country at a time
+
+The standard has a profile for each country. A [country profile](docs/06-country-profiles.md) says how the twelve primitives apply there: the geography, the publication cadence and the type of source each needs. Nigeria is the first profile. Anyone can add another by pull request.
+
+## Personal and business economies
+
+Operators often run both. A record names its economy, and a record in one economy does not draw on the other unless the operator has authorised it. See [personal and business economies](docs/07-two-economies.md).
+
+## Conformance
+
+A builder can claim Level 1 (Structured), Level 2 (Verified) or Level 3 (Audited). The tool confirms the first two. See [conformance](docs/08-conformance.md).
+
+```bash
+aeis conformance examples/activity_ok.json examples/contextual_prices_ok.json --today 2026-12-10 --minimum 2
+```
 
 ## Try the audit checker
 
@@ -46,14 +63,14 @@ You need Python 3.9 or later. There are no other dependencies.
 
 ```bash
 git clone <this repository's URL>
-cd open-economic-reading-standard
+cd african-economic-intelligence-standard
 pip install -e .
 
-# a reading that follows the standard
-econreading audit examples/contextual_prices_ok.json --today 2026-12-10
+# a record that follows the standard
+aeis audit examples/contextual_prices_ok.json --today 2026-12-10
 
-# a reading that breaks it
-econreading audit examples/fails_stale_and_cause.json --today 2026-12-10
+# a record that breaks it
+aeis audit examples/fails_stale_and_cause.json --today 2026-12-10
 ```
 
 The second command reports a stale source that was not paused, a cause named without a triggered stressor, and a missing comparator, plus warnings for advice, prediction and a missing real figure. It exits with a non-zero code, so it can run in a build pipeline.
@@ -62,7 +79,7 @@ Run the tests with `python -m unittest discover -s tests`.
 
 ## Use it in your own product
 
-You can adopt the standard without using this code. Write each reading to the [record schema](spec/reading-record.schema.json), apply the [trigger rule](docs/03-stressors.md), and run `econreading audit` on your output in testing. The example figures in this repository are invented. The primitives register lists limits, not data sources: choosing and licensing sources is up to each adopter.
+You can adopt the standard without using this code. Write each record to the [record schema](spec/intelligence-record.schema.json), apply the [trigger rule](docs/03-stressors.md), and run `aeis audit` on your output in testing. The example figures in this repository are invented. The primitives register lists limits, not data sources: choosing and licensing sources is up to each adopter.
 
 ## Disclosure
 

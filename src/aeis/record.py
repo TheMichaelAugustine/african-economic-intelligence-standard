@@ -1,4 +1,4 @@
-"""Reading records: structure checks and the sentence count for the card standard."""
+"""Intelligence records: structure checks and the sentence count for the card standard."""
 
 import re
 from datetime import date
@@ -8,8 +8,9 @@ from .register import primitive_ids, load_stressors
 KINDS = ("activity", "contextual", "external")
 CONFIDENCE = ("high", "medium", "low")
 STATUS = ("current", "paused")
+ECONOMIES = ("personal", "business")
 COMPARATORS = ("own_usual", "outside_reading", "previous_period", "none")
-REQUIRED = ("reading_id", "kind", "primary", "context", "primitives",
+REQUIRED = ("record_id", "kind", "primary", "context", "primitives",
             "comparator", "as_of", "confidence", "status")
 MAX_SENTENCES = 5
 
@@ -73,6 +74,14 @@ def structure_errors(record: dict) -> list:
         ids = {s["id"] for s in load_stressors()["stressors"]}
         if stressor.get("id") not in ids:
             errors.append(f"Unknown stressor '{stressor.get('id')}'.")
+    if "country" in record and not re.fullmatch(r"[A-Z]{2}", str(record["country"])):
+        errors.append("country must be a two-letter ISO 3166-1 code in capitals.")
+    if "economy" in record and record["economy"] not in ECONOMIES:
+        errors.append(f"economy must be one of {', '.join(ECONOMIES)}.")
+    if "cross_economy" in record:
+        cross = record["cross_economy"]
+        if not isinstance(cross, dict) or not isinstance(cross.get("authorised"), bool):
+            errors.append("cross_economy must state authorised as true or false.")
     if record["kind"] in ("contextual", "external") and not record["primitives"]:
         errors.append("A contextual or external reading must name at least one primitive.")
     return errors

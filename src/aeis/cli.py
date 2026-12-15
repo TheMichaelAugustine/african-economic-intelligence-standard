@@ -1,4 +1,4 @@
-"""Command line: econreading audit PATH... | econreading real-value ..."""
+"""Command line: aeis audit PATH... | aeis real-value ..."""
 
 import argparse
 import json
@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from .audit import audit, has_errors
+from .conformance import level_for
 from .stressors import real_value
 
 
@@ -31,17 +32,32 @@ def cmd_audit(args) -> int:
         for record in _load(path):
             findings = audit(record, today)
             failed = failed or has_errors(findings)
-            report.append({"file": str(path), "reading_id": record.get("reading_id"),
+            report.append({"file": str(path), "record_id": record.get("record_id"),
                            "findings": [f.as_dict() for f in findings]})
     if args.json:
         print(json.dumps(report, indent=2))
     else:
         for item in report:
             if not item["findings"]:
-                print(f"{item['file']}: {item['reading_id']}: ok")
+                print(f"{item['file']}: {item['record_id']}: ok")
             for f in item["findings"]:
-                print(f"{item['file']}: {item['reading_id']}: {f['level'].upper()} {f['code']} {f['message']}")
+                print(f"{item['file']}: {item['record_id']}: {f['level'].upper()} {f['code']} {f['message']}")
     return 1 if failed else 0
+
+
+def cmd_conformance(args) -> int:
+    today = date.fromisoformat(args.today) if args.today else date.today()
+    records, findings = [], []
+    for path in _files(args.paths):
+        for record in _load(path):
+            records.append(record)
+            findings.append(audit(record, today))
+    result = level_for(records, findings)
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(f"Level {result['level']}: {result['name']}. {result['reason']}")
+    return 0 if result["level"] >= args.minimum else 1
 
 
 def cmd_real_value(args) -> int:
@@ -50,13 +66,19 @@ def cmd_real_value(args) -> int:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="econreading", description="Open Economic Reading Standard tools")
+    parser = argparse.ArgumentParser(prog="aeis", description="African Economic Intelligence Standard tools")
     sub = parser.add_subparsers(dest="command", required=True)
-    a = sub.add_parser("audit", help="test reading records against the standard")
-    a.add_argument("paths", nargs="+", help="JSON files or folders of reading records")
+    a = sub.add_parser("audit", help="test intelligence records against the standard")
+    a.add_argument("paths", nargs="+", help="JSON files or folders of intelligence records")
     a.add_argument("--today", help="the day to test freshness on, YYYY-MM-DD (default: today)")
     a.add_argument("--json", action="store_true", help="print findings as JSON")
     a.set_defaults(func=cmd_audit)
+    c = sub.add_parser("conformance", help="the conformance level these records reach")
+    c.add_argument("paths", nargs="+", help="JSON files or folders of intelligence records")
+    c.add_argument("--today", help="the day to test freshness on, YYYY-MM-DD (default: today)")
+    c.add_argument("--minimum", type=int, default=1, choices=[0, 1, 2], help="exit non-zero below this level")
+    c.add_argument("--json", action="store_true", help="print the result as JSON")
+    c.set_defaults(func=cmd_conformance)
     r = sub.add_parser("real-value", help="what an amount held now buys, in earlier prices")
     r.add_argument("--nominal", type=float, required=True)
     r.add_argument("--index-then", type=float, required=True)

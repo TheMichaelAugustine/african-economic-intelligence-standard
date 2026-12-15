@@ -37,7 +37,7 @@ A cause may be named in a reading only when the trigger rule is met. Otherwise t
 
 | Rule met | What the reading may say |
 | --- | --- |
-| Yes | "Your spending rose because food prices rose." The reading records the stressor and the links that moved |
+| Yes | "Your spending rose because food prices rose." The intelligence records the stressor and the links that moved |
 | No | "Your spending rose while food prices rose. The data does not show how much of one explains the other." |
 
 ## Worked example
@@ -52,4 +52,4 @@ A business sees these moves in November, with the links in path order:
 
 Two links moved, 9 days apart, in path order. The rule is met, and a Price shock may be asserted. Had only prices moved, or had input cost moved before prices, the rule would not be met and the reading would state co-movement only.
 
-The reference engine implements this in [`stressors.py`](../src/econreading/stressors.py).
+The reference engine implements this in [`stressors.py`](../src/aeis/stressors.py).

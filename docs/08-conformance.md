@@ -1,0 +1,36 @@
+# 8. Conformance
+
+A fintech, cooperative, NGO or researcher can claim that its output follows the standard. This page says what that claim means.
+
+## Three levels
+
+| Level | Name | What it means | Who checks it |
+| --- | --- | --- | --- |
+| 1 | Structured | Every record is complete and valid, and keeps to the five-sentence limit | The audit tool |
+| 2 | Verified | No record breaks a rule of the standard, and every record names a country that has a profile | The audit tool |
+| 3 | Audited | Level 2, plus a named outside reviewer who has tested a sample and published the result | A person, not the tool |
+
+The reference tool can confirm Levels 1 and 2. It cannot confirm Level 3. It says so.
+
+## What is tested
+
+- Level 1 passes when no record has error E001 (missing or invalid field) or E005 (more than five sentences).
+- Level 2 passes when no record has any error, and every record's `country` has a profile in the specification.
+- Warnings do not block a level. They are listed so that a person can look.
+
+## Running it
+
+```bash
+aeis conformance examples/ --today 2026-12-10
+aeis conformance my-records/ --minimum 2
+```
+
+The second command exits with a non-zero code when the records fall below Level 2, so it can run in a build.
+
+## Making a claim
+
+A claim names the version of the standard and the level, for example: "Follows the African Economic Intelligence Standard v0.2, Level 2, tested on 2026-12-10 against the sample published at this link." A claim without a published sample is not a Level 2 claim.
+
+## What conformance does not mean
+
+It does not mean the figures are right. It means the output follows the standard's rules about evidence, comparison, freshness, causes and language. Whether a data source is accurate is the adopter's responsibility.

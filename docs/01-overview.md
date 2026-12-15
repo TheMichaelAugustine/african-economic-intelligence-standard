@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This standard defines how an economic condition becomes a reading for a small operator, and the rules that reading must meet. It exists so that an operator, a builder or a regulator can check whether an explanation of the economy has earned its confidence.
+This standard defines how an economic condition becomes intelligence for a small operator in Africa, and the rules that intelligence must meet. It exists so that an operator, a builder or a regulator can check whether an explanation of the economy has earned its confidence.
 
 ## The three realities
 
@@ -12,7 +12,7 @@ This standard defines how an economic condition becomes a reading for a small op
 | Position in the economy | What is the economy doing to me? | An outside reading, applied to the operator's own figures |
 | The economy itself | What is the economy doing? | An outside reading |
 
-In a reading record these are the three values of `kind`: `activity`, `contextual` and `external`.
+In an intelligence record these are the three values of `kind`: `activity`, `contextual` and `external`.
 
 An activity reading needs no outside condition. A contextual reading uses an outside condition because the economy is the reason the reading matters to this operator. An external reading is about the economy itself and speaks to every operator in the same terms.
 
@@ -23,13 +23,13 @@ An activity reading needs no outside condition. A contextual reading uses an out
 3. **A cause only when a rule is met.** See [stressors](03-stressors.md).
 4. **Freshness is part of the truth.** Every outside reading carries its date and a limit. A reading past its limit is paused. See [primitives](02-primitives.md).
 5. **Money across time.** A figure that has not moved can still buy less. Show the nominal figure with what it is worth in today's prices.
-6. **Describe, do not advise or predict.** The standard covers what is happening and what it means for this operator. It does not tell an operator what to do, and v0.1 does not forecast.
+6. **Describe, do not advise or predict.** The standard covers what is happening and what it means for this operator. It does not tell an operator what to do, and v0.2 does not forecast.
 7. **Plain language.** See [the plain-language standard](05-plain-language-standard.md).
 8. **Behaviour, not character.** A reading describes what happened. It does not judge the person. An anomaly is a deviation, not a verdict.
 
 ## Scope
 
-In scope for v0.1: the primitive register, the stressor rules, the reading record, the plain-language standard, a reference engine and an audit checker.
+In scope for v0.2: the primitive register, the stressor rules, the intelligence record, the plain-language standard, country profiles, the personal and business economy boundary, conformance levels, a reference engine and an audit checker.
 
 Out of scope: choosing or licensing data sources, forecasting, recommendations, and any product features beyond the reading itself.
 

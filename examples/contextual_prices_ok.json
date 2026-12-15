@@ -1,17 +1,34 @@
 {
-  "reading_id": "example-contextual-food-prices",
+  "record_id": "example-contextual-food-prices",
   "illustrative": true,
   "kind": "contextual",
   "primary": "Your food spending in November was ₦48,200, which is 12% above your usual month.",
   "context": "Over the same period the price of food in your state rose 3%, so the same basket costs more.",
   "note": "Your spending rose faster than prices did.",
   "primitives": [
-    {"primitive": "prices", "as_of": "2026-11-30", "stale_after": "2027-01-19", "value": 3.0, "unit": "percent"}
+    {
+      "primitive": "prices",
+      "as_of": "2026-11-30",
+      "stale_after": "2027-01-19",
+      "value": 3.0,
+      "unit": "percent"
+    }
   ],
-  "comparator": {"type": "own_usual", "description": "Your average monthly food spending over the previous six months", "period": "6 months"},
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your average monthly food spending over the previous six months",
+    "period": "6 months"
+  },
   "as_of": "2026-12-05",
   "confidence": "medium",
   "stressor": null,
-  "figures": {"nominal": 48200, "real": 46796, "currency": "NGN", "basis": "Food prices in your state, November 2026"},
-  "status": "current"
+  "figures": {
+    "nominal": 48200,
+    "real": 46796,
+    "currency": "NGN",
+    "basis": "Food prices in your state, November 2026"
+  },
+  "status": "current",
+  "country": "NG",
+  "economy": "personal"
 }

@@ -1,6 +1,6 @@
 """The audit checker.
 
-Tests a reading record against the standard and returns findings. An error means the
+Tests an intelligence record against the standard and returns findings. An error means the
 reading breaks a rule of the standard. A warning means it probably does and needs a human look.
 """
 
@@ -10,7 +10,7 @@ from datetime import date
 from typing import List
 
 from .record import MAX_SENTENCES, card_sentence_count, parse_date, structure_errors
-from .register import is_stale
+from .register import country_codes, is_stale
 
 CAUSAL = re.compile(
     r"\b(because|caused by|due to|as a result of|driven by|owing to|thanks to|results? from|led to|the reason)\b",
@@ -81,11 +81,23 @@ def audit(record: dict, today: date) -> List[Finding]:
         findings.append(Finding("error", "E005",
             f"The reading runs {count} sentences. The limit is {MAX_SENTENCES}."))
 
+    # E008: a record that draws on both economies needs the operator's authorisation.
+    cross = record.get("cross_economy")
+    if cross and cross.get("authorised") is not True:
+        findings.append(Finding("error", "E008",
+            "The record draws on both economies without the operator's authorisation."))
+
+    # W005: the country has no profile in this release.
+    country = record.get("country")
+    if country and country not in country_codes():
+        findings.append(Finding("warning", "W005",
+            f"There is no country profile for '{country}'. Add one before claiming conformance."))
+
     # W001 and W002: advice, prediction, nominal figures without a real figure.
     if ADVICE.search(text):
         findings.append(Finding("warning", "W001", "The text may give advice. Describe, do not advise."))
     if PREDICTION.search(text):
-        findings.append(Finding("warning", "W004", "The text may predict. Predictions are out of scope in v0.1."))
+        findings.append(Finding("warning", "W004", "The text may predict. Predictions are out of scope in v0.2."))
     figures = record.get("figures")
     linked = PRICE_LINKED & {item["primitive"] for item in record["primitives"]}
     if figures and linked and "real" not in figures:

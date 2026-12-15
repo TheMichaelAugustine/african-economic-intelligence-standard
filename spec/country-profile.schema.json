@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Country profile (v0.2 draft)",
+  "type": "object",
+  "required": ["country", "name", "version", "status", "currency", "primitives", "not_yet_specified"],
+  "additionalProperties": false,
+  "properties": {
+    "country": {"type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2 code."},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string"},
+    "status": {"enum": ["draft", "reviewed", "stable"]},
+    "currency": {
+      "type": "object",
+      "required": ["code"],
+      "additionalProperties": false,
+      "properties": {"code": {"type": "string", "pattern": "^[A-Z]{3}$"}, "symbol": {"type": "string"}}
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "specified": {"type": "array", "items": {"type": "string"}},
+        "planned": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "primitives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "geography", "cadence", "source_types"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "variants": {"type": "array", "items": {"type": "string"}},
+          "geography": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "cadence": {"type": "string", "minLength": 1},
+          "source_types": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "not_yet_specified": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  }
+}

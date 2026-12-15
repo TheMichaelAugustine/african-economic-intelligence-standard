@@ -1,0 +1,34 @@
+{
+  "country": "NG",
+  "name": "Nigeria",
+  "version": "0.2.0",
+  "status": "draft",
+  "currency": {"code": "NGN", "symbol": "₦"},
+  "languages": {"specified": ["en"], "planned": ["pcm", "yo", "ha", "ig"]},
+  "primitives": [
+    {
+      "id": "prices",
+      "geography": ["national", "state"],
+      "cadence": "Monthly, on each release of the national consumer price statistics.",
+      "source_types": ["National statistics office consumer price release"],
+      "notes": "Applied to the operator's own basket where the operator has one."
+    },
+    {
+      "id": "fx",
+      "variants": ["official", "parallel"],
+      "geography": ["national"],
+      "cadence": "Official rate daily. Parallel rate checked hourly and cached.",
+      "source_types": ["Central bank published official rate", "Observed parallel-market quotations"],
+      "notes": "Both rates are shown when they differ, each with its own date."
+    },
+    {
+      "id": "rates",
+      "geography": ["national"],
+      "cadence": "On each announcement, checked at least every 3 days.",
+      "source_types": ["Central bank policy rate announcement", "Published bank lending and deposit rates"],
+      "notes": "A policy rate stays current until a newer announcement replaces it."
+    }
+  ],
+  "not_yet_specified": ["rent", "fuel", "supply", "wages", "markets", "demand", "peers", "policy", "infrastructure"],
+  "notes": "The profile lists source types, not named providers. Choosing and licensing sources is up to each adopter."
+}

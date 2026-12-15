@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "econreading"
-version = "0.1.0"
-description = "Reference engine and audit checker for the Open Economic Reading Standard"
+name = "aeis"
+version = "0.2.0"
+description = "Reference engine and audit checker for the African Economic Intelligence Standard"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
@@ -13,7 +13,7 @@ authors = [{ name = "Michael Augustine" }]
 dependencies = []
 
 [project.scripts]
-econreading = "econreading.cli:main"
+aeis = "aeis.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

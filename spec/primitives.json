@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "note": "Stale-after limits are the initial values. They are proposals to be tested and revised, not settled constants. A null day count means the reading stays current until a newer notice replaces it.",
   "primitives": [

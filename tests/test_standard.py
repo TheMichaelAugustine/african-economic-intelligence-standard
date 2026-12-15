@@ -3,11 +3,13 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from econreading.audit import audit, has_errors
-from econreading.cli import main
-from econreading.record import count_sentences, structure_errors
-from econreading.register import is_stale, load_primitives, load_stressors, stale_after_days
-from econreading.stressors import (beyond_normal, beyond_range, evaluate_path, get_path,
+from aeis.audit import audit, has_errors
+from aeis.cli import main
+from aeis.record import count_sentences, structure_errors
+from aeis.conformance import level_for
+from aeis.register import (country_codes, country_profile_errors, is_stale, load_country, load_primitives,
+                           load_stressors, stale_after_days)
+from aeis.stressors import (beyond_normal, beyond_range, evaluate_path, get_path,
                                    real_value)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,6 +139,86 @@ class AuditTests(unittest.TestCase):
         self.assertIn("E005", self.codes(record))
 
 
+class CountryTests(unittest.TestCase):
+    def test_nigeria_profile_loads(self):
+        self.assertIn("NG", country_codes())
+        profile = load_country("NG")
+        self.assertEqual(profile["currency"]["code"], "NGN")
+
+    def test_nigeria_profile_is_consistent(self):
+        self.assertEqual(country_profile_errors(load_country("NG")), [])
+
+    def test_profile_limits_match_the_register(self):
+        profile = load_country("NG")
+        ids = {item["id"] for item in profile["primitives"]}
+        self.assertEqual(ids, {"prices", "fx", "rates"})
+        self.assertEqual(len(ids) + len(profile["not_yet_specified"]), 12)
+
+    def test_inconsistent_profile_is_caught(self):
+        profile = load_country("NG")
+        profile["not_yet_specified"].remove("rent")
+        self.assertTrue(country_profile_errors(profile))
+
+    def test_unknown_country(self):
+        with self.assertRaises(KeyError):
+            load_country("ZZ")
+
+    def test_unknown_country_is_a_warning(self):
+        record = example("contextual_prices_ok.json")
+        record["country"] = "ZZ"
+        self.assertIn("W005", {f.code for f in audit(record, TODAY)})
+
+
+class EconomyTests(unittest.TestCase):
+    def test_unauthorised_cross_economy_is_an_error(self):
+        findings = audit(example("cross_economy_unauthorised.json"), TODAY)
+        self.assertIn("E008", {f.code for f in findings})
+
+    def test_authorised_cross_economy_passes(self):
+        record = example("cross_economy_unauthorised.json")
+        record["cross_economy"]["authorised"] = True
+        self.assertNotIn("E008", {f.code for f in audit(record, TODAY)})
+
+    def test_bad_economy_value(self):
+        record = example("activity_ok.json")
+        record["economy"] = "household"
+        self.assertTrue(structure_errors(record))
+
+
+class ConformanceTests(unittest.TestCase):
+    def level(self, *names):
+        records = [example(n) for n in names]
+        return level_for(records, [audit(r, TODAY) for r in records])["level"]
+
+    def test_good_examples_reach_level_two(self):
+        self.assertEqual(self.level("activity_ok.json", "contextual_prices_ok.json"), 2)
+
+    def test_a_rule_break_stays_at_level_one(self):
+        self.assertEqual(self.level("activity_ok.json", "fails_stale_and_cause.json"), 1)
+
+    def test_cross_economy_break_stays_at_level_one(self):
+        self.assertEqual(self.level("cross_economy_unauthorised.json"), 1)
+
+    def test_no_country_stays_at_level_one(self):
+        record = example("activity_ok.json")
+        del record["country"]
+        self.assertEqual(level_for([record], [audit(record, TODAY)])["level"], 1)
+
+    def test_malformed_record_is_level_zero(self):
+        record = example("activity_ok.json")
+        del record["comparator"]
+        self.assertEqual(level_for([record], [audit(record, TODAY)])["level"], 0)
+
+    def test_empty_set_is_level_zero(self):
+        self.assertEqual(level_for([], [])["level"], 0)
+
+    def test_cli_minimum(self):
+        good = str(ROOT / "examples" / "activity_ok.json")
+        bad = str(ROOT / "examples" / "fails_stale_and_cause.json")
+        self.assertEqual(main(["conformance", good, "--today", "2026-12-10", "--minimum", "2"]), 0)
+        self.assertEqual(main(["conformance", bad, "--today", "2026-12-10", "--minimum", "2"]), 1)
+
+
 class CliTests(unittest.TestCase):
     def test_exit_codes(self):
         self.assertEqual(main(["audit", str(ROOT / "examples" / "activity_ok.json"), "--today", "2026-12-10"]), 0)
@@ -149,9 +231,19 @@ class SchemaTests(unittest.TestCase):
             import jsonschema
         except ImportError:
             self.skipTest("jsonschema not installed")
-        schema = json.loads((ROOT / "spec" / "reading-record.schema.json").read_text(encoding="utf-8"))
-        for name in ("activity_ok.json", "contextual_prices_ok.json", "fails_stale_and_cause.json"):
+        schema = json.loads((ROOT / "spec" / "intelligence-record.schema.json").read_text(encoding="utf-8"))
+        for name in ("activity_ok.json", "contextual_prices_ok.json", "fails_stale_and_cause.json",
+                     "cross_economy_unauthorised.json"):
             jsonschema.validate(example(name), schema)
+
+    def test_country_profiles_match_schema(self):
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema not installed")
+        schema = json.loads((ROOT / "spec" / "country-profile.schema.json").read_text(encoding="utf-8"))
+        for code in country_codes():
+            jsonschema.validate(load_country(code), schema)
 
 
 if __name__ == "__main__":

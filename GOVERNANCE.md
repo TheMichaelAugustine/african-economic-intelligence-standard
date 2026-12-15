@@ -1,6 +1,6 @@
 # Governance
 
-This is a v0.1 proposal. The maintainer will confirm these rules in writing before v1.0.
+This is a v0.2 proposal. The maintainer will confirm these rules in writing before v1.0.
 
 ## Maintainer
 

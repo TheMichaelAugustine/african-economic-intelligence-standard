@@ -1,10 +1,10 @@
-# 4. The reading record
+# 4. The intelligence record
 
-Every reading is written to one record. The schema is [`spec/reading-record.schema.json`](../spec/reading-record.schema.json).
+Every piece of economic intelligence is written to one record. The schema is [`spec/intelligence-record.schema.json`](../spec/intelligence-record.schema.json).
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `reading_id` | Yes | A unique identifier |
+| `record_id` | Yes | A unique identifier |
 | `kind` | Yes | `activity`, `contextual` or `external` |
 | `primary` | Yes | The reading |
 | `context` | Yes | The reading set against the operator's usual or a named outside reading |
@@ -16,6 +16,9 @@ Every reading is written to one record. The schema is [`spec/reading-record.sche
 | `stressor` | No | The stressor, whether its rule was met, and the links that moved |
 | `figures` | No | `nominal` and `real` amounts with the currency and the basis |
 | `status` | Yes | `current` or `paused` |
+| `country` | No | The two-letter code of the country whose [profile](06-country-profiles.md) applies. Required for Level 2 |
+| `economy` | No | `personal` or `business`. See [personal and business economies](07-two-economies.md) |
+| `cross_economy` | No | Present only when the record draws on both economies. `authorised` must be `true` |
 | `illustrative` | No | True when the figures are invented for documentation |
 
 ## Rules
@@ -27,4 +30,6 @@ Every reading is written to one record. The schema is [`spec/reading-record.sche
 5. A nominal figure that depends on prices or the exchange rate is shown with its real figure.
 6. The three text parts together run five sentences at most.
 
-The audit checker tests rules 2 to 6. See [examples](../examples).
+7. A record that draws on both economies carries `cross_economy` with `authorised` set to `true`.
+
+The audit checker tests rules 2 to 7. See [examples](../examples).

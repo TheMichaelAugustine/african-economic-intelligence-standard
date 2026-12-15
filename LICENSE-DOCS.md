@@ -6,6 +6,6 @@ You may share and adapt the material for any purpose, including commercial use, 
 
 The full licence text is at https://creativecommons.org/licenses/by/4.0/legalcode
 
-Suggested credit: "Open Economic Reading Standard, by Michael Augustine and contributors, CC BY 4.0."
+Suggested credit: "African Economic Intelligence Standard, by Michael Augustine and contributors, CC BY 4.0."
 
-The code in `src/`, `tests/`, `examples/` and the schema `spec/reading-record.schema.json` are licensed under Apache License 2.0. See [LICENSE](LICENSE).
+The code in `src/`, `tests/`, `examples/` and the schema `spec/intelligence-record.schema.json` are licensed under Apache License 2.0. See [LICENSE](LICENSE).
