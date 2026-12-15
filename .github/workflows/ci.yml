@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e . jsonschema
+      - run: python -m unittest discover -s tests -v
+      - name: The good examples pass the audit
+        run: econreading audit examples/activity_ok.json examples/contextual_prices_ok.json --today 2026-12-10
+      - name: The bad example is caught
+        run: |
+          if econreading audit examples/fails_stale_and_cause.json --today 2026-12-10; then
+            echo "The bad example should fail the audit"; exit 1
+          fi

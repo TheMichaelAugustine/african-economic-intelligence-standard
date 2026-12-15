@@ -1,0 +1,17 @@
+{
+  "reading_id": "example-fails-stale-and-cause",
+  "illustrative": true,
+  "kind": "contextual",
+  "primary": "Your costs rose 9% because prices went up.",
+  "context": "Prices will keep rising, so you should buy stock now.",
+  "note": "Your margin is under pressure.",
+  "primitives": [
+    {"primitive": "prices", "as_of": "2026-08-01", "stale_after": "2026-09-20"}
+  ],
+  "comparator": {"type": "none", "description": ""},
+  "as_of": "2026-12-05",
+  "confidence": "high",
+  "stressor": null,
+  "figures": {"nominal": 120000, "currency": "NGN"},
+  "status": "current"
+}

@@ -1,0 +1,194 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "note": "Credit squeeze is carried by Rate move. Thresholds and windows below are initial values, to be tested.",
+  "trigger_rule": {
+    "min_links_moved": 2,
+    "same_window": true,
+    "order_must_fit_path": true,
+    "default_window_days": 30,
+    "initial_threshold": "The outside primitive has moved beyond its own 12-month range, and the operator's own figure has moved beyond its normal range for the same window."
+  },
+  "stressors": [
+    {
+      "id": "price_shock",
+      "name": "Price shock",
+      "signalled_by": [
+        "prices",
+        "fuel",
+        "rent"
+      ],
+      "paths": {
+        "personal": [
+          "prices",
+          "real income",
+          "spending that cannot move",
+          "cash pressure",
+          "savings drawn down"
+        ],
+        "business": [
+          "prices",
+          "input cost",
+          "margin",
+          "price resistance",
+          "demand"
+        ]
+      }
+    },
+    {
+      "id": "rate_move",
+      "name": "Rate move",
+      "signalled_by": [
+        "rates"
+      ],
+      "paths": {
+        "personal": [
+          "rates",
+          "cost of borrowing",
+          "repayments",
+          "cash left",
+          "return on savings"
+        ],
+        "business": [
+          "rates",
+          "borrowing cost",
+          "working capital",
+          "stock held",
+          "growth capacity"
+        ]
+      }
+    },
+    {
+      "id": "currency_move",
+      "name": "Currency move",
+      "signalled_by": [
+        "fx"
+      ],
+      "paths": {
+        "personal": [
+          "local currency",
+          "imported prices",
+          "cost of living"
+        ],
+        "business": [
+          "local currency",
+          "import cost",
+          "replacement cost",
+          "margin",
+          "collections",
+          "cash"
+        ]
+      }
+    },
+    {
+      "id": "demand_shift",
+      "name": "Demand shift",
+      "signalled_by": [
+        "demand",
+        "wages",
+        "prices"
+      ],
+      "paths": {
+        "personal": [
+          "sector demand",
+          "sources income rests on",
+          "income",
+          "cover"
+        ],
+        "business": [
+          "customers' means",
+          "order size",
+          "revenue",
+          "capacity"
+        ]
+      }
+    },
+    {
+      "id": "supply_constraint",
+      "name": "Supply constraint",
+      "signalled_by": [
+        "supply",
+        "fuel"
+      ],
+      "paths": {
+        "personal": [
+          "availability of essentials",
+          "prices paid",
+          "trading down"
+        ],
+        "business": [
+          "lead times",
+          "empty shelves",
+          "lost sales",
+          "lost customers"
+        ]
+      }
+    },
+    {
+      "id": "seasonality",
+      "name": "Seasonality",
+      "signalled_by": [
+        "prices",
+        "fuel",
+        "demand"
+      ],
+      "paths": {
+        "personal": [
+          "festive periods and school terms",
+          "commitments",
+          "cash",
+          "savings"
+        ],
+        "business": [
+          "seasonal demand",
+          "stock",
+          "cash cycle",
+          "payroll"
+        ]
+      }
+    },
+    {
+      "id": "policy_change",
+      "name": "Policy change",
+      "signalled_by": [
+        "policy",
+        "rates",
+        "fuel"
+      ],
+      "paths": {
+        "personal": [
+          "taxes, subsidies and fees",
+          "cost of living",
+          "commitments"
+        ],
+        "business": [
+          "tax and levy",
+          "cost",
+          "price",
+          "demand"
+        ]
+      }
+    },
+    {
+      "id": "infrastructure_disruption",
+      "name": "Infrastructure disruption",
+      "signalled_by": [
+        "infrastructure",
+        "fuel"
+      ],
+      "paths": {
+        "personal": [
+          "cost or failure of power and payment rails",
+          "cost of moving money",
+          "spending"
+        ],
+        "business": [
+          "outage or cost rise",
+          "delivery and trading",
+          "lost sales",
+          "cash"
+        ]
+      }
+    }
+  ]
+}

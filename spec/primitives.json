@@ -1,0 +1,185 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "note": "Stale-after limits are the initial values. They are proposals to be tested and revised, not settled constants. A null day count means the reading stays current until a newer notice replaces it.",
+  "primitives": [
+    {
+      "id": "prices",
+      "name": "Prices",
+      "measures": "Price level and change by category, applied to the operator's own basket.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 50,
+          "description": "50 days"
+        }
+      ],
+      "refresh": "Checked monthly, on each release of the underlying price statistics.",
+      "specified_in_v0_1": true
+    },
+    {
+      "id": "fx",
+      "name": "FX",
+      "measures": "The local currency against the currencies that holdings, inputs or remittances touch, official and parallel.",
+      "stale_after": [
+        {
+          "variant": "official",
+          "days": 5,
+          "description": "5 days"
+        },
+        {
+          "variant": "parallel",
+          "days": 3,
+          "description": "3 days"
+        }
+      ],
+      "refresh": "Official rate daily. Parallel rate pulled hourly and cached.",
+      "specified_in_v0_1": true
+    },
+    {
+      "id": "rates",
+      "name": "Rates",
+      "measures": "Policy, lending and deposit rates.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 3,
+          "description": "3 days from the last check"
+        }
+      ],
+      "refresh": "Checked on each policy decision, and at least every 3 days.",
+      "specified_in_v0_1": true
+    },
+    {
+      "id": "rent",
+      "name": "Rent",
+      "measures": "Housing and commercial rent.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 183,
+          "description": "6 months"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "measures": "Fuel and transport fares.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 21,
+          "description": "3 weeks"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "supply",
+      "name": "Supply",
+      "measures": "Availability, lead times and input prices for goods the operator buys.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 28,
+          "description": "4 weeks"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "wages",
+      "name": "Wages",
+      "measures": "Pay benchmarks by occupation and sector.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 183,
+          "description": "6 months"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "markets",
+      "name": "Markets",
+      "measures": "Investment index level, volatility, yields and asset values.",
+      "stale_after": [
+        {
+          "variant": "trading",
+          "days": 3,
+          "description": "3 days"
+        },
+        {
+          "variant": "property",
+          "days": 183,
+          "description": "6 months"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "demand",
+      "name": "Demand",
+      "measures": "Trading conditions in the operator's sector: buying activity, seasons, competitors.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 28,
+          "description": "4 weeks"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "peers",
+      "name": "Peers",
+      "measures": "Anonymised comparison groups of similar households, earners or businesses.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 90,
+          "description": "90 days"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "policy",
+      "name": "Policy",
+      "measures": "Taxes, levies, subsidies, fees and regulation that apply to the operator.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": null,
+          "description": "Until the next notice"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "measures": "Power, connectivity, payment rails and logistics: cost, reliability, fees.",
+      "stale_after": [
+        {
+          "variant": "default",
+          "days": 42,
+          "description": "6 weeks"
+        }
+      ],
+      "refresh": null,
+      "specified_in_v0_1": false
+    }
+  ]
+}

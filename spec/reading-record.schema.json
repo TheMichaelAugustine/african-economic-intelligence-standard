@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Economic reading record (v0.1 draft)",
+  "type": "object",
+  "required": [
+    "reading_id",
+    "kind",
+    "primary",
+    "context",
+    "primitives",
+    "comparator",
+    "as_of",
+    "confidence",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reading_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "activity",
+        "contextual",
+        "external"
+      ],
+      "description": "activity: own records against own usual. contextual: the operator is the focus and the economy is the reason. external: the economy itself."
+    },
+    "primary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The reading."
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The reading set against the operator's usual or a named outside reading."
+    },
+    "note": {
+      "type": "string",
+      "description": "What the reading means for this operator. Describes, never advises or predicts. Omit when any of its values is missing."
+    },
+    "primitives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "primitive",
+          "as_of"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "primitive": {
+            "enum": [
+              "prices",
+              "fx",
+              "rates",
+              "rent",
+              "fuel",
+              "supply",
+              "wages",
+              "markets",
+              "demand",
+              "peers",
+              "policy",
+              "infrastructure"
+            ]
+          },
+          "variant": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "stale_after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "comparator": {
+      "type": "object",
+      "required": [
+        "type",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "own_usual",
+            "outside_reading",
+            "previous_period",
+            "none"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        }
+      }
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "The weakest link in the evidence chain."
+    },
+    "stressor": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "id",
+        "triggered"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "price_shock",
+            "rate_move",
+            "currency_move",
+            "demand_shift",
+            "supply_constraint",
+            "seasonality",
+            "policy_change",
+            "infrastructure_disruption"
+          ]
+        },
+        "triggered": {
+          "type": "boolean"
+        },
+        "links_triggered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "window_days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "figures": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "nominal",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nominal": {
+          "type": "number"
+        },
+        "real": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "current",
+        "paused"
+      ]
+    },
+    "illustrative": {
+      "type": "boolean",
+      "description": "True when the figures are invented for documentation."
+    }
+  }
+}
