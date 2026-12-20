@@ -10,7 +10,8 @@ from datetime import date
 from typing import List
 
 from .record import MAX_SENTENCES, card_sentence_count, parse_date, structure_errors
-from .register import country_codes, is_stale, load_rules
+from .register import country_codes, is_stale, load_rules, load_stressors
+from .stressors import evaluate_path, get_path, real_value
 
 CAUSAL = re.compile(
     r"\b(because|caused by|due to|as a result of|driven by|owing to|thanks to|results? from|led to|the reason)\b",
@@ -25,6 +26,9 @@ PREDICTION = re.compile(
     re.IGNORECASE,
 )
 PRICE_LINKED = {"prices", "fx"}
+# The real figure must follow from its index readings to within one unit of the currency,
+# which allows for rounding to whole units.
+REAL_TOLERANCE = 1.0
 
 
 @dataclass
@@ -111,7 +115,60 @@ def audit(record: dict, today: date) -> List[Finding]:
     if figures and linked and "real" not in figures:
         findings.append(finding("W002",
             "A nominal figure is shown with a price-linked reading but no real figure beside it."))
+
+    # E009, E010 and W006: recompute what the record claims, from the inputs it carries.
+    findings.extend(_recompute_real(figures))
+    findings.extend(_recompute_stressor(record))
     return findings
+
+
+def _recompute_real(figures) -> List[Finding]:
+    if not figures or "real" not in figures:
+        return []
+    if "index_then" not in figures:
+        return [finding("W006",
+            "The real figure cannot be recomputed: give index_then and index_now beside it.")]
+    expected = real_value(figures["nominal"], figures["index_then"], figures["index_now"])
+    if abs(figures["real"] - expected) > REAL_TOLERANCE:
+        return [finding("E009",
+            f"The real figure is {figures['real']}, but the index readings give {expected:.2f}.")]
+    return []
+
+
+def _recompute_stressor(record: dict) -> List[Finding]:
+    stressor = record.get("stressor")
+    if not stressor:
+        return []
+    observations = stressor.get("observations")
+    if observations is None:
+        if stressor["triggered"]:
+            return [finding("W006",
+                "The stressor is marked triggered but cannot be recomputed: give the observations for each link.")]
+        return []
+    economy = record.get("economy")
+    if economy is None:
+        return [finding("W006",
+            "The stressor cannot be recomputed: the record does not name its economy, so the path is unknown.")]
+    path = get_path(stressor["id"], economy)
+    off_path = [link for link in observations if link not in path]
+    if off_path:
+        return [finding("E010",
+            f"The observations name links that are not on the {economy} path of {stressor['id']}: "
+            f"{', '.join(off_path)}.")]
+    parsed = {link: {"moved": obs["moved"], "on": parse_date(obs["on"], "on") if "on" in obs else None}
+              for link, obs in observations.items()}
+    window = stressor.get("window_days") or load_stressors()["trigger_rule"]["default_window_days"]
+    result = evaluate_path(path, parsed, window)
+    if result["triggered"] != stressor["triggered"]:
+        stated = "triggered" if stressor["triggered"] else "not triggered"
+        return [finding("E010",
+            f"The record says the stressor was {stated}, but its observations give a different result: "
+            f"{result['reason']}")]
+    if result["triggered"] and set(result["links_triggered"]) != set(stressor.get("links_triggered", [])):
+        return [finding("E010",
+            f"The links that moved, by the observations, are {', '.join(result['links_triggered'])}. "
+            "links_triggered does not match.")]
+    return []
 
 
 def has_errors(findings: List[Finding]) -> bool:

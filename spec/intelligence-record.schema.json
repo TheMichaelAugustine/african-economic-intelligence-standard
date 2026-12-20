@@ -19,6 +19,11 @@
       "type": "string",
       "minLength": 1
     },
+    "standard_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
+      "description": "The version of the standard the record was written to, for example 0.3."
+    },
     "kind": {
       "enum": [
         "activity",
@@ -181,6 +186,45 @@
         "window_days": {
           "type": "integer",
           "minimum": 1
+        },
+        "observations": {
+          "type": "object",
+          "description": "For each link on the path that was tested: whether it moved beyond its threshold, and on what date. With these, anyone can rerun the trigger rule.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "moved"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "moved": {
+                "type": "boolean"
+              },
+              "on": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "number"
+              },
+              "threshold": {
+                "type": "string",
+                "description": "How the threshold was set, for example 'beyond 12-month range'."
+              }
+            },
+            "if": {
+              "properties": {
+                "moved": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "on"
+              ]
+            }
+          }
         }
       }
     },
@@ -206,7 +250,25 @@
         },
         "basis": {
           "type": "string"
+        },
+        "index_then": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The price index reading at the earlier date. With index_now, it lets anyone recompute the real figure."
+        },
+        "index_now": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The price index reading at the date of the record."
         }
+      },
+      "dependentRequired": {
+        "index_then": [
+          "index_now"
+        ],
+        "index_now": [
+          "index_then"
+        ]
       }
     },
     "status": {

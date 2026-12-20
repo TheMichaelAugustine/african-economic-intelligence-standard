@@ -6,6 +6,9 @@
 - New `spec/rules.json`: the register of audit findings, with each code's severity and the conformance level it blocks. The engine takes severities and the Level 1 blockers from it, so they are defined in one place.
 - The engine reads the allowed values of `kind`, `confidence`, `status`, `economy` and `comparator.type`, and the required fields, from the record schema instead of keeping its own copies. Tests fail if the schema and the registers disagree.
 - The record schema requires `variant` for FX and Markets, which have no default variant.
+- Records can be recomputed. `figures.index_then` and `figures.index_now` carry the index readings behind a real figure, and `stressor.observations` carries, for each link, whether it moved and when. The audit recomputes the real figure (new error E009) and reruns the trigger rule (new error E010), instead of trusting what the record states. A real figure or a triggered stressor without these inputs gets the new warning W006. Records rules 8 and 9 are added.
+- Optional `standard_version` field on the record.
+- New example, `contextual_stressor_ok.json`: a triggered price shock with its observations. `contextual_prices_ok.json` now carries its index readings.
 - A malformed record is reported as E001 instead of stopping the audit with an exception. Before this change, an FX reading with no variant, a primitive with no `as_of`, or a field of the wrong type crashed the checker.
 
 ## 0.2.0

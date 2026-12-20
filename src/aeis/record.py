@@ -89,12 +89,16 @@ def structure_errors(record) -> list:
             errors.append("stressor.triggered must be true or false.")
         elif not isinstance(stressor.get("links_triggered", []), list):
             errors.append("stressor.links_triggered must be a list.")
+        else:
+            errors.extend(_observation_errors(stressor))
     figures = record.get("figures")
     if figures is not None:
         if not isinstance(figures, dict) or not _is_number(figures.get("nominal")):
             errors.append("figures must be an object or null, with a numeric nominal.")
-        elif "real" in figures and not _is_number(figures["real"]):
-            errors.append("figures.real must be a number.")
+        else:
+            errors.extend(_figure_errors(figures))
+    if "standard_version" in record and not re.fullmatch(r"\d+\.\d+(\.\d+)?", str(record["standard_version"])):
+        errors.append("standard_version must be written like 0.3 or 0.3.0.")
     if "country" in record and not re.fullmatch(r"[A-Z]{2}", str(record["country"])):
         errors.append("country must be a two-letter ISO 3166-1 code in capitals.")
     if "economy" in record and record["economy"] not in ECONOMIES:
@@ -140,4 +144,41 @@ def _primitive_errors(primitives) -> list:
                     parse_date(item[key], f"primitives.{key}")
                 except ValueError as err:
                     errors.append(str(err))
+    return errors
+
+
+def _figure_errors(figures: dict) -> list:
+    errors = []
+    if "real" in figures and not _is_number(figures["real"]):
+        errors.append("figures.real must be a number.")
+    has_then, has_now = "index_then" in figures, "index_now" in figures
+    if has_then != has_now:
+        errors.append("figures.index_then and figures.index_now are given together or not at all.")
+    for key in ("index_then", "index_now"):
+        if key in figures and not (_is_number(figures[key]) and figures[key] > 0):
+            errors.append(f"figures.{key} must be a positive number.")
+    return errors
+
+
+def _observation_errors(stressor: dict) -> list:
+    observations = stressor.get("observations")
+    if observations is None:
+        return []
+    if not isinstance(observations, dict):
+        return ["stressor.observations must map each link to what was observed."]
+    errors = []
+    for link, obs in observations.items():
+        if not isinstance(obs, dict) or not isinstance(obs.get("moved"), bool):
+            errors.append(f"The observation for '{link}' must state moved as true or false.")
+            continue
+        if obs["moved"] and "on" not in obs:
+            errors.append(f"The observation for '{link}' moved, so it needs the date it moved, in 'on'.")
+        if "on" in obs:
+            try:
+                parse_date(obs["on"], f"observations.{link}.on")
+            except ValueError as err:
+                errors.append(str(err))
+    window = stressor.get("window_days")
+    if window is not None and not (isinstance(window, int) and not isinstance(window, bool) and window >= 1):
+        errors.append("stressor.window_days must be a whole number of days, at least 1.")
     return errors

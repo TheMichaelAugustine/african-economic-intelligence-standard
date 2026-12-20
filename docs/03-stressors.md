@@ -52,4 +52,22 @@ A business sees these moves in November, with the links in path order:
 
 Two links moved, 9 days apart, in path order. The rule is met, and a Price shock may be asserted. Had only prices moved, or had input cost moved before prices, the rule would not be met and the reading would state co-movement only.
 
+In an intelligence record, the moves are written as `stressor.observations`, so that the rule can be applied again by anyone:
+
+```json
+"stressor": {
+  "id": "price_shock",
+  "triggered": true,
+  "links_triggered": ["prices", "input cost"],
+  "window_days": 30,
+  "observations": {
+    "prices": {"moved": true, "on": "2026-11-03"},
+    "input cost": {"moved": true, "on": "2026-11-12"},
+    "margin": {"moved": false}
+  }
+}
+```
+
+The audit reruns the rule on the observations, along the path for the record's `economy`, and reports E010 if the result differs from `triggered` or `links_triggered`. A link that is not on the path is also E010.
+
 The reference engine implements this in [`stressors.py`](../src/aeis/stressors.py).

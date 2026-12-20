@@ -232,9 +232,8 @@ class SchemaTests(unittest.TestCase):
         except ImportError:
             self.skipTest("jsonschema not installed")
         schema = json.loads((ROOT / "spec" / "intelligence-record.schema.json").read_text(encoding="utf-8"))
-        for name in ("activity_ok.json", "contextual_prices_ok.json", "fails_stale_and_cause.json",
-                     "cross_economy_unauthorised.json"):
-            jsonschema.validate(example(name), schema)
+        for path in sorted((ROOT / "examples").glob("*.json")):
+            jsonschema.validate(example(path.name), schema)
 
     def test_country_profiles_match_schema(self):
         try:
@@ -244,6 +243,89 @@ class SchemaTests(unittest.TestCase):
         schema = json.loads((ROOT / "spec" / "country-profile.schema.json").read_text(encoding="utf-8"))
         for code in country_codes():
             jsonschema.validate(load_country(code), schema)
+
+
+class RecomputeTests(unittest.TestCase):
+    """The audit recomputes what a record claims, from the inputs it carries."""
+
+    def codes(self, record):
+        return {f.code for f in audit(record, TODAY)}
+
+    def test_good_examples_recompute(self):
+        for name in ("contextual_prices_ok.json", "contextual_stressor_ok.json"):
+            self.assertEqual(self.codes(example(name)), set(), name)
+
+    def test_real_figure_that_does_not_follow(self):
+        record = example("contextual_prices_ok.json")
+        record["figures"]["real"] = 48200
+        self.assertIn("E009", self.codes(record))
+
+    def test_real_figure_rounding_is_allowed(self):
+        record = example("contextual_prices_ok.json")
+        record["figures"]["real"] = 46797  # 46796.12 rounded up
+        self.assertNotIn("E009", self.codes(record))
+
+    def test_real_figure_without_indexes_cannot_be_recomputed(self):
+        record = example("contextual_prices_ok.json")
+        del record["figures"]["index_then"], record["figures"]["index_now"]
+        codes = self.codes(record)
+        self.assertIn("W006", codes)
+        self.assertFalse(any(c.startswith("E") for c in codes))
+
+    def test_one_index_without_the_other(self):
+        record = example("contextual_prices_ok.json")
+        del record["figures"]["index_now"]
+        self.assertEqual(self.codes(record), {"E001"})
+
+    def test_self_declared_trigger_is_caught(self):
+        record = example("contextual_stressor_ok.json")
+        record["stressor"]["observations"]["input cost"]["moved"] = False
+        record["stressor"]["observations"]["margin"]["moved"] = False
+        self.assertIn("E010", self.codes(record))
+
+    def test_wrong_order_is_caught(self):
+        record = example("contextual_stressor_ok.json")
+        record["stressor"]["observations"]["prices"]["on"] = "2026-11-29"
+        self.assertIn("E010", self.codes(record))
+
+    def test_links_triggered_must_match(self):
+        record = example("contextual_stressor_ok.json")
+        record["stressor"]["links_triggered"] = ["prices", "input cost"]
+        self.assertIn("E010", self.codes(record))
+
+    def test_window_is_applied(self):
+        record = example("contextual_stressor_ok.json")
+        record["stressor"]["window_days"] = 10
+        self.assertIn("E010", self.codes(record))
+
+    def test_link_not_on_path(self):
+        record = example("contextual_stressor_ok.json")
+        record["stressor"]["observations"]["savings drawn down"] = {"moved": False}
+        self.assertIn("E010", self.codes(record))
+
+    def test_not_triggered_matches_observations(self):
+        record = example("contextual_stressor_ok.json")
+        record["note"] = "Your margin fell while your input cost rose."
+        record["stressor"]["triggered"] = False
+        for link in ("input cost", "margin"):
+            record["stressor"]["observations"][link]["moved"] = False
+            del record["stressor"]["observations"][link]["on"]
+        self.assertEqual(self.codes(record), set())
+
+    def test_triggered_without_observations(self):
+        record = example("contextual_stressor_ok.json")
+        del record["stressor"]["observations"]
+        self.assertIn("W006", self.codes(record))
+
+    def test_no_economy_means_no_path(self):
+        record = example("contextual_stressor_ok.json")
+        del record["economy"]
+        self.assertIn("W006", self.codes(record))
+
+    def test_moved_needs_a_date(self):
+        record = example("contextual_stressor_ok.json")
+        del record["stressor"]["observations"]["margin"]["on"]
+        self.assertEqual(self.codes(record), {"E001"})
 
 
 class SingleSourceTests(unittest.TestCase):

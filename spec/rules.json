@@ -53,6 +53,20 @@
       "statement": "A record that draws on both the personal and the business economy carries the operator's authorisation."
     },
     {
+      "code": "E009",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 8,
+      "statement": "When a record gives the index readings behind its real figure, the real figure follows from them, to within one unit of the currency."
+    },
+    {
+      "code": "E010",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 3,
+      "statement": "When a record gives the observations behind a stressor, rerunning the trigger rule on them gives the same result the record states."
+    },
+    {
       "code": "W001",
       "severity": "warning",
       "blocks_level": null,
@@ -86,6 +100,13 @@
       "blocks_level": null,
       "record_rule": null,
       "statement": "The record names a country that has no profile in this release."
+    },
+    {
+      "code": "W006",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": 9,
+      "statement": "A real figure or a triggered stressor comes with the inputs needed to recompute it."
     }
   ]
 }

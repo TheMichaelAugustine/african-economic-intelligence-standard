@@ -25,6 +25,8 @@
   "figures": {
     "nominal": 48200,
     "real": 46796,
+    "index_then": 100.0,
+    "index_now": 103.0,
     "currency": "NGN",
     "basis": "Food prices in your state, November 2026"
   },
