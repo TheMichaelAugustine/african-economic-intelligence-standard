@@ -13,18 +13,6 @@ from .record import MAX_SENTENCES, card_sentence_count, parse_date, structure_er
 from .register import country_codes, is_stale, load_rules, load_stressors
 from .stressors import evaluate_path, get_path, real_value
 
-CAUSAL = re.compile(
-    r"\b(because|caused by|due to|as a result of|driven by|owing to|thanks to|results? from|led to|the reason)\b",
-    re.IGNORECASE,
-)
-ADVICE = re.compile(
-    r"\b(you should|you must|you need to|we recommend|consider|try to|make sure|ought to)\b",
-    re.IGNORECASE,
-)
-PREDICTION = re.compile(
-    r"\b(will (rise|fall|increase|decrease|drop|go up|go down|grow|keep|continue)|is expected to|are expected to|expect|forecast|likely to|going to)\b",
-    re.IGNORECASE,
-)
 PRICE_LINKED = {"prices", "fx"}
 # The real figure must follow from its index readings to within one unit of the currency,
 # which allows for rounding to whole units.
@@ -42,6 +30,17 @@ class Finding:
 
 
 RULES = load_rules()
+
+
+def _patterns(code: str, language: str = "en"):
+    """Compile a rule's phrase list from the register into one case-insensitive expression."""
+    phrases = RULES[code]["patterns"][language]
+    return re.compile(r"\b(" + "|".join(phrases) + r")\b", re.IGNORECASE)
+
+
+CAUSAL = _patterns("E003")
+ADVICE = _patterns("W001")
+PREDICTION = _patterns("W004")
 
 
 def finding(code: str, message: str) -> Finding:

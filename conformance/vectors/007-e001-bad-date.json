@@ -1,0 +1,35 @@
+{
+  "id": "e001-bad-date",
+  "rules": [
+    "E001"
+  ],
+  "description": "A date not written YYYY-MM-DD.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e001-bad-date",
+    "illustrative": true,
+    "kind": "activity",
+    "primary": "Your orders delivered in full fell to 71% this week.",
+    "context": "Your usual over the past eight weeks is 90%.",
+    "note": "This is the lowest week in the eight weeks.",
+    "primitives": [],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Share of orders delivered in full, past eight weeks",
+      "period": "8 weeks"
+    },
+    "as_of": "07/12/2026",
+    "confidence": "high",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "country": "NG",
+    "economy": "business"
+  },
+  "expect": {
+    "errors": [
+      "E001"
+    ],
+    "warnings": []
+  }
+}

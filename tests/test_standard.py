@@ -328,6 +328,56 @@ class RecomputeTests(unittest.TestCase):
         self.assertEqual(self.codes(record), {"E001"})
 
 
+VECTORS = sorted((ROOT / "conformance" / "vectors").glob("*.json"))
+
+
+def load_vector(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class VectorTests(unittest.TestCase):
+    """The reference engine passes every conformance vector."""
+
+    def test_there_are_vectors(self):
+        self.assertGreater(len(VECTORS), 0)
+
+    def test_engine_matches_every_vector(self):
+        for path in VECTORS:
+            vector = load_vector(path)
+            with self.subTest(vector=path.name):
+                found = audit(vector["record"], date.fromisoformat(vector["today"]))
+                got = {"errors": sorted({f.code for f in found if f.level == "error"}),
+                       "warnings": sorted({f.code for f in found if f.level == "warning"})}
+                self.assertEqual(got, vector["expect"])
+
+    def test_every_rule_has_a_vector(self):
+        covered = {code for path in VECTORS for code in load_vector(path)["rules"]}
+        self.assertEqual(set(load_rules()) - covered, set())
+
+    def test_vectors_use_registered_codes(self):
+        rules = load_rules()
+        for path in VECTORS:
+            vector = load_vector(path)
+            for code in vector["expect"]["errors"]:
+                self.assertEqual(rules[code]["severity"], "error", path.name)
+            for code in vector["expect"]["warnings"]:
+                self.assertEqual(rules[code]["severity"], "warning", path.name)
+
+    def test_schema_agrees_on_validity(self):
+        """A vector passes the JSON Schema exactly when it does not expect E001."""
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema not installed")
+        validator = jsonschema.Draft202012Validator(load_record_schema(),
+                                                    format_checker=jsonschema.FormatChecker())
+        for path in VECTORS:
+            vector = load_vector(path)
+            with self.subTest(vector=path.name):
+                invalid = any(True for _ in validator.iter_errors(vector["record"]))
+                self.assertEqual(invalid, "E001" in vector["expect"]["errors"])
+
+
 class SingleSourceTests(unittest.TestCase):
     """The specification is the one place a value is defined. These tests catch drift."""
 

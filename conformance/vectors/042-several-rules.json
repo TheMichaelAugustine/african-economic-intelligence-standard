@@ -1,0 +1,52 @@
+{
+  "id": "several-rules",
+  "rules": [
+    "E002",
+    "E003",
+    "E004",
+    "W001",
+    "W002",
+    "W004"
+  ],
+  "description": "The published failing example: stale and not paused, a cause without a stressor, no comparator, advice, a prediction, and a nominal figure without a real one.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-several-rules",
+    "illustrative": true,
+    "kind": "contextual",
+    "primary": "Your costs rose 9% because prices went up.",
+    "context": "Prices will keep rising, so you should buy stock now.",
+    "note": "Your margin is under pressure.",
+    "primitives": [
+      {
+        "primitive": "prices",
+        "as_of": "2026-08-01",
+        "stale_after": "2026-09-20"
+      }
+    ],
+    "comparator": {
+      "type": "none",
+      "description": ""
+    },
+    "as_of": "2026-12-05",
+    "confidence": "high",
+    "stressor": null,
+    "figures": {
+      "nominal": 120000,
+      "currency": "NGN"
+    },
+    "status": "current"
+  },
+  "expect": {
+    "errors": [
+      "E002",
+      "E003",
+      "E004"
+    ],
+    "warnings": [
+      "W001",
+      "W002",
+      "W004"
+    ]
+  }
+}

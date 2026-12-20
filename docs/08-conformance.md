@@ -29,6 +29,10 @@ aeis conformance my-records/ --minimum 2
 
 The second command exits with a non-zero code when the records fall below Level 2, so it can run in a build.
 
+## Testing your own implementation
+
+You can write your own audit, in any language, instead of using the reference tool. The [conformance vectors](../conformance) show whether it agrees with the standard. Each vector is a record, a day and the findings the audit must report. An implementation that reports exactly those findings for every vector audits records the way the reference tool does.
+
 ## Making a claim
 
 A claim names the version of the standard and the level, for example: "Follows the African Economic Intelligence Standard v0.2, Level 2, tested on 2026-12-10 against the sample published at this link." A claim without a published sample is not a Level 2 claim.

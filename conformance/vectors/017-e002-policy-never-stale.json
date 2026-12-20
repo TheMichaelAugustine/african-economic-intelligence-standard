@@ -1,0 +1,45 @@
+{
+  "id": "e002-policy-never-stale",
+  "rules": [
+    "E002"
+  ],
+  "description": "Policy stays current until a newer notice.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e002-policy-never-stale",
+    "illustrative": true,
+    "kind": "contextual",
+    "primary": "Your food spending in November was ₦48,200, which is 12% above your usual month.",
+    "context": "Over the same period the price of food in your state rose 3%, so the same basket costs more.",
+    "note": "Your spending rose faster than prices did.",
+    "primitives": [
+      {
+        "primitive": "policy",
+        "as_of": "2020-01-01"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly food spending over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": {
+      "nominal": 48200,
+      "real": 46796,
+      "index_then": 100.0,
+      "index_now": 103.0,
+      "currency": "NGN",
+      "basis": "Food prices in your state, November 2026"
+    },
+    "status": "current",
+    "country": "NG",
+    "economy": "personal"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

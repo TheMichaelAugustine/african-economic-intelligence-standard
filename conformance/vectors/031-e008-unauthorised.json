@@ -1,0 +1,46 @@
+{
+  "id": "e008-unauthorised",
+  "rules": [
+    "E008"
+  ],
+  "description": "Draws on both economies without authorisation.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e008-unauthorised",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your shop's card sales in November were ₦310,000, which is 8% above your usual month.",
+    "context": "Your personal spending on fuel rose 15% in the same month.",
+    "note": "Both figures rose in November.",
+    "primitives": [
+      {
+        "primitive": "prices",
+        "as_of": "2026-11-30",
+        "stale_after": "2027-01-19",
+        "value": 3.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly card sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "low",
+    "stressor": null,
+    "cross_economy": {
+      "authorised": false,
+      "description": "Uses personal spending in a business record"
+    },
+    "status": "current"
+  },
+  "expect": {
+    "errors": [
+      "E008"
+    ],
+    "warnings": []
+  }
+}

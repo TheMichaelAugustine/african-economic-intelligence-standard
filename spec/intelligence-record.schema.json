@@ -309,5 +309,30 @@
       },
       "description": "Present only when the record draws on both economies. It is allowed only when the operator has authorised it."
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "contextual",
+              "external"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "primitives": {
+            "minItems": 1
+          }
+        }
+      },
+      "description": "Record rule 1: a contextual or external reading names at least one primitive."
+    }
+  ]
 }

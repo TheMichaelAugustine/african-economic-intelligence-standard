@@ -1,0 +1,72 @@
+{
+  "id": "w006-no-economy",
+  "rules": [
+    "W006"
+  ],
+  "description": "Observations are given, but no economy, so the path is unknown.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-w006-no-economy",
+    "standard_version": "0.2",
+    "illustrative": true,
+    "country": "NG",
+    "kind": "contextual",
+    "primary": "Your margin on rice in November was 14%, down from your usual 19%.",
+    "context": "Food prices in your state rose 6% from 3 November, and what you pay for rice rose 11% from 12 November.",
+    "note": "Your margin fell because your input cost rose after prices did.",
+    "primitives": [
+      {
+        "primitive": "prices",
+        "as_of": "2026-11-30",
+        "stale_after": "2027-01-19",
+        "value": 6.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly margin on rice over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": {
+      "id": "price_shock",
+      "triggered": true,
+      "links_triggered": [
+        "prices",
+        "input cost",
+        "margin"
+      ],
+      "window_days": 30,
+      "observations": {
+        "prices": {
+          "moved": true,
+          "on": "2026-11-03",
+          "threshold": "beyond its 12-month range"
+        },
+        "input cost": {
+          "moved": true,
+          "on": "2026-11-12",
+          "threshold": "beyond the operator's normal range"
+        },
+        "margin": {
+          "moved": true,
+          "on": "2026-11-28",
+          "threshold": "beyond the operator's normal range"
+        },
+        "price resistance": {
+          "moved": false
+        }
+      }
+    },
+    "figures": null,
+    "status": "current"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": [
+      "W006"
+    ]
+  }
+}

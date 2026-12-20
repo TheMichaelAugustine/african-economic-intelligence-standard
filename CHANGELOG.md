@@ -9,6 +9,9 @@
 - Records can be recomputed. `figures.index_then` and `figures.index_now` carry the index readings behind a real figure, and `stressor.observations` carries, for each link, whether it moved and when. The audit recomputes the real figure (new error E009) and reruns the trigger rule (new error E010), instead of trusting what the record states. A real figure or a triggered stressor without these inputs gets the new warning W006. Records rules 8 and 9 are added.
 - Optional `standard_version` field on the record.
 - New example, `contextual_stressor_ok.json`: a triggered price shock with its observations. `contextual_prices_ok.json` now carries its index readings.
+- Conformance vectors, in `conformance/vectors/`: 42 language-neutral test cases, each a record, a day and the exact findings expected. Every rule in the register has at least one. An implementation in another language can run them to show it agrees with the reference engine. The test suite checks that the engine passes them all, and that the JSON Schema accepts exactly the records that do not expect E001.
+- The phrase lists behind E003, W001 and W004 moved from the code into `spec/rules.json`, so that other implementations look for the same phrases.
+- The record schema now enforces record rule 1: a contextual or external record names at least one primitive.
 - A malformed record is reported as E001 instead of stopping the audit with an exception. Before this change, an FX reading with no variant, a primitive with no `as_of`, or a field of the wrong type crashed the checker.
 
 ## 0.2.0

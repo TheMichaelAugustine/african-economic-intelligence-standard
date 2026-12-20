@@ -1,0 +1,30 @@
+{
+  "id": "e001-missing-comparator",
+  "rules": [
+    "E001"
+  ],
+  "description": "A required field is missing.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e001-missing-comparator",
+    "illustrative": true,
+    "kind": "activity",
+    "primary": "Your orders delivered in full fell to 71% this week.",
+    "context": "Your usual over the past eight weeks is 90%.",
+    "note": "This is the lowest week in the eight weeks.",
+    "primitives": [],
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "country": "NG",
+    "economy": "business"
+  },
+  "expect": {
+    "errors": [
+      "E001"
+    ],
+    "warnings": []
+  }
+}

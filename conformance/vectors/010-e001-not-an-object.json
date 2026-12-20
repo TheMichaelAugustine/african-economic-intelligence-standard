@@ -1,0 +1,15 @@
+{
+  "id": "e001-not-an-object",
+  "rules": [
+    "E001"
+  ],
+  "description": "The record is not a JSON object.",
+  "today": "2026-12-10",
+  "record": "not a record",
+  "expect": {
+    "errors": [
+      "E001"
+    ],
+    "warnings": []
+  }
+}

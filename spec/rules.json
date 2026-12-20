@@ -1,7 +1,7 @@
 {
   "version": "0.2.0",
   "status": "draft",
-  "note": "The register of audit findings. Every finding an implementation reports must use a code from this register, with the severity given here. A code is never reused for a different rule, even after the rule is withdrawn. 'blocks_level' is the conformance level a record cannot reach while it has the finding; null means the finding does not block any level.",
+  "note": "The register of audit findings. Every finding an implementation reports must use a code from this register, with the severity given here. A code is never reused for a different rule, even after the rule is withdrawn. 'blocks_level' is the conformance level a record cannot reach while it has the finding; null means the finding does not block any level. 'patterns' lists the phrases a text check looks for: each is a regular expression, matched case-insensitively and on word boundaries, against the primary, context and note joined by spaces. They are English only, and they are a first screen, not a judgement of meaning.",
   "rules": [
     {
       "code": "E001",
@@ -22,7 +22,21 @@
       "severity": "error",
       "blocks_level": 2,
       "record_rule": 3,
-      "statement": "The text names a cause only when a stressor's trigger rule was met."
+      "statement": "The text names a cause only when a stressor's trigger rule was met.",
+      "patterns": {
+        "en": [
+          "because",
+          "caused by",
+          "due to",
+          "as a result of",
+          "driven by",
+          "owing to",
+          "thanks to",
+          "results? from",
+          "led to",
+          "the reason"
+        ]
+      }
     },
     {
       "code": "E004",
@@ -71,7 +85,19 @@
       "severity": "warning",
       "blocks_level": null,
       "record_rule": null,
-      "statement": "The text may give advice. Records describe; they do not advise."
+      "statement": "The text may give advice. Records describe; they do not advise.",
+      "patterns": {
+        "en": [
+          "you should",
+          "you must",
+          "you need to",
+          "we recommend",
+          "consider",
+          "try to",
+          "make sure",
+          "ought to"
+        ]
+      }
     },
     {
       "code": "W002",
@@ -92,7 +118,18 @@
       "severity": "warning",
       "blocks_level": null,
       "record_rule": null,
-      "statement": "The text may predict. Predictions are out of scope in this version."
+      "statement": "The text may predict. Predictions are out of scope in this version.",
+      "patterns": {
+        "en": [
+          "will (rise|fall|increase|decrease|drop|go up|go down|grow|keep|continue)",
+          "is expected to",
+          "are expected to",
+          "expect",
+          "forecast",
+          "likely to",
+          "going to"
+        ]
+      }
     },
     {
       "code": "W005",

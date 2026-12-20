@@ -29,6 +29,7 @@ Most systems hold only the first. This standard defines how to bring the three t
 | [`spec/intelligence-record.schema.json`](spec/intelligence-record.schema.json) | The JSON Schema for an intelligence record | Apache 2.0 |
 | [`spec/countries/`](spec/countries) | One profile per country. Nigeria is the first | CC BY 4.0 |
 | [`src/aeis/`](src/aeis) | The reference engine and audit checker, in Python with no dependencies | Apache 2.0 |
+| [`conformance/`](conformance) | Test vectors any implementation of the audit can run, in any language | Apache 2.0 |
 | [`examples/`](examples) | Sample records, some that pass and one that fails each rule | Apache 2.0 |
 | [`tests/`](tests) | Tests for the engine and the checker | Apache 2.0 |
 

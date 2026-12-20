@@ -1,0 +1,46 @@
+{
+  "id": "w002-nominal-without-real",
+  "rules": [
+    "W002"
+  ],
+  "description": "A nominal figure with a price reading and no real figure.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-w002-nominal-without-real",
+    "illustrative": true,
+    "kind": "contextual",
+    "primary": "Your food spending in November was ₦48,200, which is 12% above your usual month.",
+    "context": "Over the same period the price of food in your state rose 3%, so the same basket costs more.",
+    "note": "Your spending rose faster than prices did.",
+    "primitives": [
+      {
+        "primitive": "prices",
+        "as_of": "2026-11-30",
+        "stale_after": "2027-01-19",
+        "value": 3.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly food spending over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": {
+      "nominal": 48200,
+      "currency": "NGN"
+    },
+    "status": "current",
+    "country": "NG",
+    "economy": "personal"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": [
+      "W002"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "e005-decimals-do-not-split",
+  "rules": [
+    "E005"
+  ],
+  "description": "A decimal point does not end a sentence.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e005-decimals-do-not-split",
+    "illustrative": true,
+    "kind": "activity",
+    "primary": "Your orders delivered in full fell to 71% this week.",
+    "context": "Your usual over the past eight weeks is 90%.",
+    "note": "This is 1.5 points below the 8.2 week low.",
+    "primitives": [],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Share of orders delivered in full, past eight weeks",
+      "period": "8 weeks"
+    },
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "country": "NG",
+    "economy": "business"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

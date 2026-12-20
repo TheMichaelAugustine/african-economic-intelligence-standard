@@ -1,0 +1,35 @@
+{
+  "id": "e005-six-sentences",
+  "rules": [
+    "E005"
+  ],
+  "description": "Six sentences across the three parts.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e005-six-sentences",
+    "illustrative": true,
+    "kind": "activity",
+    "primary": "Your orders delivered in full fell to 71% this week.",
+    "context": "Your usual over the past eight weeks is 90%.",
+    "note": "One. Two. Three. Four.",
+    "primitives": [],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Share of orders delivered in full, past eight weeks",
+      "period": "8 weeks"
+    },
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "country": "NG",
+    "economy": "business"
+  },
+  "expect": {
+    "errors": [
+      "E005"
+    ],
+    "warnings": []
+  }
+}

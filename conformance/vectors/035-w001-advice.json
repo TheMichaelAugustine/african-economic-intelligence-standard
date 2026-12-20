@@ -1,0 +1,35 @@
+{
+  "id": "w001-advice",
+  "rules": [
+    "W001"
+  ],
+  "description": "The text tells the operator what to do.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-w001-advice",
+    "illustrative": true,
+    "kind": "activity",
+    "primary": "Your orders delivered in full fell to 71% this week.",
+    "context": "Your usual over the past eight weeks is 90%.",
+    "note": "You should check your delivery partner.",
+    "primitives": [],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Share of orders delivered in full, past eight weeks",
+      "period": "8 weeks"
+    },
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "country": "NG",
+    "economy": "business"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": [
+      "W001"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "e004-comparator-none",
+  "rules": [
+    "E004"
+  ],
+  "description": "A comparator of none.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e004-comparator-none",
+    "illustrative": true,
+    "kind": "activity",
+    "primary": "Your orders delivered in full fell to 71% this week.",
+    "context": "Your usual over the past eight weeks is 90%.",
+    "note": "This is the lowest week in the eight weeks.",
+    "primitives": [],
+    "comparator": {
+      "type": "none",
+      "description": ""
+    },
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "country": "NG",
+    "economy": "business"
+  },
+  "expect": {
+    "errors": [
+      "E004"
+    ],
+    "warnings": []
+  }
+}
