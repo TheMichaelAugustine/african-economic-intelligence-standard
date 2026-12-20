@@ -8,10 +8,10 @@ Level 3, Audited: Level 2 plus an outside review. The tool cannot check this lev
 from typing import Dict, List
 
 from .audit import Finding, has_errors
-from .register import country_codes
+from .register import country_codes, load_rules
 
 LEVEL_NAMES = {0: "Not conformant", 1: "Structured", 2: "Verified", 3: "Audited"}
-STRUCTURE_CODES = {"E001", "E005"}
+STRUCTURE_CODES = {code for code, rule in load_rules().items() if rule["blocks_level"] == 1}
 
 
 def level_for(records: List[dict], findings_per_record: List[List[Finding]]) -> Dict:

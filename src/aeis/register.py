@@ -7,10 +7,17 @@ from pathlib import Path
 
 
 def spec_dir() -> Path:
-    """Return the spec folder. Set AEIS_SPEC_DIR to override it."""
+    """Return the spec folder. Set AEIS_SPEC_DIR to override it.
+
+    An installed package carries the specification as aeis/spec. A source checkout reads
+    the spec folder at the top of the repository.
+    """
     override = os.environ.get("AEIS_SPEC_DIR")
     if override:
         return Path(override)
+    installed = Path(__file__).resolve().parent / "spec"
+    if (installed / "primitives.json").is_file():
+        return installed
     return Path(__file__).resolve().parents[2] / "spec"
 
 
@@ -20,6 +27,16 @@ def load_primitives() -> dict:
 
 def load_stressors() -> dict:
     return json.loads((spec_dir() / "stressors.json").read_text(encoding="utf-8"))
+
+
+def load_rules() -> dict:
+    """The register of audit findings, keyed by code."""
+    data = json.loads((spec_dir() / "rules.json").read_text(encoding="utf-8"))
+    return {rule["code"]: rule for rule in data["rules"]}
+
+
+def load_record_schema() -> dict:
+    return json.loads((spec_dir() / "intelligence-record.schema.json").read_text(encoding="utf-8"))
 
 
 def primitive_ids() -> list:

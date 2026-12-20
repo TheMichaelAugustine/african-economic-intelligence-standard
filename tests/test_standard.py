@@ -8,7 +8,7 @@ from aeis.cli import main
 from aeis.record import count_sentences, structure_errors
 from aeis.conformance import level_for
 from aeis.register import (country_codes, country_profile_errors, is_stale, load_country, load_primitives,
-                           load_stressors, stale_after_days)
+                           load_record_schema, load_rules, load_stressors, stale_after_days)
 from aeis.stressors import (beyond_normal, beyond_range, evaluate_path, get_path,
                                    real_value)
 
@@ -244,6 +244,79 @@ class SchemaTests(unittest.TestCase):
         schema = json.loads((ROOT / "spec" / "country-profile.schema.json").read_text(encoding="utf-8"))
         for code in country_codes():
             jsonschema.validate(load_country(code), schema)
+
+
+class SingleSourceTests(unittest.TestCase):
+    """The specification is the one place a value is defined. These tests catch drift."""
+
+    def test_schema_primitives_match_the_register(self):
+        enum = load_record_schema()["properties"]["primitives"]["items"]["properties"]["primitive"]["enum"]
+        self.assertEqual(sorted(enum), sorted(p["id"] for p in load_primitives()["primitives"]))
+
+    def test_schema_stressors_match_the_register(self):
+        enum = load_record_schema()["properties"]["stressor"]["properties"]["id"]["enum"]
+        self.assertEqual(sorted(enum), sorted(s["id"] for s in load_stressors()["stressors"]))
+
+    def test_schema_requires_a_variant_where_there_is_no_default(self):
+        no_default = sorted(p["id"] for p in load_primitives()["primitives"]
+                            if "default" not in [r["variant"] for r in p["stale_after"]])
+        rule = load_record_schema()["properties"]["primitives"]["items"]["allOf"][0]
+        self.assertEqual(sorted(rule["if"]["properties"]["primitive"]["enum"]), no_default)
+
+    def test_rules_register_is_well_formed(self):
+        for code, rule in load_rules().items():
+            self.assertRegex(code, r"^[EW]\d{3}$")
+            self.assertEqual(rule["severity"], "error" if code.startswith("E") else "warning", code)
+            if rule["severity"] == "warning":
+                self.assertIsNone(rule["blocks_level"], code)
+            else:
+                self.assertIn(rule["blocks_level"], (1, 2), code)
+
+    def test_every_code_the_engine_can_emit_is_registered(self):
+        import re
+        source = (ROOT / "src" / "aeis" / "audit.py").read_text(encoding="utf-8")
+        emitted = set(re.findall(r'finding\("([EW]\d{3})"', source))
+        self.assertEqual(emitted, set(load_rules()))
+
+    def test_severity_comes_from_the_register(self):
+        rules = load_rules()
+        for f in audit(example("fails_stale_and_cause.json"), TODAY):
+            self.assertEqual(f.level, rules[f.code]["severity"])
+
+
+class RobustnessTests(unittest.TestCase):
+    """A malformed record is reported as E001. The audit never raises."""
+
+    def mutations(self):
+        def set_(key, value):
+            return lambda r: r.__setitem__(key, value)
+
+        def set_primitive(value):
+            return lambda r: r["primitives"].__setitem__(0, value)
+
+        return {
+            "primitive without as_of": lambda r: r["primitives"][0].pop("as_of"),
+            "unknown variant": set_primitive({"primitive": "fx", "variant": "black", "as_of": "2026-12-01"}),
+            "fx without a variant": set_primitive({"primitive": "fx", "as_of": "2026-12-01"}),
+            "primitives not a list": set_("primitives", "prices"),
+            "primitive not an object": set_primitive("prices"),
+            "stressor not an object": set_("stressor", "price_shock"),
+            "triggered not a boolean": set_("stressor", {"id": "price_shock", "triggered": "yes"}),
+            "note not text": set_("note", 5),
+            "nominal not a number": lambda r: r["figures"].__setitem__("nominal", "48200"),
+            "bad date": set_("as_of", "05/12/2026"),
+        }
+
+    def test_mutations_are_reported_not_raised(self):
+        for name, mutate in self.mutations().items():
+            record = example("contextual_prices_ok.json")
+            mutate(record)
+            codes = {f.code for f in audit(record, TODAY)}
+            self.assertEqual(codes, {"E001"}, name)
+
+    def test_non_object_record(self):
+        for value in ("hello", 5, None, []):
+            self.assertEqual({f.code for f in audit(value, TODAY)}, {"E001"})
 
 
 if __name__ == "__main__":

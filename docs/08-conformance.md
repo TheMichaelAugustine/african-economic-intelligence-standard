@@ -18,6 +18,8 @@ The reference tool can confirm Levels 1 and 2. It cannot confirm Level 3. It say
 - Level 2 passes when no record has any error, and every record's `country` has a profile in the specification.
 - Warnings do not block a level. They are listed so that a person can look.
 
+Every finding code, its severity and the level it blocks are listed in [`spec/rules.json`](../spec/rules.json). A code is never reused for a different rule.
+
 ## Running it
 
 ```bash

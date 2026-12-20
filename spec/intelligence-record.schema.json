@@ -87,7 +87,27 @@
           "unit": {
             "type": "string"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "enum": [
+                    "fx",
+                    "markets"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "variant"
+              ]
+            },
+            "description": "FX and Markets have no default variant, so a reading of either names its variant."
+          }
+        ]
       }
     },
     "comparator": {

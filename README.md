@@ -25,6 +25,7 @@ Most systems hold only the first. This standard defines how to bring the three t
 | [`docs/`](docs) | The standard, written in plain language | CC BY 4.0 |
 | [`spec/primitives.json`](spec/primitives.json) | The register of twelve economic primitives, with freshness limits | CC BY 4.0 |
 | [`spec/stressors.json`](spec/stressors.json) | The eight stressors, their paths and the trigger rule | CC BY 4.0 |
+| [`spec/rules.json`](spec/rules.json) | The register of audit findings: each code, its severity and the conformance level it blocks | CC BY 4.0 |
 | [`spec/intelligence-record.schema.json`](spec/intelligence-record.schema.json) | The JSON Schema for an intelligence record | Apache 2.0 |
 | [`spec/countries/`](spec/countries) | One profile per country. Nigeria is the first | CC BY 4.0 |
 | [`src/aeis/`](src/aeis) | The reference engine and audit checker, in Python with no dependencies | Apache 2.0 |

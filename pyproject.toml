@@ -15,5 +15,16 @@ dependencies = []
 [project.scripts]
 aeis = "aeis.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+# The specification lives at the top of the repository, where readers find it, and is
+# shipped inside the package as aeis/spec so that an installed engine can read it.
+packages = ["aeis", "aeis.spec", "aeis.spec.countries"]
+
+[tool.setuptools.package-dir]
+"aeis" = "src/aeis"
+"aeis.spec" = "spec"
+"aeis.spec.countries" = "spec/countries"
+
+[tool.setuptools.package-data]
+"aeis.spec" = ["*.json"]
+"aeis.spec.countries" = ["*.json"]

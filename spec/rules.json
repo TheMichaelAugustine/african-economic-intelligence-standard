@@ -1,0 +1,91 @@
+{
+  "version": "0.2.0",
+  "status": "draft",
+  "note": "The register of audit findings. Every finding an implementation reports must use a code from this register, with the severity given here. A code is never reused for a different rule, even after the rule is withdrawn. 'blocks_level' is the conformance level a record cannot reach while it has the finding; null means the finding does not block any level.",
+  "rules": [
+    {
+      "code": "E001",
+      "severity": "error",
+      "blocks_level": 1,
+      "record_rule": null,
+      "statement": "The record is complete and valid: every required field is present and every value is one the schema allows."
+    },
+    {
+      "code": "E002",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 2,
+      "statement": "A record that draws on a primitive past its freshness limit has status 'paused'."
+    },
+    {
+      "code": "E003",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 3,
+      "statement": "The text names a cause only when a stressor's trigger rule was met."
+    },
+    {
+      "code": "E004",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 4,
+      "statement": "Every record has a comparator. A comparator of 'none' is not allowed."
+    },
+    {
+      "code": "E005",
+      "severity": "error",
+      "blocks_level": 1,
+      "record_rule": 6,
+      "statement": "The three text parts together run five sentences at most."
+    },
+    {
+      "code": "E007",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 3,
+      "statement": "A stressor marked as triggered lists at least two links that moved."
+    },
+    {
+      "code": "E008",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 7,
+      "statement": "A record that draws on both the personal and the business economy carries the operator's authorisation."
+    },
+    {
+      "code": "W001",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": null,
+      "statement": "The text may give advice. Records describe; they do not advise."
+    },
+    {
+      "code": "W002",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": 5,
+      "statement": "A nominal figure shown with a price-linked reading has its real figure beside it."
+    },
+    {
+      "code": "W003",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": 2,
+      "statement": "A paused record has at least one primitive past its freshness limit."
+    },
+    {
+      "code": "W004",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": null,
+      "statement": "The text may predict. Predictions are out of scope in this version."
+    },
+    {
+      "code": "W005",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": null,
+      "statement": "The record names a country that has no profile in this release."
+    }
+  ]
+}

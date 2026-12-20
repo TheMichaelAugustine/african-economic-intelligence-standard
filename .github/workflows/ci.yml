@@ -26,3 +26,17 @@ jobs:
           if aeis audit examples/fails_stale_and_cause.json --today 2026-12-10; then
             echo "The bad example should fail the audit"; exit 1
           fi
+
+  installed:
+    # An installed package, not an editable checkout, must find its own specification.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - name: The installed tool audits from outside the repository
+        run: |
+          cd "$RUNNER_TEMP"
+          aeis audit "$GITHUB_WORKSPACE/examples/activity_ok.json" --today 2026-12-10
