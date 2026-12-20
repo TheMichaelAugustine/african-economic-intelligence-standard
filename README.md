@@ -87,6 +87,10 @@ You can adopt the standard without using this code. Write each record to the [re
 
 This repository is maintained by Michael Augustine, who is also the founder of Juliana Systems Limited, a company that applies this approach in a commercial product. The standard is published separately so that it is not owned by one vendor. See [GOVERNANCE.md](GOVERNANCE.md).
 
+## Credits
+
+The African Economic Intelligence Standard is designed by Michael Augustine and fully attributed to him. See [CREDITS.md](CREDITS.md) for authorship, the tools used in its technical execution, and how to cite it.
+
 ## Contributing
 
 Reviews, challenges and adoption reports are welcome, especially from people who build for small operators or who work with them. Read [CONTRIBUTING.md](CONTRIBUTING.md).

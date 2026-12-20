@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New `CREDITS.md`: authorship, technical execution, and how to cite the standard.
 - The specification is now shipped inside the package. Before this change, `pip install .` (without `-e`) gave a tool that could not find its own register and crashed on every audit. CI now tests an installed copy.
 - New `spec/rules.json`: the register of audit findings, with each code's severity and the conformance level it blocks. The engine takes severities and the Level 1 blockers from it, so they are defined in one place.
 - The engine reads the allowed values of `kind`, `confidence`, `status`, `economy` and `comparator.type`, and the required fields, from the record schema instead of keeping its own copies. Tests fail if the schema and the registers disagree.
