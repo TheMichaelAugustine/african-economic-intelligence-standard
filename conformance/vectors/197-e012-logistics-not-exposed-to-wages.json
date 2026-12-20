@@ -1,0 +1,52 @@
+{
+  "id": "e012-logistics-not-exposed-to-wages",
+  "rules": [
+    "E012"
+  ],
+  "description": "The logistics area is not exposed to wages in the register.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e012-logistics-not-exposed-to-wages",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "wages",
+        "as_of": "2026-12-09",
+        "stale_after": "2027-01-09",
+        "value": 1.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "exposure": [
+      {
+        "area": "logistics",
+        "primitive": "wages",
+        "share": 0.2,
+        "basis": "Riders' pay"
+      }
+    ]
+  },
+  "expect": {
+    "errors": [
+      "E012"
+    ],
+    "warnings": []
+  }
+}

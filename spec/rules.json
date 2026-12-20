@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "draft",
   "note": "The register of audit findings. Every finding an implementation reports must use a code from this register, with the severity given here. A code is never reused for a different rule, even after the rule is withdrawn. 'blocks_level' is the conformance level a record cannot reach while it has the finding; null means the finding does not block any level. 'patterns' lists the phrases a text check looks for, by language: each is a regular expression, matched case-insensitively and on word boundaries, against the primary, context and note joined by spaces. They are a first screen, not a judgement of meaning. English is specified; French is a draft awaiting native review.",
   "rules": [

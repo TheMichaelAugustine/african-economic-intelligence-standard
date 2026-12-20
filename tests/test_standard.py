@@ -524,11 +524,11 @@ class FullRegisterTests(unittest.TestCase):
 
 
 class AreaTests(unittest.TestCase):
-    def test_twenty_areas(self):
+    def test_twenty_four_areas(self):
         areas = load_areas()
-        self.assertEqual(len(areas), 20)
-        self.assertEqual(sum(a["economy"] == "personal" for a in areas.values()), 4)
-        self.assertEqual(sum(a["economy"] == "business" for a in areas.values()), 16)
+        self.assertEqual(len(areas), 24)
+        self.assertEqual(sum(a["economy"] == "personal" for a in areas.values()), 6)
+        self.assertEqual(sum(a["economy"] == "business" for a in areas.values()), 18)
         self.assertEqual(sorted(a["id"] for a in areas.values() if a["depth"] == "light"),
                          ["online_identity", "reports", "support", "website"])
 
@@ -537,7 +537,7 @@ class AreaTests(unittest.TestCase):
         count = {}
         for a in areas.values():
             count[a["group"]] = count.get(a["group"], 0) + 1
-        self.assertEqual(count, {"personal": 4, "commerce": 7, "organisation": 4, "money": 5})
+        self.assertEqual(count, {"personal": 6, "commerce": 9, "organisation": 4, "money": 5})
 
     def test_names_are_plain(self):
         for a in load_areas().values():
@@ -588,6 +588,62 @@ class AreaTests(unittest.TestCase):
             self.assertTrue(bound - {"fx", "rates"}, a["id"])
 
 
+class FinanceShareTests(unittest.TestCase):
+    """Finance is one part of economic life, never most of the register. These tests fail if it grows past a quarter."""
+
+    LIMIT = 0.25
+
+    def test_finance_is_at_most_a_quarter_of_the_measures(self):
+        measures = load_measures()
+        finance = [m for m in measures.values() if m["counts_as_finance"]]
+        self.assertLessEqual(len(finance) / len(measures), self.LIMIT, [m["id"] for m in finance])
+
+    def test_finance_is_at_most_a_quarter_of_the_areas(self):
+        areas = load_areas()
+        finance = [a for a in areas.values() if a["counts_as_finance"]]
+        self.assertLessEqual(len(finance) / len(areas), self.LIMIT, [a["id"] for a in finance])
+
+    def test_every_measure_and_area_says_whether_it_counts_as_finance(self):
+        for m in load_measures().values():
+            self.assertIsInstance(m["counts_as_finance"], bool, m["id"])
+        for a in load_areas().values():
+            self.assertIsInstance(a["counts_as_finance"], bool, a["id"])
+
+    def test_every_non_finance_area_has_a_measure_that_is_not_finance(self):
+        measures = load_measures()
+        for a in load_areas().values():
+            if a["counts_as_finance"] or a["depth"] == "light" and not a["measures"]:
+                continue
+            others = [m for m in a["measures"] if not measures[m]["counts_as_finance"]]
+            self.assertTrue(others, a["id"])
+
+    def test_each_economy_has_measures_that_are_not_about_money(self):
+        measures = load_measures()
+        for econ in ("personal", "business"):
+            mine = [m for m in measures.values() if econ in m["economies"]]
+            other = [m for m in mine if not m["counts_as_finance"]]
+            self.assertGreaterEqual(len(other) / len(mine), 0.6, econ)
+
+    def test_good_examples_are_at_most_a_quarter_finance(self):
+        measures = load_measures()
+        used = []
+        for path in sorted((ROOT / "examples").glob("*_ok.json")):
+            for m in json.loads(path.read_text(encoding="utf-8")).get("measures", []):
+                used.append(m["measure"])
+        finance = [m for m in used if measures[m]["counts_as_finance"]]
+        self.assertGreaterEqual(len(used), 8)
+        self.assertLessEqual(len(finance) / len(used), self.LIMIT, finance)
+
+    def test_passing_measure_vectors_are_at_most_a_quarter_finance(self):
+        measures = load_measures()
+        used = []
+        for path in (ROOT / "conformance" / "vectors").glob("*pass-measure-*.json"):
+            for m in json.loads(path.read_text(encoding="utf-8"))["record"]["measures"]:
+                used.append(m["measure"])
+        finance = [m for m in used if measures[m]["counts_as_finance"]]
+        self.assertLessEqual(len(finance) / len(used), 0.25, len(finance))
+
+
 class MeasureTests(unittest.TestCase):
     def test_every_measure_has_a_formula_and_the_same_inputs(self):
         measures = load_measures()
@@ -599,6 +655,10 @@ class MeasureTests(unittest.TestCase):
 
     def test_known_values(self):
         cases = {
+            "stock_out_percent": (dict(days_out_of_stock=6, days_in_period=30), 20),
+            "reach_growth_percent": (dict(reach_now=1500, reach_then=1200), 25),
+            "average_fulfilment_days": (dict(total_days=90, orders_delivered=30), 3),
+            "power_availability_percent": (dict(hours_supplied=540, hours_in_period=720), 75),
             "real_amount": (dict(nominal=100000, index_then=100, index_now=125), 80000),
             "margin_percent": (dict(revenue=500000, cost=380000), 24),
             "runway_days": (dict(cash=900000, monthly_outflow=300000), 90),
@@ -704,10 +764,10 @@ class SpecVersionTests(unittest.TestCase):
         from aeis import __version__
         for name in ("primitives", "stressors", "measures", "economy-areas", "languages", "rules"):
             data = json.loads((SPEC / f"{name}.json").read_text(encoding="utf-8"))
-            self.assertEqual(data["version"], "0.5.0", name)
-        self.assertEqual(__version__, "0.5.0")
+            self.assertEqual(data["version"], "0.5.1", name)
+        self.assertEqual(__version__, "0.5.1")
         for code in country_codes():
-            self.assertEqual(load_country(code)["version"], "0.5.0", code)
+            self.assertEqual(load_country(code)["version"], "0.5.1", code)
 
     def test_no_em_dashes_in_the_specification(self):
         for path in list(SPEC.rglob("*.json")) + list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]:

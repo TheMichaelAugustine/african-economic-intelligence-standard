@@ -1,0 +1,56 @@
+{
+  "record_id": "growth-website-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "business",
+  "kind": "contextual",
+  "primary": "3% of visits to your website became orders in November, and 25% more people follow your business than a year ago.",
+  "context": "Over the same period buying activity in your sector in your state rose 2%.",
+  "note": "12 orders came from 400 visits.",
+  "primitives": [
+    {
+      "primitive": "demand",
+      "as_of": "2026-12-02",
+      "stale_after": "2027-01-15",
+      "value": 2.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your own visits over the previous six months",
+    "period": "6 months"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": null,
+  "figures": null,
+  "status": "current",
+  "measures": [
+    {
+      "measure": "conversion_rate_percent",
+      "inputs": {
+        "orders_placed": 12,
+        "visits": 400
+      },
+      "value": 3
+    },
+    {
+      "measure": "reach_growth_percent",
+      "inputs": {
+        "reach_now": 1500,
+        "reach_then": 1200
+      },
+      "value": 25
+    }
+  ],
+  "exposure": [
+    {
+      "area": "growth",
+      "primitive": "demand",
+      "share": 0.3,
+      "basis": "Share of this area's records that depend on this reading"
+    }
+  ]
+}

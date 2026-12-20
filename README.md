@@ -4,7 +4,7 @@
 
 An open standard, with reference code, for how economic intelligence is made, explained and checked for people and businesses in Africa. It says what evidence a statement about economic life needs, how an outside condition is tied to one operator's own records, how the statement is written so the operator can read it, and how anyone can test that it earned its confidence.
 
-**Status: v0.5, a complete draft ready for independent review.** The whole of economic life is now specified: twelve primitives, twenty areas across the Personal Economy and the Business Economy, eight stressors, sixteen recomputable measures and three country profiles. It has not yet been reviewed by outside reviewers or tested with operators, and every threshold is still marked as proposed. Nothing here is final. See the [roadmap](docs/09-roadmap.md) for what has to happen before v1.0.
+**Status: v0.5.1, a complete draft ready for independent review.** The whole of economic life is now specified: twelve primitives, twenty-four areas across the Personal Economy and the Business Economy, eight stressors, thirty-two recomputable measures and three country profiles. It has not yet been reviewed by outside reviewers or tested with operators, and every threshold is still marked as proposed. Nothing here is final. See the [roadmap](docs/09-roadmap.md) for what has to happen before v1.0.
 
 ## The problem
 
@@ -25,15 +25,15 @@ Most systems hold only the first. This standard defines how to bring the three t
 Version 0.2 checked whether one reading was valid. Version 0.5 specifies how an operator's whole economy is understood.
 
 - **Twelve primitives, all specified.** Prices, Rent, Fuel and Supply (costs); Wages, Markets, Demand and Peers (income and trade); FX and Rates (money); Policy and Infrastructure (the rules and services an operator depends on). Money is two of the twelve. See [primitives](docs/02-primitives.md).
-- **Twenty areas of economic life.** Four in the Personal Economy (Lifestyle, Assets, Investments, Finance) and sixteen in the Business Economy, in three groups: Commerce, Organisation and Money. See [the two economies](docs/07-two-economies.md).
+- **Twenty-four areas of economic life.** Six in the Personal Economy (Lifestyle, Assets, Investments, Finance, Livelihood, Family and care) and eighteen in the Business Economy, in three groups: Commerce, Organisation and Money. Finance is five of the twenty-four, and a test fails if it ever passes a quarter. See [the two economies](docs/07-two-economies.md).
 - **The Exposure model.** How an outside condition is tied to the operator's own records, stated and audited. See [exposure](docs/10-exposure-model.md).
-- **Sixteen recomputable measures.** Real income, margin, replacement cost, runway, days of sales owed and more, each with a formula and a tolerance, each recomputed by the audit. See [measures](docs/11-measures.md).
+- **Thirty-two recomputable measures.** Real income, margin, power availability, delivery times, repeat customers, team hours, supplier lead times, runway and more. Six count as finance. Each has a formula and a tolerance, each recomputed by the audit. See [measures](docs/11-measures.md).
 - **All eight stressors at full detail**, with their own windows, thresholds and the areas they reach, and a rule for several stressors at once. See [stressors](docs/03-stressors.md).
 - **Sources and evidence.** Every threshold says whether it is proposed, sourced or tested. See [sources and evidence](docs/12-sources-and-evidence.md).
 - **Peers and privacy.** A minimum group size, a limit on the attributes that define a group, and a consent rule, all checked by the audit. See [peers](docs/13-peers-and-privacy.md).
 - **Three countries and a language register.** Nigeria, Ghana and Kenya, and phrase lists in English and, as a draft, French. See [country profiles](docs/06-country-profiles.md) and [languages](docs/14-languages.md).
 - **Review and testing protocols**, so that Level 3 and operator testing mean the same thing everywhere. See [review and testing](docs/15-review-and-testing.md).
-- **172 conformance vectors**, up from 42, and a guide to [implementing the standard](docs/16-implementing.md) in another language.
+- **198 conformance vectors**, up from 42, and a guide to [implementing the standard](docs/16-implementing.md) in another language.
 
 ## What is in this repository
 
@@ -41,8 +41,8 @@ Version 0.2 checked whether one reading was valid. Version 0.5 specifies how an 
 | --- | --- | --- |
 | [`docs/`](docs) | The standard, written in plain language | CC BY 4.0 |
 | [`spec/primitives.json`](spec/primitives.json) | The register of twelve economic primitives, with variants, freshness limits, movement tests and peer rules | CC BY 4.0 |
-| [`spec/economy-areas.json`](spec/economy-areas.json) | The twenty areas of economic life and what each is exposed to | CC BY 4.0 |
-| [`spec/measures.json`](spec/measures.json) | The sixteen recomputable measures | CC BY 4.0 |
+| [`spec/economy-areas.json`](spec/economy-areas.json) | The twenty-four areas of economic life and what each is exposed to | CC BY 4.0 |
+| [`spec/measures.json`](spec/measures.json) | The thirty-two recomputable measures | CC BY 4.0 |
 | [`spec/stressors.json`](spec/stressors.json) | The eight stressors, their paths, windows, thresholds and the trigger rule | CC BY 4.0 |
 | [`spec/rules.json`](spec/rules.json) | The register of audit findings: each code, its severity and the conformance level it blocks | CC BY 4.0 |
 | [`spec/languages.json`](spec/languages.json) | The languages the standard knows and how far each is specified | CC BY 4.0 |
@@ -71,7 +71,7 @@ Each country has a [profile](docs/06-country-profiles.md) that says how the twel
 
 ## Personal and business economies
 
-Operators often run both. A record names its economy, and a record in one economy does not draw on the other unless the operator has authorised it. The standard names twenty areas across the two economies. See [personal and business economies](docs/07-two-economies.md).
+Operators often run both. A record names its economy, and a record in one economy does not draw on the other unless the operator has authorised it. The standard names twenty-four areas across the two economies. See [personal and business economies](docs/07-two-economies.md).
 
 ## Conformance
 
@@ -99,7 +99,7 @@ aeis audit examples/fails_stale_and_cause.json --today 2026-12-10
 # work out a measure from its inputs
 aeis measure margin_percent --input revenue=500000 --input cost=380000
 
-# list the twenty areas of economic life, or the measures
+# list the twenty-four areas of economic life, or the measures
 aeis areas
 aeis areas --economy business
 aeis areas --measures

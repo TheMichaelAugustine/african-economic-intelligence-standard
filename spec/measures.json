@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "draft",
-  "note": "Recomputable measures. A record that states a measure carries its inputs and its value, and the audit works the value out again. A value counts as following from its inputs when it is within the tolerance. Tolerances are in the unit of the measure. An input that a formula divides by must be above its stated bound, so no measure divides by zero.",
+  "note": "Recomputable measures. A record that states a measure carries its inputs and its value, and the audit works the value out again. A value counts as following from its inputs when it is within the tolerance. Tolerances are in the unit of the measure. An input that a formula divides by must be above its stated bound, so no measure divides by zero. Each measure says whether it counts as finance. No more than a quarter of the measures may.",
   "measures": [
     {
       "id": "real_amount",
@@ -34,7 +34,8 @@
         "reports",
         "invoicing"
       ],
-      "description": "What an amount held now buys, in the prices of the earlier date. The same rule as the real figure in a record."
+      "description": "What an amount held now buys, in the prices of the earlier date. The same rule as the real figure in a record.",
+      "counts_as_finance": false
     },
     {
       "id": "real_wage_change_percent",
@@ -65,9 +66,11 @@
       ],
       "areas": [
         "personal_finance",
-        "team"
+        "team",
+        "livelihood"
       ],
-      "description": "How much more or less pay buys than it did, after prices. A negative figure means the same pay buys less."
+      "description": "How much more or less pay buys than it did, after prices. A negative figure means the same pay buys less.",
+      "counts_as_finance": false
     },
     {
       "id": "margin_percent",
@@ -93,7 +96,8 @@
         "orders",
         "records"
       ],
-      "description": "What is left of revenue after the cost of what was sold, as a share of revenue."
+      "description": "What is left of revenue after the cost of what was sold, as a share of revenue.",
+      "counts_as_finance": false
     },
     {
       "id": "margin_change_points",
@@ -115,7 +119,8 @@
         "orders",
         "records"
       ],
-      "description": "The change in margin between two periods, in percentage points."
+      "description": "The change in margin between two periods, in percentage points.",
+      "counts_as_finance": false
     },
     {
       "id": "import_cost_local",
@@ -136,9 +141,11 @@
         "catalogue",
         "online_identity",
         "growth",
-        "assets"
+        "assets",
+        "suppliers"
       ],
-      "description": "What an amount priced in a foreign currency costs in the local currency at a stated rate."
+      "description": "What an amount priced in a foreign currency costs in the local currency at a stated rate.",
+      "counts_as_finance": false
     },
     {
       "id": "replacement_cost_change_percent",
@@ -160,9 +167,11 @@
       ],
       "areas": [
         "catalogue",
-        "orders"
+        "orders",
+        "suppliers"
       ],
-      "description": "How much more the same imported stock costs to replace, when only the exchange rate has changed."
+      "description": "How much more the same imported stock costs to replace, when only the exchange rate has changed.",
+      "counts_as_finance": false
     },
     {
       "id": "currency_exposure_percent",
@@ -190,7 +199,8 @@
         "banking",
         "invoicing"
       ],
-      "description": "How much of a total is in a foreign currency, valued in the local currency at the same date."
+      "description": "How much of a total is in a foreign currency, valued in the local currency at the same date.",
+      "counts_as_finance": true
     },
     {
       "id": "runway_days",
@@ -216,7 +226,8 @@
         "banking",
         "records"
       ],
-      "description": "How many days the cash on hand covers at the current rate of spending."
+      "description": "How many days the cash on hand covers at the current rate of spending.",
+      "counts_as_finance": true
     },
     {
       "id": "debt_service_ratio_percent",
@@ -241,7 +252,8 @@
         "personal_finance",
         "banking"
       ],
-      "description": "Repayments in a period as a share of income in the same period."
+      "description": "Repayments in a period as a share of income in the same period.",
+      "counts_as_finance": true
     },
     {
       "id": "monthly_interest",
@@ -262,7 +274,8 @@
         "personal_finance",
         "banking"
       ],
-      "description": "The interest on a balance for one month at a stated annual rate."
+      "description": "The interest on a balance for one month at a stated annual rate.",
+      "counts_as_finance": true
     },
     {
       "id": "real_return_percent",
@@ -287,7 +300,8 @@
         "investments",
         "personal_finance"
       ],
-      "description": "What a return is worth after prices rose over the same period."
+      "description": "What a return is worth after prices rose over the same period.",
+      "counts_as_finance": true
     },
     {
       "id": "receivable_days",
@@ -313,7 +327,8 @@
         "collections",
         "invoicing"
       ],
-      "description": "How many days of sales are still unpaid, from the amount owed and the revenue of the period."
+      "description": "How many days of sales are still unpaid, from the amount owed and the revenue of the period.",
+      "counts_as_finance": true
     },
     {
       "id": "stock_cover_days",
@@ -341,7 +356,8 @@
         "catalogue",
         "orders"
       ],
-      "description": "How many days the stock on hand lasts at the current rate of sales."
+      "description": "How many days the stock on hand lasts at the current rate of sales.",
+      "counts_as_finance": false
     },
     {
       "id": "payroll_share_percent",
@@ -365,7 +381,8 @@
         "team",
         "records"
       ],
-      "description": "The cost of staff in a period as a share of revenue in the same period."
+      "description": "The cost of staff in a period as a share of revenue in the same period.",
+      "counts_as_finance": false
     },
     {
       "id": "effective_tax_rate_percent",
@@ -389,7 +406,8 @@
       "areas": [
         "tax"
       ],
-      "description": "Tax paid as a share of the amount it was charged on."
+      "description": "Tax paid as a share of the amount it was charged on.",
+      "counts_as_finance": false
     },
     {
       "id": "booking_utilisation_percent",
@@ -413,7 +431,403 @@
         "bookings",
         "services"
       ],
-      "description": "How much of the capacity on offer was booked in a period."
+      "description": "How much of the capacity on offer was booked in a period.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "essentials_share_percent",
+      "name": "Share of spending that goes on essentials",
+      "formula": "essentials_spend / total_spend * 100",
+      "inputs": [
+        "essentials_spend",
+        "total_spend"
+      ],
+      "input_bounds": {
+        "total_spend": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal"
+      ],
+      "areas": [
+        "lifestyle"
+      ],
+      "description": "How much of a household's spending goes on food, housing, transport and other things it cannot do without.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "family_cost_share_percent",
+      "name": "Share of spending that goes on family and care",
+      "formula": "family_spend / total_spend * 100",
+      "inputs": [
+        "family_spend",
+        "total_spend"
+      ],
+      "input_bounds": {
+        "total_spend": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal"
+      ],
+      "areas": [
+        "family_and_care"
+      ],
+      "description": "How much of a household's spending goes on school fees, health care and support for relatives.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "income_concentration_percent",
+      "name": "Share of income from the largest source",
+      "formula": "largest_source / total_income * 100",
+      "inputs": [
+        "largest_source",
+        "total_income"
+      ],
+      "input_bounds": {
+        "total_income": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal"
+      ],
+      "areas": [
+        "livelihood"
+      ],
+      "description": "How much of a person's income depends on one employer, client or activity.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "asset_life_used_percent",
+      "name": "Share of an asset's expected life used",
+      "formula": "age_months / expected_life_months * 100",
+      "inputs": [
+        "age_months",
+        "expected_life_months"
+      ],
+      "input_bounds": {
+        "expected_life_months": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal"
+      ],
+      "areas": [
+        "assets"
+      ],
+      "description": "How far through its expected working life something the person owns has come, such as a vehicle, a generator or a phone.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "power_availability_percent",
+      "name": "Share of the period that power was supplied",
+      "formula": "hours_supplied / hours_in_period * 100",
+      "inputs": [
+        "hours_supplied",
+        "hours_in_period"
+      ],
+      "input_bounds": {
+        "hours_in_period": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "lifestyle",
+        "services",
+        "bookings"
+      ],
+      "description": "How much of a period mains power was actually available, whether or not a generator filled the gap.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "connectivity_uptime_percent",
+      "name": "Share of the period that the connection worked",
+      "formula": "minutes_up / minutes_in_period * 100",
+      "inputs": [
+        "minutes_up",
+        "minutes_in_period"
+      ],
+      "input_bounds": {
+        "minutes_in_period": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "website",
+        "support",
+        "online_identity"
+      ],
+      "description": "How much of a period the business's internet connection or website was working.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "average_fulfilment_days",
+      "name": "Average days from order to delivery",
+      "formula": "total_days / orders_delivered",
+      "inputs": [
+        "total_days",
+        "orders_delivered"
+      ],
+      "input_bounds": {
+        "orders_delivered": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "days",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "orders",
+        "logistics"
+      ],
+      "description": "How long customers wait on average between placing an order and receiving it.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "on_time_delivery_percent",
+      "name": "Share of deliveries made on time",
+      "formula": "delivered_on_time / delivered * 100",
+      "inputs": [
+        "delivered_on_time",
+        "delivered"
+      ],
+      "input_bounds": {
+        "delivered": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "orders",
+        "logistics"
+      ],
+      "description": "How many deliveries reached the customer by the date that was promised.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "repeat_customer_percent",
+      "name": "Share of customers who came back",
+      "formula": "repeat_customers / customers_served * 100",
+      "inputs": [
+        "repeat_customers",
+        "customers_served"
+      ],
+      "input_bounds": {
+        "customers_served": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "customers",
+        "growth"
+      ],
+      "description": "How many of the customers served in a period had bought from the business before.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "conversion_rate_percent",
+      "name": "Share of visits that became orders",
+      "formula": "orders_placed / visits * 100",
+      "inputs": [
+        "orders_placed",
+        "visits"
+      ],
+      "input_bounds": {
+        "visits": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "website",
+        "growth"
+      ],
+      "description": "How many visits to the website or the shop front ended in an order.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "support_response_hours",
+      "name": "Average hours to answer a customer",
+      "formula": "total_response_hours / requests_answered",
+      "inputs": [
+        "total_response_hours",
+        "requests_answered"
+      ],
+      "input_bounds": {
+        "requests_answered": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "hours",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "support"
+      ],
+      "description": "How long customers wait on average for the first answer to a question or a complaint.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "team_utilisation_percent",
+      "name": "Share of available hours worked",
+      "formula": "hours_worked / hours_available * 100",
+      "inputs": [
+        "hours_worked",
+        "hours_available"
+      ],
+      "input_bounds": {
+        "hours_available": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "team"
+      ],
+      "description": "How much of the time the team could work was spent working on the business.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "staff_turnover_percent",
+      "name": "Share of the team that left",
+      "formula": "leavers / average_headcount * 100",
+      "inputs": [
+        "leavers",
+        "average_headcount"
+      ],
+      "input_bounds": {
+        "average_headcount": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "team"
+      ],
+      "description": "How many people left the team in a period, as a share of the average number of people on it.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "supplier_lead_time_days",
+      "name": "Average days from ordering to receiving supplies",
+      "formula": "total_lead_days / deliveries",
+      "inputs": [
+        "total_lead_days",
+        "deliveries"
+      ],
+      "input_bounds": {
+        "deliveries": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "days",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "suppliers"
+      ],
+      "description": "How long the business waits on average between ordering from a supplier and receiving the goods.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "stock_out_percent",
+      "name": "Share of days an item was out of stock",
+      "formula": "days_out_of_stock / days_in_period * 100",
+      "inputs": [
+        "days_out_of_stock",
+        "days_in_period"
+      ],
+      "input_bounds": {
+        "days_in_period": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "catalogue",
+        "suppliers"
+      ],
+      "description": "How many days in a period a product the business sells could not be sold because there was none.",
+      "counts_as_finance": false
+    },
+    {
+      "id": "reach_growth_percent",
+      "name": "Change in the number of people reached",
+      "formula": "(reach_now / reach_then - 1) * 100",
+      "inputs": [
+        "reach_now",
+        "reach_then"
+      ],
+      "input_bounds": {
+        "reach_then": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "growth",
+        "online_identity"
+      ],
+      "description": "How much the number of people who see or follow the business has changed between two periods.",
+      "counts_as_finance": false
     }
   ]
 }

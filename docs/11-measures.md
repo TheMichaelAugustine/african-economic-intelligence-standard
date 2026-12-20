@@ -36,6 +36,22 @@ A record that states a measure names its `economy`.
 | `payroll_share_percent` | Payroll as a share of revenue | `payroll / revenue * 100` | percent | 0.1 | business |
 | `effective_tax_rate_percent` | Effective tax rate | `tax_paid / taxable_base * 100` | percent | 0.1 | personal and business |
 | `booking_utilisation_percent` | Share of available slots booked | `booked_slots / available_slots * 100` | percent | 0.1 | business |
+| `essentials_share_percent` | Share of spending that goes on essentials | `essentials_spend / total_spend * 100` | percent | 0.1 | personal |
+| `family_cost_share_percent` | Share of spending that goes on family and care | `family_spend / total_spend * 100` | percent | 0.1 | personal |
+| `income_concentration_percent` | Share of income from the largest source | `largest_source / total_income * 100` | percent | 0.1 | personal |
+| `asset_life_used_percent` | Share of an asset's expected life used | `age_months / expected_life_months * 100` | percent | 0.1 | personal |
+| `power_availability_percent` | Share of the period that power was supplied | `hours_supplied / hours_in_period * 100` | percent | 0.1 | personal and business |
+| `connectivity_uptime_percent` | Share of the period that the connection worked | `minutes_up / minutes_in_period * 100` | percent | 0.1 | business |
+| `average_fulfilment_days` | Average days from order to delivery | `total_days / orders_delivered` | days | 0.1 | business |
+| `on_time_delivery_percent` | Share of deliveries made on time | `delivered_on_time / delivered * 100` | percent | 0.1 | business |
+| `repeat_customer_percent` | Share of customers who came back | `repeat_customers / customers_served * 100` | percent | 0.1 | business |
+| `conversion_rate_percent` | Share of visits that became orders | `orders_placed / visits * 100` | percent | 0.1 | business |
+| `support_response_hours` | Average hours to answer a customer | `total_response_hours / requests_answered` | hours | 0.1 | business |
+| `team_utilisation_percent` | Share of available hours worked | `hours_worked / hours_available * 100` | percent | 0.1 | business |
+| `staff_turnover_percent` | Share of the team that left | `leavers / average_headcount * 100` | percent | 0.1 | business |
+| `supplier_lead_time_days` | Average days from ordering to receiving supplies | `total_lead_days / deliveries` | days | 0.1 | business |
+| `stock_out_percent` | Share of days an item was out of stock | `days_out_of_stock / days_in_period * 100` | percent | 0.1 | business |
+| `reach_growth_percent` | Change in the number of people reached | `(reach_now / reach_then - 1) * 100` | percent | 0.1 | business |
 
 ## The rules
 
@@ -48,11 +64,11 @@ A record that states a measure names its `economy`.
 | Measure | Areas |
 | --- | --- |
 | real_amount | lifestyle, assets, personal_finance, records, reports, invoicing |
-| real_wage_change_percent | personal_finance, team |
+| real_wage_change_percent | personal_finance, team, livelihood |
 | margin_percent | catalogue, services, orders, records |
 | margin_change_points | catalogue, services, orders, records |
-| import_cost_local | catalogue, online_identity, growth, assets |
-| replacement_cost_change_percent | catalogue, orders |
+| import_cost_local | catalogue, online_identity, growth, assets, suppliers |
+| replacement_cost_change_percent | catalogue, orders, suppliers |
 | currency_exposure_percent | assets, investments, personal_finance, banking, invoicing |
 | runway_days | personal_finance, banking, records |
 | debt_service_ratio_percent | personal_finance, banking |
@@ -63,6 +79,22 @@ A record that states a measure names its `economy`.
 | payroll_share_percent | team, records |
 | effective_tax_rate_percent | tax |
 | booking_utilisation_percent | bookings, services |
+| essentials_share_percent | lifestyle |
+| family_cost_share_percent | family_and_care |
+| income_concentration_percent | livelihood |
+| asset_life_used_percent | assets |
+| power_availability_percent | lifestyle, services, bookings |
+| connectivity_uptime_percent | website, support, online_identity |
+| average_fulfilment_days | orders, logistics |
+| on_time_delivery_percent | orders, logistics |
+| repeat_customer_percent | customers, growth |
+| conversion_rate_percent | website, growth |
+| support_response_hours | support |
+| team_utilisation_percent | team |
+| staff_turnover_percent | team |
+| supplier_lead_time_days | suppliers |
+| stock_out_percent | catalogue, suppliers |
+| reach_growth_percent | growth, online_identity |
 
 ## Why the formulas are in the register
 

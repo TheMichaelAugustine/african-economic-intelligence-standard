@@ -3,7 +3,7 @@
   "rules": [
     "E001"
   ],
-  "description": "An area that is not one of the 20.",
+  "description": "An area that is not in the register.",
   "today": "2026-12-10",
   "record": {
     "record_id": "vector-e001-exposure-unknown-area",

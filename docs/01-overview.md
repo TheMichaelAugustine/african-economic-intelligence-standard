@@ -11,9 +11,9 @@ An operator's economic life is wider than their money. A person lives, owns, inv
 | Layer | What it holds | Where it is specified |
 | --- | --- | --- |
 | Outside conditions | Twelve primitives, in four families | [Primitives](02-primitives.md) |
-| The operator's own life | Twenty areas: four personal, sixteen business | [Two economies](07-two-economies.md) |
+| The operator's own life | Twenty-four areas: six personal, eighteen business | [Two economies](07-two-economies.md) |
 | How the two meet | The Exposure model | [Exposure](10-exposure-model.md) |
-| What a condition does | Eight stressors and sixteen measures | [Stressors](03-stressors.md), [Measures](11-measures.md) |
+| What a condition does | Eight stressors and thirty-two measures | [Stressors](03-stressors.md), [Measures](11-measures.md) |
 | What is said | The intelligence record and the plain-language rules | [Record](04-intelligence-record.md), [Plain language](05-plain-language-standard.md) |
 
 ## The three realities
@@ -44,7 +44,7 @@ An activity reading needs no outside condition. A contextual reading uses an out
 
 ## Scope
 
-In scope for v0.5: the primitive register, the twenty areas and the Exposure model, the measures register, the stressor rules, the intelligence record, the plain-language standard and its language register, country profiles, the personal and business economy boundary, the peer rules, conformance levels, the review and testing protocols, a reference engine and an audit checker.
+In scope for v0.5.1: the primitive register, the twenty-four areas and the Exposure model, the measures register, the stressor rules, the intelligence record, the plain-language standard and its language register, country profiles, the personal and business economy boundary, the peer rules, conformance levels, the review and testing protocols, a reference engine and an audit checker.
 
 Out of scope: choosing or licensing data sources, forecasting, recommendations, calibrated weights or models of effect, and any product features beyond the reading itself.
 

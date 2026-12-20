@@ -1,0 +1,56 @@
+{
+  "record_id": "power-connectivity-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "business",
+  "kind": "contextual",
+  "primary": "Mains power was on for 75% of November, and your connection worked for 95% of it.",
+  "context": "Over the same period the cost of power in your area rose 2%.",
+  "note": "Your website was reachable for 38,000 of the 40,000 minutes in the period.",
+  "primitives": [
+    {
+      "primitive": "infrastructure",
+      "as_of": "2026-12-02",
+      "stale_after": "2027-01-15",
+      "value": 2.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your own record over the previous six months",
+    "period": "6 months"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": null,
+  "figures": null,
+  "status": "current",
+  "measures": [
+    {
+      "measure": "power_availability_percent",
+      "inputs": {
+        "hours_supplied": 540,
+        "hours_in_period": 720
+      },
+      "value": 75
+    },
+    {
+      "measure": "connectivity_uptime_percent",
+      "inputs": {
+        "minutes_up": 38000,
+        "minutes_in_period": 40000
+      },
+      "value": 95
+    }
+  ],
+  "exposure": [
+    {
+      "area": "website",
+      "primitive": "infrastructure",
+      "share": 0.3,
+      "basis": "Share of this area's records that depend on this reading"
+    }
+  ]
+}

@@ -75,6 +75,70 @@ def _booking_utilisation_percent(i):
     return i["booked_slots"] / i["available_slots"] * 100
 
 
+def _essentials_share_percent(i):
+    return i["essentials_spend"] / i["total_spend"] * 100
+
+
+def _family_cost_share_percent(i):
+    return i["family_spend"] / i["total_spend"] * 100
+
+
+def _income_concentration_percent(i):
+    return i["largest_source"] / i["total_income"] * 100
+
+
+def _asset_life_used_percent(i):
+    return i["age_months"] / i["expected_life_months"] * 100
+
+
+def _power_availability_percent(i):
+    return i["hours_supplied"] / i["hours_in_period"] * 100
+
+
+def _connectivity_uptime_percent(i):
+    return i["minutes_up"] / i["minutes_in_period"] * 100
+
+
+def _average_fulfilment_days(i):
+    return i["total_days"] / i["orders_delivered"]
+
+
+def _on_time_delivery_percent(i):
+    return i["delivered_on_time"] / i["delivered"] * 100
+
+
+def _repeat_customer_percent(i):
+    return i["repeat_customers"] / i["customers_served"] * 100
+
+
+def _conversion_rate_percent(i):
+    return i["orders_placed"] / i["visits"] * 100
+
+
+def _support_response_hours(i):
+    return i["total_response_hours"] / i["requests_answered"]
+
+
+def _team_utilisation_percent(i):
+    return i["hours_worked"] / i["hours_available"] * 100
+
+
+def _staff_turnover_percent(i):
+    return i["leavers"] / i["average_headcount"] * 100
+
+
+def _supplier_lead_time_days(i):
+    return i["total_lead_days"] / i["deliveries"]
+
+
+def _stock_out_percent(i):
+    return i["days_out_of_stock"] / i["days_in_period"] * 100
+
+
+def _reach_growth_percent(i):
+    return (i["reach_now"] / i["reach_then"] - 1) * 100
+
+
 FORMULAS = {
     "real_amount": _real_amount,
     "real_wage_change_percent": _real_wage_change_percent,
@@ -92,6 +156,22 @@ FORMULAS = {
     "payroll_share_percent": _payroll_share_percent,
     "effective_tax_rate_percent": _effective_tax_rate_percent,
     "booking_utilisation_percent": _booking_utilisation_percent,
+    "essentials_share_percent": _essentials_share_percent,
+    "family_cost_share_percent": _family_cost_share_percent,
+    "income_concentration_percent": _income_concentration_percent,
+    "asset_life_used_percent": _asset_life_used_percent,
+    "power_availability_percent": _power_availability_percent,
+    "connectivity_uptime_percent": _connectivity_uptime_percent,
+    "average_fulfilment_days": _average_fulfilment_days,
+    "on_time_delivery_percent": _on_time_delivery_percent,
+    "repeat_customer_percent": _repeat_customer_percent,
+    "conversion_rate_percent": _conversion_rate_percent,
+    "support_response_hours": _support_response_hours,
+    "team_utilisation_percent": _team_utilisation_percent,
+    "staff_turnover_percent": _staff_turnover_percent,
+    "supplier_lead_time_days": _supplier_lead_time_days,
+    "stock_out_percent": _stock_out_percent,
+    "reach_growth_percent": _reach_growth_percent,
 }
 
 

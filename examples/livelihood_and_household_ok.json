@@ -1,0 +1,64 @@
+{
+  "record_id": "livelihood-household-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "personal",
+  "kind": "contextual",
+  "primary": "Three clients paid you in November, and one of them paid 60% of your income.",
+  "context": "Over the same period pay for your kind of work in your state rose 2%.",
+  "note": "Your household spent 60% of its money on essentials and 15% on family and care.",
+  "primitives": [
+    {
+      "primitive": "wages",
+      "as_of": "2026-12-02",
+      "stale_after": "2027-01-15",
+      "value": 2.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your own income over the previous six months",
+    "period": "6 months"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": null,
+  "figures": null,
+  "status": "current",
+  "measures": [
+    {
+      "measure": "income_concentration_percent",
+      "inputs": {
+        "largest_source": 240000,
+        "total_income": 400000
+      },
+      "value": 60
+    },
+    {
+      "measure": "essentials_share_percent",
+      "inputs": {
+        "essentials_spend": 180000,
+        "total_spend": 300000
+      },
+      "value": 60
+    },
+    {
+      "measure": "family_cost_share_percent",
+      "inputs": {
+        "family_spend": 45000,
+        "total_spend": 300000
+      },
+      "value": 15
+    }
+  ],
+  "exposure": [
+    {
+      "area": "livelihood",
+      "primitive": "wages",
+      "share": 0.3,
+      "basis": "Share of this area's records that depend on this reading"
+    }
+  ]
+}

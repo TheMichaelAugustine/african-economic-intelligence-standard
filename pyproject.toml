@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aeis"
-version = "0.5.0"
+version = "0.5.1"
 description = "Reference engine and audit checker for the African Economic Intelligence Standard (the Economic-Life Intelligence Standard, v0.5)"
 readme = "README.md"
 requires-python = ">=3.9"

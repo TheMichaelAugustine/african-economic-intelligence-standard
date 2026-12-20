@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.1
+
+A rebalance. 0.5.0 specified the whole of economic life at the top but let money carry most of what could be computed: 14 of its 16 measures were amounts of money or ratios of money. 0.5.1 corrects that. It changes no existing rule, record or vector, so every record valid under 0.5.0 stays valid.
+
+- Sixteen new measures that are not about money: share of spending on essentials, share on family and care, income concentration, share of an asset's life used, power availability, connectivity uptime, days from order to delivery, deliveries on time, repeat customers, conversion rate, hours to answer a customer, team hours used, staff turnover, supplier lead time, days out of stock and growth in reach. There are now 32. Six count as finance.
+- Four new areas: Livelihood and Family and care in the Personal Economy, and Suppliers and Logistics in the Business Economy. There are now 24: six personal and eighteen business. Five count as finance. The new areas are reached by the stressors that touch them.
+- Every measure and every area now says whether it counts as finance (`counts_as_finance`).
+- Four new tests fail if finance is more than a quarter of the measures, the areas, the passing measure vectors or the good examples. The rule is also written into the governance page.
+- Six new examples, none of them finance, and 26 new conformance vectors (173 to 198), one for each new measure, one exposure for each new area, and the cases that break the new rules.
+- The record schema accepts the new measures and areas, and still rejects measures with missing or extra inputs.
+- The documentation tables for the areas and the measures are regenerated from the register.
+- Not changed: no outside review and no operator testing has happened. Every threshold is still proposed.
+
 ## 0.5.0
 
 The Economic-Life Intelligence Standard. A complete specification of economic life, ready for independent review. The standard keeps its name, repository and package. This edition is called the Economic-Life Intelligence Standard because it specifies the whole of an operator's economic life, not one reading at a time.

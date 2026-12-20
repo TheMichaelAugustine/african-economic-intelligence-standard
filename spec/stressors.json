@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "draft",
   "note": "Credit squeeze is carried by Rate move. Thresholds and windows are initial values, to be tested: each carries an evidence status. 'touches' lists the economy areas through which the stressor reaches an operator, and every area listed is exposed to at least one primitive that signals the stressor.",
   "trigger_rule": {
@@ -70,7 +70,9 @@
         "personal": [
           "lifestyle",
           "personal_finance",
-          "assets"
+          "assets",
+          "livelihood",
+          "family_and_care"
         ],
         "business": [
           "catalogue",
@@ -79,7 +81,9 @@
           "bookings",
           "customers",
           "team",
-          "records"
+          "records",
+          "suppliers",
+          "logistics"
         ]
       }
     },
@@ -168,7 +172,8 @@
           "lifestyle",
           "assets",
           "investments",
-          "personal_finance"
+          "personal_finance",
+          "family_and_care"
         ],
         "business": [
           "catalogue",
@@ -179,7 +184,8 @@
           "invoicing",
           "online_identity",
           "growth",
-          "tax"
+          "tax",
+          "suppliers"
         ]
       }
     },
@@ -236,7 +242,8 @@
       "touches": {
         "personal": [
           "lifestyle",
-          "personal_finance"
+          "personal_finance",
+          "livelihood"
         ],
         "business": [
           "catalogue",
@@ -296,12 +303,15 @@
       },
       "touches": {
         "personal": [
-          "lifestyle"
+          "lifestyle",
+          "family_and_care"
         ],
         "business": [
           "catalogue",
           "orders",
-          "services"
+          "services",
+          "suppliers",
+          "logistics"
         ]
       }
     },
@@ -358,7 +368,8 @@
       "touches": {
         "personal": [
           "lifestyle",
-          "personal_finance"
+          "personal_finance",
+          "livelihood"
         ],
         "business": [
           "catalogue",
@@ -425,7 +436,9 @@
           "lifestyle",
           "personal_finance",
           "assets",
-          "investments"
+          "investments",
+          "livelihood",
+          "family_and_care"
         ],
         "business": [
           "tax",
@@ -438,7 +451,9 @@
           "banking",
           "collections",
           "website",
-          "online_identity"
+          "online_identity",
+          "suppliers",
+          "logistics"
         ]
       }
     },
@@ -485,7 +500,9 @@
       "touches": {
         "personal": [
           "lifestyle",
-          "personal_finance"
+          "personal_finance",
+          "livelihood",
+          "family_and_care"
         ],
         "business": [
           "orders",
@@ -496,7 +513,9 @@
           "online_identity",
           "growth",
           "banking",
-          "services"
+          "services",
+          "suppliers",
+          "logistics"
         ]
       }
     }

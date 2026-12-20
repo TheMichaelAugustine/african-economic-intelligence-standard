@@ -1,0 +1,56 @@
+{
+  "record_id": "suppliers-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "business",
+  "kind": "contextual",
+  "primary": "Your suppliers took 14 days on average to deliver in November, and one product was out of stock on 6 days of 30.",
+  "context": "Over the same period the lead time for goods like yours in your state rose 2 days.",
+  "note": "Your longest wait was for goods from your main supplier.",
+  "primitives": [
+    {
+      "primitive": "supply",
+      "as_of": "2026-12-02",
+      "stale_after": "2027-01-15",
+      "value": 2.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your own orders over the previous six months",
+    "period": "6 months"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": null,
+  "figures": null,
+  "status": "current",
+  "measures": [
+    {
+      "measure": "supplier_lead_time_days",
+      "inputs": {
+        "total_lead_days": 84,
+        "deliveries": 6
+      },
+      "value": 14
+    },
+    {
+      "measure": "stock_out_percent",
+      "inputs": {
+        "days_out_of_stock": 6,
+        "days_in_period": 30
+      },
+      "value": 20
+    }
+  ],
+  "exposure": [
+    {
+      "area": "suppliers",
+      "primitive": "supply",
+      "share": 0.3,
+      "basis": "Share of this area's records that depend on this reading"
+    }
+  ]
+}

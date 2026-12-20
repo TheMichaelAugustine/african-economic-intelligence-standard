@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "draft",
-  "note": "The 20 areas of economic life that the standard covers: four in the Personal Economy and sixteen in the Business Economy. Each area says what records it holds, which primitives it is exposed to and how, and which recomputable measures apply. 'full' depth means the area is specified to the same detail as the others; 'light' means its economic exposure is thinner and the specification is shorter on purpose. The names are plain. A product's own names for these areas are mapped in the documentation, not here.",
+  "note": "The 24 areas of economic life that the standard covers: six in the Personal Economy and eighteen in the Business Economy. Each area says what records it holds, which primitives it is exposed to and how, and which recomputable measures apply. 'full' depth means the area is specified to the same detail as the others; 'light' means its economic exposure is thinner and the specification is shorter on purpose. The names are plain. A product's own names for these areas are mapped in the documentation, not here. Each area says whether it counts as finance. No more than a quarter of the areas may.",
   "groups": {
     "personal": "The four states of a person's economic life.",
     "commerce": "How a business sells and serves.",
@@ -54,8 +54,11 @@
         }
       ],
       "measures": [
-        "real_amount"
-      ]
+        "real_amount",
+        "essentials_share_percent",
+        "power_availability_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "assets",
@@ -95,9 +98,11 @@
       ],
       "measures": [
         "real_amount",
+        "import_cost_local",
         "currency_exposure_percent",
-        "import_cost_local"
-      ]
+        "asset_life_used_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "investments",
@@ -135,9 +140,10 @@
         }
       ],
       "measures": [
-        "real_return_percent",
-        "currency_exposure_percent"
-      ]
+        "currency_exposure_percent",
+        "real_return_percent"
+      ],
+      "counts_as_finance": true
     },
     {
       "id": "personal_finance",
@@ -190,12 +196,108 @@
       "measures": [
         "real_amount",
         "real_wage_change_percent",
+        "currency_exposure_percent",
         "runway_days",
         "debt_service_ratio_percent",
         "monthly_interest",
-        "real_return_percent",
-        "currency_exposure_percent"
-      ]
+        "real_return_percent"
+      ],
+      "counts_as_finance": true
+    },
+    {
+      "id": "livelihood",
+      "economy": "personal",
+      "group": "personal",
+      "name": "Livelihood",
+      "depth": "full",
+      "description": "How the person earns: the work they do, who pays them and how steady it is.",
+      "holds": [
+        "Sources of income and what each pays",
+        "The kind of work and the sector it sits in",
+        "Hours worked and when pay arrives",
+        "Employers, clients and contracts",
+        "Skills and the demand for them"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "wages",
+          "how": "What the market pays for the person's kind of work."
+        },
+        {
+          "primitive": "demand",
+          "how": "Whether there is work for the person's trade or sector."
+        },
+        {
+          "primitive": "fuel",
+          "how": "The cost of getting to work and between jobs."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Power and connectivity that remote or trade work depends on."
+        },
+        {
+          "primitive": "policy",
+          "how": "Taxes, levies and rules that apply to the person's work."
+        },
+        {
+          "primitive": "prices",
+          "how": "What the person's pay can buy."
+        },
+        {
+          "primitive": "peers",
+          "how": "How the person's pay and hours compare with others in the same work."
+        }
+      ],
+      "measures": [
+        "real_wage_change_percent",
+        "income_concentration_percent"
+      ],
+      "counts_as_finance": false
+    },
+    {
+      "id": "family_and_care",
+      "economy": "personal",
+      "group": "personal",
+      "name": "Family and care",
+      "depth": "full",
+      "description": "What the household owes to the people it looks after: school fees, health care and support for relatives.",
+      "holds": [
+        "School and training fees",
+        "Health care costs and where care is received",
+        "Support sent to relatives",
+        "Dependants and their needs",
+        "Insurance and savings set aside for family"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "prices",
+          "how": "The cost of school supplies, food and medicines."
+        },
+        {
+          "primitive": "fx",
+          "how": "Fees, remittances or treatment paid for in another currency."
+        },
+        {
+          "primitive": "policy",
+          "how": "Fees, levies and rules for schools and clinics."
+        },
+        {
+          "primitive": "supply",
+          "how": "Whether medicines and school supplies can be had."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Transport to school, clinic and relatives."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Power and connectivity for study and for care at home."
+        }
+      ],
+      "measures": [
+        "family_cost_share_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "catalogue",
@@ -241,8 +343,10 @@
         "margin_change_points",
         "import_cost_local",
         "replacement_cost_change_percent",
-        "stock_cover_days"
-      ]
+        "stock_cover_days",
+        "stock_out_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "services",
@@ -285,8 +389,10 @@
       "measures": [
         "margin_percent",
         "margin_change_points",
-        "booking_utilisation_percent"
-      ]
+        "booking_utilisation_percent",
+        "power_availability_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "orders",
@@ -329,9 +435,12 @@
       "measures": [
         "margin_percent",
         "margin_change_points",
+        "replacement_cost_change_percent",
         "stock_cover_days",
-        "replacement_cost_change_percent"
-      ]
+        "average_fulfilment_days",
+        "on_time_delivery_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "bookings",
@@ -372,8 +481,10 @@
         }
       ],
       "measures": [
-        "booking_utilisation_percent"
-      ]
+        "booking_utilisation_percent",
+        "power_availability_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "website",
@@ -401,7 +512,11 @@
           "how": "Rules on selling and collecting data online."
         }
       ],
-      "measures": []
+      "measures": [
+        "connectivity_uptime_percent",
+        "conversion_rate_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "customers",
@@ -438,8 +553,10 @@
         }
       ],
       "measures": [
-        "receivable_days"
-      ]
+        "receivable_days",
+        "repeat_customer_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "support",
@@ -467,7 +584,101 @@
           "how": "Cost of the staff who answer."
         }
       ],
-      "measures": []
+      "measures": [
+        "connectivity_uptime_percent",
+        "support_response_hours"
+      ],
+      "counts_as_finance": false
+    },
+    {
+      "id": "suppliers",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Suppliers",
+      "depth": "full",
+      "description": "Who the business buys from, what it pays and how reliably the goods arrive.",
+      "holds": [
+        "Who the business buys from and what each supplies",
+        "Prices, terms and lead times",
+        "Orders placed and not yet received",
+        "Imported and local sources",
+        "Backup suppliers"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "supply",
+          "how": "Availability, lead times and input prices for what the business buys."
+        },
+        {
+          "primitive": "prices",
+          "how": "What suppliers charge for what they sell."
+        },
+        {
+          "primitive": "fx",
+          "how": "Goods and inputs bought in another currency."
+        },
+        {
+          "primitive": "fuel",
+          "how": "The cost of bringing goods in."
+        },
+        {
+          "primitive": "policy",
+          "how": "Duties, levies and import rules that fall on what is bought."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Roads, ports and payment rails that suppliers depend on."
+        }
+      ],
+      "measures": [
+        "import_cost_local",
+        "replacement_cost_change_percent",
+        "supplier_lead_time_days",
+        "stock_out_percent"
+      ],
+      "counts_as_finance": false
+    },
+    {
+      "id": "logistics",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Logistics",
+      "depth": "full",
+      "description": "How goods and services reach the customer: who carries them, what it costs and how long it takes.",
+      "holds": [
+        "Delivery routes and who carries the goods",
+        "Delivery costs and times",
+        "Vehicles, riders and storage",
+        "Late, lost and damaged deliveries",
+        "Delivery areas and zones"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "fuel",
+          "how": "Fuel and transport fares for every delivery."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Roads, ports, tolls and tracking services the routes depend on."
+        },
+        {
+          "primitive": "supply",
+          "how": "Whether vehicles, parts and packaging can be had."
+        },
+        {
+          "primitive": "prices",
+          "how": "What carriers and packaging cost."
+        },
+        {
+          "primitive": "policy",
+          "how": "Levies, checkpoints and rules on the move of goods."
+        }
+      ],
+      "measures": [
+        "average_fulfilment_days",
+        "on_time_delivery_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "team",
@@ -504,9 +715,12 @@
         }
       ],
       "measures": [
+        "real_wage_change_percent",
         "payroll_share_percent",
-        "real_wage_change_percent"
-      ]
+        "team_utilisation_percent",
+        "staff_turnover_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "online_identity",
@@ -535,8 +749,11 @@
         }
       ],
       "measures": [
-        "import_cost_local"
-      ]
+        "import_cost_local",
+        "connectivity_uptime_percent",
+        "reach_growth_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "reports",
@@ -566,7 +783,8 @@
       ],
       "measures": [
         "real_amount"
-      ]
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "growth",
@@ -603,8 +821,12 @@
         }
       ],
       "measures": [
-        "import_cost_local"
-      ]
+        "import_cost_local",
+        "repeat_customer_percent",
+        "conversion_rate_percent",
+        "reach_growth_percent"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "banking",
@@ -641,11 +863,12 @@
         }
       ],
       "measures": [
+        "currency_exposure_percent",
         "runway_days",
-        "monthly_interest",
         "debt_service_ratio_percent",
-        "currency_exposure_percent"
-      ]
+        "monthly_interest"
+      ],
+      "counts_as_finance": true
     },
     {
       "id": "records",
@@ -687,7 +910,8 @@
         "margin_change_points",
         "runway_days",
         "payroll_share_percent"
-      ]
+      ],
+      "counts_as_finance": true
     },
     {
       "id": "collections",
@@ -721,7 +945,8 @@
       ],
       "measures": [
         "receivable_days"
-      ]
+      ],
+      "counts_as_finance": true
     },
     {
       "id": "invoicing",
@@ -758,10 +983,11 @@
         }
       ],
       "measures": [
-        "receivable_days",
         "real_amount",
-        "currency_exposure_percent"
-      ]
+        "currency_exposure_percent",
+        "receivable_days"
+      ],
+      "counts_as_finance": false
     },
     {
       "id": "tax",
@@ -799,7 +1025,8 @@
       ],
       "measures": [
         "effective_tax_rate_percent"
-      ]
+      ],
+      "counts_as_finance": false
     }
   ]
 }

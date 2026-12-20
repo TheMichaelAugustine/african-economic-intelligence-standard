@@ -122,7 +122,7 @@ def main(argv=None) -> int:
     m.add_argument("measure", help="a measure id from spec/measures.json")
     m.add_argument("--input", action="append", default=[], metavar="NAME=VALUE", help="an input, repeated for each one")
     m.set_defaults(func=cmd_measure)
-    ar = sub.add_parser("areas", help="list the 20 areas of economic life, or the measures")
+    ar = sub.add_parser("areas", help="list the areas of economic life, or the measures")
     ar.add_argument("--economy", choices=["personal", "business"])
     ar.add_argument("--measures", action="store_true", help="list the measures instead")
     ar.set_defaults(func=cmd_areas)

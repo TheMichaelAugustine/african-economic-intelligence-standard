@@ -1,0 +1,64 @@
+{
+  "record_id": "team-customers-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "business",
+  "kind": "contextual",
+  "primary": "Your team worked 75% of its available hours in November, and 30% of your customers came back.",
+  "context": "Over the same period pay for similar work in your state rose 2%.",
+  "note": "Three of the twelve people on your team left in the past year.",
+  "primitives": [
+    {
+      "primitive": "wages",
+      "as_of": "2026-12-02",
+      "stale_after": "2027-01-15",
+      "value": 2.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your own team over the previous six months",
+    "period": "6 months"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": null,
+  "figures": null,
+  "status": "current",
+  "measures": [
+    {
+      "measure": "team_utilisation_percent",
+      "inputs": {
+        "hours_worked": 1200,
+        "hours_available": 1600
+      },
+      "value": 75
+    },
+    {
+      "measure": "staff_turnover_percent",
+      "inputs": {
+        "leavers": 3,
+        "average_headcount": 12
+      },
+      "value": 25
+    },
+    {
+      "measure": "repeat_customer_percent",
+      "inputs": {
+        "repeat_customers": 36,
+        "customers_served": 120
+      },
+      "value": 30
+    }
+  ],
+  "exposure": [
+    {
+      "area": "team",
+      "primitive": "wages",
+      "share": 0.3,
+      "basis": "Share of this area's records that depend on this reading"
+    }
+  ]
+}

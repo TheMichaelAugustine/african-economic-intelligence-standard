@@ -15,7 +15,7 @@ Michael Augustine conceived the standard, architected it, and directed its execu
 - country profiles, beginning with Nigeria;
 - the boundary between the personal and the business economy;
 - the conformance levels, and the requirement that a record can be recomputed from the inputs it carries;
-- the twenty areas of economic life across the Personal Economy and the Business Economy, and the Exposure model that ties an outside condition to an operator's own records;
+- the twenty-four areas of economic life across the Personal Economy and the Business Economy, and the Exposure model that ties an outside condition to an operator's own records;
 - the register of recomputable measures, the peer rules and the evidence statuses;
 - the governance of the standard.
 

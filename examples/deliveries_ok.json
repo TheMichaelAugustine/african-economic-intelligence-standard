@@ -1,0 +1,56 @@
+{
+  "record_id": "deliveries-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "business",
+  "kind": "contextual",
+  "primary": "Customers waited 3 days on average for their orders in November, and 90% arrived on the promised date.",
+  "context": "Over the same period the price of fuel in your state rose 2%.",
+  "note": "27 of your 30 deliveries were on time.",
+  "primitives": [
+    {
+      "primitive": "fuel",
+      "as_of": "2026-12-02",
+      "stale_after": "2027-01-15",
+      "value": 2.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "own_usual",
+    "description": "Your own deliveries over the previous six months",
+    "period": "6 months"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": null,
+  "figures": null,
+  "status": "current",
+  "measures": [
+    {
+      "measure": "average_fulfilment_days",
+      "inputs": {
+        "total_days": 90,
+        "orders_delivered": 30
+      },
+      "value": 3
+    },
+    {
+      "measure": "on_time_delivery_percent",
+      "inputs": {
+        "delivered_on_time": 27,
+        "delivered": 30
+      },
+      "value": 90
+    }
+  ],
+  "exposure": [
+    {
+      "area": "logistics",
+      "primitive": "fuel",
+      "share": 0.3,
+      "basis": "Share of this area's records that depend on this reading"
+    }
+  ]
+}

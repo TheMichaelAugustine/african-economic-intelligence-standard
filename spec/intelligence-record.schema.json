@@ -664,7 +664,23 @@
               "stock_cover_days",
               "payroll_share_percent",
               "effective_tax_rate_percent",
-              "booking_utilisation_percent"
+              "booking_utilisation_percent",
+              "essentials_share_percent",
+              "family_cost_share_percent",
+              "income_concentration_percent",
+              "asset_life_used_percent",
+              "power_availability_percent",
+              "connectivity_uptime_percent",
+              "average_fulfilment_days",
+              "on_time_delivery_percent",
+              "repeat_customer_percent",
+              "conversion_rate_percent",
+              "support_response_hours",
+              "team_utilisation_percent",
+              "staff_turnover_percent",
+              "supplier_lead_time_days",
+              "stock_out_percent",
+              "reach_growth_percent"
             ]
           },
           "inputs": {
@@ -1229,6 +1245,534 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "essentials_share_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "essentials_spend",
+                    "total_spend"
+                  ],
+                  "properties": {
+                    "essentials_spend": {
+                      "type": "number"
+                    },
+                    "total_spend": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "family_cost_share_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "family_spend",
+                    "total_spend"
+                  ],
+                  "properties": {
+                    "family_spend": {
+                      "type": "number"
+                    },
+                    "total_spend": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "income_concentration_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "largest_source",
+                    "total_income"
+                  ],
+                  "properties": {
+                    "largest_source": {
+                      "type": "number"
+                    },
+                    "total_income": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "asset_life_used_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "age_months",
+                    "expected_life_months"
+                  ],
+                  "properties": {
+                    "age_months": {
+                      "type": "number"
+                    },
+                    "expected_life_months": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "power_availability_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "hours_supplied",
+                    "hours_in_period"
+                  ],
+                  "properties": {
+                    "hours_supplied": {
+                      "type": "number"
+                    },
+                    "hours_in_period": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "connectivity_uptime_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "minutes_up",
+                    "minutes_in_period"
+                  ],
+                  "properties": {
+                    "minutes_up": {
+                      "type": "number"
+                    },
+                    "minutes_in_period": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "average_fulfilment_days"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "total_days",
+                    "orders_delivered"
+                  ],
+                  "properties": {
+                    "total_days": {
+                      "type": "number"
+                    },
+                    "orders_delivered": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "on_time_delivery_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "delivered_on_time",
+                    "delivered"
+                  ],
+                  "properties": {
+                    "delivered_on_time": {
+                      "type": "number"
+                    },
+                    "delivered": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "repeat_customer_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "repeat_customers",
+                    "customers_served"
+                  ],
+                  "properties": {
+                    "repeat_customers": {
+                      "type": "number"
+                    },
+                    "customers_served": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "conversion_rate_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "orders_placed",
+                    "visits"
+                  ],
+                  "properties": {
+                    "orders_placed": {
+                      "type": "number"
+                    },
+                    "visits": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "support_response_hours"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "total_response_hours",
+                    "requests_answered"
+                  ],
+                  "properties": {
+                    "total_response_hours": {
+                      "type": "number"
+                    },
+                    "requests_answered": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "team_utilisation_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "hours_worked",
+                    "hours_available"
+                  ],
+                  "properties": {
+                    "hours_worked": {
+                      "type": "number"
+                    },
+                    "hours_available": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "staff_turnover_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "leavers",
+                    "average_headcount"
+                  ],
+                  "properties": {
+                    "leavers": {
+                      "type": "number"
+                    },
+                    "average_headcount": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "supplier_lead_time_days"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "total_lead_days",
+                    "deliveries"
+                  ],
+                  "properties": {
+                    "total_lead_days": {
+                      "type": "number"
+                    },
+                    "deliveries": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "stock_out_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "days_out_of_stock",
+                    "days_in_period"
+                  ],
+                  "properties": {
+                    "days_out_of_stock": {
+                      "type": "number"
+                    },
+                    "days_in_period": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "reach_growth_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "reach_now",
+                    "reach_then"
+                  ],
+                  "properties": {
+                    "reach_now": {
+                      "type": "number"
+                    },
+                    "reach_then": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
           }
         ]
       }
@@ -1252,6 +1796,8 @@
               "assets",
               "investments",
               "personal_finance",
+              "livelihood",
+              "family_and_care",
               "catalogue",
               "services",
               "orders",
@@ -1259,6 +1805,8 @@
               "website",
               "customers",
               "support",
+              "suppliers",
+              "logistics",
               "team",
               "online_identity",
               "reports",

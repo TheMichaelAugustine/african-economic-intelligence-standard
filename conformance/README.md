@@ -55,10 +55,10 @@ Licence: Apache 2.0, like the rest of the code and schemas.
 
 ## What the vectors cover in 0.5
 
-There are 172 vectors. Numbers 001 to 042 are those of 0.2. From 043 they cover:
+There are 198 vectors. Numbers 001 to 042 are those of 0.2. Numbers 043 to 172 are those of 0.5.0, and 173 to 198 were added in 0.5.1. Together they cover:
 
-- every one of the sixteen measures, each with a passing case, and the cases that break the measure rules (E011, E016, and E001 for unknown, missing, extra and zero-divisor inputs);
-- every one of the twenty areas, each with a passing exposure, and the cases that break the exposure rules (E012, W007, E001);
+- every one of the thirty-two measures, each with a passing case, and the cases that break the measure rules (E011, E016, and E001 for unknown, missing, extra and zero-divisor inputs);
+- every one of the twenty-four areas, each with a passing exposure, and the cases that break the exposure rules (E012, W007, E001);
 - the peer rules at their boundaries (E013, E014, E015);
 - English, French and unregistered or planned languages (E003, W001, W004, W008, E001);
 - all eight stressors triggering, the per-stressor default windows, and compound stressors (E010, E017);

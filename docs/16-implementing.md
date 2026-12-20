@@ -13,7 +13,7 @@ You do not need the Python code to follow the standard. This page is for someone
 | [`spec/economy-areas.json`](../spec/economy-areas.json) | The allowed bindings of area to primitive |
 | [`spec/languages.json`](../spec/languages.json) | The registered languages |
 | [`spec/rules.json`](../spec/rules.json) | Every finding code, its severity, the level it blocks and the phrase lists |
-| [`conformance/vectors/`](../conformance/vectors) | 172 test cases |
+| [`conformance/vectors/`](../conformance/vectors) | 198 test cases |
 
 ## The order of work
 
@@ -35,7 +35,7 @@ You do not need the Python code to follow the standard. This page is for someone
 
 ## Proving agreement
 
-Run every vector and compare. An implementation that reports exactly the expected codes for all 172 agrees with the reference engine. Publish the result with the version of the standard, the date and the implementation's version. A second implementation that passes every vector is one of the conditions in the [roadmap](09-roadmap.md) for v1.0.
+Run every vector and compare. An implementation that reports exactly the expected codes for all 198 agrees with the reference engine. Publish the result with the version of the standard, the date and the implementation's version. A second implementation that passes every vector is one of the conditions in the [roadmap](09-roadmap.md) for v1.0.
 
 ## What the vectors cover
 

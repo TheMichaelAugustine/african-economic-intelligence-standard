@@ -1,6 +1,6 @@
 # Governance
 
-This is a v0.5 proposal. The maintainer will confirm these rules in writing before v1.0.
+This is a v0.5.1 proposal. The maintainer will confirm these rules in writing before v1.0.
 
 ## Maintainer
 
@@ -16,6 +16,8 @@ Michael Augustine maintains the repository. He is also the founder of Juliana Sy
 - **Data.** This repository holds no operator data. Research findings published here are anonymised and shared with participants' consent.
 
 ## What 0.5 says about itself
+
+- **Finance is one part of the whole.** The standard describes the whole of an operator's economic life: costs, work, trade, assets, people, infrastructure and money. Every measure and every area says whether it counts as finance, and the tests fail if finance is more than a quarter of the measures, of the areas, of the passing measure vectors or of the good examples. Money is two of the twelve primitives. A change that would break this rule needs a public reason in the pull request.
 
 - **Review has not happened.** v0.5 is complete and ready for review. No independent reviewer has reviewed it, and no operator has tested it. The protocols for both are in [review and testing](docs/15-review-and-testing.md). Results will be published in `docs/reviews/` and `docs/testing/`.
 - **Evidence status.** Every threshold, limit and window is marked proposed. A value is marked tested only after a result is published.

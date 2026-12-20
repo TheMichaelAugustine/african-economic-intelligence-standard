@@ -23,7 +23,7 @@ An exposure is an entry in a record's `exposure` list:
 
 | Field | Meaning |
 | --- | --- |
-| `area` | One of the [twenty areas](07-two-economies.md) |
+| `area` | One of the [twenty-four areas](07-two-economies.md) |
 | `primitive` | The outside condition that reaches the area |
 | `share` | A number from 0 to 1: how much of the area depends on the primitive |
 | `basis` | How the share was worked out, in words. It must not be empty |

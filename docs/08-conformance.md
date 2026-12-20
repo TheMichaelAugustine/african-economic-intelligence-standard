@@ -35,7 +35,7 @@ Level 3 needs an independent reviewer, a sample, a hand recomputation and a publ
 
 ## Testing your own implementation
 
-You can write your own audit, in any language, instead of using the reference tool. The [conformance vectors](../conformance) show whether it agrees with the standard. There are 172. Each is a record, a day and the findings the audit must report. An implementation that reports exactly those findings for every vector audits records the way the reference tool does. See [implementing the standard](16-implementing.md).
+You can write your own audit, in any language, instead of using the reference tool. The [conformance vectors](../conformance) show whether it agrees with the standard. There are 198. Each is a record, a day and the findings the audit must report. An implementation that reports exactly those findings for every vector audits records the way the reference tool does. See [implementing the standard](16-implementing.md).
 
 ## Making a claim
 

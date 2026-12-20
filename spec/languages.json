@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "status": "draft",
   "note": "A record names its language in 'language' (default 'en'). The text checks (E003, W001 and W004) run only for a language that has phrase lists. For any other registered language the audit reports W008 and does not claim to have checked the text. A language is 'specified' when its phrase lists and plain-language examples have been reviewed by a native speaker who is not the author. No language other than English is specified yet: French has phrase lists written for review.",
   "languages": [

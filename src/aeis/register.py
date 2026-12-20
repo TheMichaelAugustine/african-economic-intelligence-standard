@@ -46,7 +46,7 @@ def load_measures() -> dict:
 
 
 def load_areas() -> dict:
-    """The 20 areas of economic life, keyed by id."""
+    """The areas of economic life, keyed by id."""
     data = json.loads((spec_dir() / "economy-areas.json").read_text(encoding="utf-8"))
     return {a["id"]: a for a in data["areas"]}
 

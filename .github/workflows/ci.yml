@@ -27,9 +27,9 @@ jobs:
       - name: A measure is worked out from its inputs
         run: |
           test "$(aeis measure margin_percent --input revenue=500000 --input cost=380000)" = "24.0"
-      - name: The twenty areas are listed
+      - name: The 24 areas are listed
         run: |
-          test "$(aeis areas | wc -l)" = "20"
+          test "$(aeis areas | wc -l)" = "24"
       - name: The bad example is caught
         run: |
           if aeis audit examples/fails_stale_and_cause.json --today 2026-12-10; then
@@ -49,4 +49,4 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           aeis audit "$GITHUB_WORKSPACE/examples/activity_ok.json" --today 2026-12-10
-          test "$(aeis areas | wc -l)" = "20"
+          test "$(aeis areas | wc -l)" = "24"

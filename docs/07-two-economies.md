@@ -1,6 +1,6 @@
 # 7. Personal and business economies
 
-Operators in Africa often run a personal economy and a business economy side by side, sometimes on the same phone and the same bank account. The standard keeps the two apart, and names the twenty areas of economic life that make them up. The register is [`spec/economy-areas.json`](../spec/economy-areas.json).
+Operators in Africa often run a personal economy and a business economy side by side, sometimes on the same phone and the same bank account. The standard keeps the two apart, and names the twenty-four areas of economic life that make them up. The register is [`spec/economy-areas.json`](../spec/economy-areas.json).
 
 ## Two economies
 
@@ -25,20 +25,22 @@ Outside primitives, such as prices and the exchange rate, are not owned by eithe
 
 A person's household spending is not something a business tool should read or show without their say. A business's takings are not something a personal tool should mix into a report about the household. A standard that names the boundary makes it something a builder can be tested against.
 
-## The twenty areas
+## The twenty-four areas
 
-Each area is a place where an outside condition lands. Four make up the Personal Economy. Sixteen make up the Business Economy, in three groups.
+Each area is a place where an outside condition lands. Six make up the Personal Economy. Eighteen make up the Business Economy, in three groups.
 
 **The Personal Economy**
 
-**The four states of a person's economic life**
+**How a person lives, earns and provides**
 
 | Area | Depth | What it is | Exposed to | Measures |
 | --- | --- | --- | --- | --- |
-| Lifestyle | full | How the person lives and what that costs: the basket, the home, the commute and the bills. | prices, rent, fuel, supply, fx, infrastructure, policy | real_amount |
-| Assets | full | What the person owns and what it is worth. | markets, rent, prices, fx, policy | real_amount, currency_exposure_percent, import_cost_local |
-| Investments | full | What the person has put to work and what it has done, described and never advised. | markets, rates, fx, prices, policy | real_return_percent, currency_exposure_percent |
-| Finance | full | How money moves through the person's life: what comes in, what is owed and what is kept. | prices, wages, rates, fx, policy, infrastructure, peers, demand | real_amount, real_wage_change_percent, runway_days, debt_service_ratio_percent, monthly_interest, real_return_percent, currency_exposure_percent |
+| Lifestyle | full | How the person lives and what that costs: the basket, the home, the commute and the bills. | prices, rent, fuel, supply, fx, infrastructure, policy | real_amount, essentials_share_percent, power_availability_percent |
+| Assets | full | What the person owns and what it is worth. | markets, rent, prices, fx, policy | real_amount, import_cost_local, currency_exposure_percent, asset_life_used_percent |
+| Investments | full | What the person has put to work and what it has done, described and never advised. | markets, rates, fx, prices, policy | currency_exposure_percent, real_return_percent |
+| Finance | full | How money moves through the person's life: what comes in, what is owed and what is kept. | prices, wages, rates, fx, policy, infrastructure, peers, demand | real_amount, real_wage_change_percent, currency_exposure_percent, runway_days, debt_service_ratio_percent, monthly_interest, real_return_percent |
+| Livelihood | full | How the person earns: the work they do, who pays them and how steady it is. | wages, demand, fuel, infrastructure, policy, prices, peers | real_wage_change_percent, income_concentration_percent |
+| Family and care | full | What the household owes to the people it looks after: school fees, health care and support for relatives. | prices, fx, policy, supply, fuel, infrastructure | family_cost_share_percent |
 
 **The Business Economy**
 
@@ -46,36 +48,42 @@ Each area is a place where an outside condition lands. Four make up the Personal
 
 | Area | Depth | What it is | Exposed to | Measures |
 | --- | --- | --- | --- | --- |
-| Products and catalogue | full | What the business sells and what it costs to have it to sell. | prices, supply, fx, fuel, demand, policy | margin_percent, margin_change_points, import_cost_local, replacement_cost_change_percent, stock_cover_days |
-| Services | full | What the business does for customers and what it costs to do it. | wages, fuel, demand, prices, infrastructure, policy | margin_percent, margin_change_points, booking_utilisation_percent |
-| Orders | full | What customers have asked for and how it is filled. | demand, supply, fuel, infrastructure, prices, fx | margin_percent, margin_change_points, stock_cover_days, replacement_cost_change_percent |
-| Bookings | full | What has been reserved and how much capacity is left. | demand, fuel, infrastructure, wages, prices, policy | booking_utilisation_percent |
-| Website | light | The business's online presence as a source of orders and a cost to run. | infrastructure, demand, policy | None |
-| Customers | full | Who the business sells to and how they are doing. | demand, wages, prices, rates, peers | receivable_days |
-| Customer support | light | How the business answers its customers. | infrastructure, demand, wages | None |
+| Products and catalogue | full | What the business sells and what it costs to have it to sell. | prices, supply, fx, fuel, demand, policy | margin_percent, margin_change_points, import_cost_local, replacement_cost_change_percent, stock_cover_days, stock_out_percent |
+| Services | full | What the business does for customers and what it costs to do it. | wages, fuel, demand, prices, infrastructure, policy | margin_percent, margin_change_points, booking_utilisation_percent, power_availability_percent |
+| Orders | full | What customers have asked for and how it is filled. | demand, supply, fuel, infrastructure, prices, fx | margin_percent, margin_change_points, replacement_cost_change_percent, stock_cover_days, average_fulfilment_days, on_time_delivery_percent |
+| Bookings | full | What has been reserved and how much capacity is left. | demand, fuel, infrastructure, wages, prices, policy | booking_utilisation_percent, power_availability_percent |
+| Website | light | The business's online presence as a source of orders and a cost to run. | infrastructure, demand, policy | connectivity_uptime_percent, conversion_rate_percent |
+| Customers | full | Who the business sells to and how they are doing. | demand, wages, prices, rates, peers | receivable_days, repeat_customer_percent |
+| Customer support | light | How the business answers its customers. | infrastructure, demand, wages | connectivity_uptime_percent, support_response_hours |
+| Suppliers | full | Who the business buys from, what it pays and how reliably the goods arrive. | supply, prices, fx, fuel, policy, infrastructure | import_cost_local, replacement_cost_change_percent, supplier_lead_time_days, stock_out_percent |
+| Logistics | full | How goods and services reach the customer: who carries them, what it costs and how long it takes. | fuel, infrastructure, supply, prices, policy | average_fulfilment_days, on_time_delivery_percent |
 
 **Organisation: how a business is staffed, known and run**
 
 | Area | Depth | What it is | Exposed to | Measures |
 | --- | --- | --- | --- | --- |
-| Team | full | The people who work in the business and what they cost. | wages, prices, policy, fuel, peers | payroll_share_percent, real_wage_change_percent |
-| Domain and email | light | The business's professional identity online and what it costs to keep. | fx, infrastructure, policy | import_cost_local |
+| Team | full | The people who work in the business and what they cost. | wages, prices, policy, fuel, peers | real_wage_change_percent, payroll_share_percent, team_utilisation_percent, staff_turnover_percent |
+| Domain and email | light | The business's professional identity online and what it costs to keep. | fx, infrastructure, policy | import_cost_local, connectivity_uptime_percent, reach_growth_percent |
 | Reports | light | How the business reads its own numbers. | prices, demand, peers | real_amount |
-| Growth and visibility | full | How the business gets known and what that costs. | demand, fx, infrastructure, prices, peers | import_cost_local |
+| Growth and visibility | full | How the business gets known and what that costs. | demand, fx, infrastructure, prices, peers | import_cost_local, repeat_customer_percent, conversion_rate_percent, reach_growth_percent |
 
 **Money: how a business is paid, pays and keeps its books**
 
 | Area | Depth | What it is | Exposed to | Measures |
 | --- | --- | --- | --- | --- |
-| Business banking | full | Where the business's money sits and what it costs to hold or borrow. | rates, fx, infrastructure, policy, prices | runway_days, monthly_interest, debt_service_ratio_percent, currency_exposure_percent |
+| Business banking | full | Where the business's money sits and what it costs to hold or borrow. | rates, fx, infrastructure, policy, prices | currency_exposure_percent, runway_days, debt_service_ratio_percent, monthly_interest |
 | Finance and records | full | The business's books. | prices, fx, rates, policy, wages | real_amount, margin_percent, margin_change_points, runway_days, payroll_share_percent |
 | Payments and collections | full | How the business gets paid. | infrastructure, fx, demand, policy | receivable_days |
-| Invoices | full | What the business has billed and is waiting to be paid. | fx, prices, rates, demand, policy | receivable_days, real_amount, currency_exposure_percent |
+| Invoices | full | What the business has billed and is waiting to be paid. | fx, prices, rates, demand, policy | real_amount, currency_exposure_percent, receivable_days |
 | Tax | full | What the business owes the state and when. | policy, prices, wages, fx, rates | effective_tax_rate_percent |
+
+## Finance is one part of the whole
+
+Five of the twenty-four areas count as finance: Finance, Investments, Business banking, Finance and records, and Payments and collections. That is a fifth of the register. Tax and Invoices sit in the Money group because that is where a business keeps them, but they are about what the state is owed and what customers owe, so they are not counted as finance. Each area in the register says whether it counts, and a test fails if more than a quarter do.
 
 ## Full and light depth
 
-Twelve of the sixteen business areas and all four personal areas touch outside conditions broadly and are specified in full. Four business areas, Website, Customer support, Domain and email, and Reports, touch the economy more lightly. They use the same template but are shorter on purpose, and they are marked `light` in the register. The standard does not pad a thin area to look as deep as the others.
+Fourteen of the eighteen business areas and all six personal areas touch outside conditions broadly and are specified in full. Four business areas, Website, Customer support, Domain and email, and Reports, touch the economy more lightly. They use the same template but are shorter on purpose, and they are marked `light` in the register. The standard does not pad a thin area to look as deep as the others.
 
 ## The template
 
