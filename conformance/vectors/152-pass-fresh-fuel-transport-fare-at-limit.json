@@ -1,0 +1,43 @@
+{
+  "id": "pass-fresh-fuel-transport-fare-at-limit",
+  "rules": [
+    "E002"
+  ],
+  "description": "A fuel-transport-fare reading 50 days old is at its limit and is not stale.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-fresh-fuel-transport-fare-at-limit",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "fuel",
+        "as_of": "2026-10-21",
+        "stale_after": "2026-12-20",
+        "value": 1.0,
+        "unit": "percent",
+        "variant": "transport_fare"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

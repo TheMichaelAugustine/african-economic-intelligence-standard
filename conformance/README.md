@@ -37,7 +37,7 @@ The vectors also agree with the JSON Schema: a record passes [`spec/intelligence
 
 ## What the text checks look for
 
-E003, W001 and W004 look for phrases in the text. The phrases are listed under `patterns` in [`spec/rules.json`](../spec/rules.json). Each is a regular expression, matched case-insensitively and on word boundaries, against the `primary`, `context` and `note` joined by spaces. They are English only, and they are a first screen, not a reading of meaning.
+E003, W001 and W004 look for phrases in the text. The phrases are listed under `patterns` in [`spec/rules.json`](../spec/rules.json). Each is a regular expression, matched case-insensitively and on word boundaries, against the `primary`, `context` and `note` joined by spaces. They are given by language: English, and French as a draft. The audit picks the lists for the record's `language`, and reports W008 for a registered language that has none. They are a first screen, not a reading of meaning.
 
 ## Running them with the reference engine
 
@@ -52,3 +52,17 @@ The `VectorTests` in [`tests/test_standard.py`](../tests/test_standard.py) run e
 Write the expected findings from the rules, not from what the engine reports, then check that the engine agrees. If it does not, one of them is wrong, and the pull request should say which. Use invented figures and mark the record `"illustrative": true` where it is a well-formed record.
 
 Licence: Apache 2.0, like the rest of the code and schemas.
+
+## What the vectors cover in 0.5
+
+There are 172 vectors. Numbers 001 to 042 are those of 0.2. From 043 they cover:
+
+- every one of the sixteen measures, each with a passing case, and the cases that break the measure rules (E011, E016, and E001 for unknown, missing, extra and zero-divisor inputs);
+- every one of the twenty areas, each with a passing exposure, and the cases that break the exposure rules (E012, W007, E001);
+- the peer rules at their boundaries (E013, E014, E015);
+- English, French and unregistered or planned languages (E003, W001, W004, W008, E001);
+- all eight stressors triggering, the per-stressor default windows, and compound stressors (E010, E017);
+- freshness at the limit and one day past it for the main primitives and variants, and the readings that never go stale;
+- two records that exercise several of the new rules together.
+
+Every expected result was written by hand and then checked against the reference engine, not generated from it.

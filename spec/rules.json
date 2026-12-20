@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
+  "version": "0.5.0",
   "status": "draft",
-  "note": "The register of audit findings. Every finding an implementation reports must use a code from this register, with the severity given here. A code is never reused for a different rule, even after the rule is withdrawn. 'blocks_level' is the conformance level a record cannot reach while it has the finding; null means the finding does not block any level. 'patterns' lists the phrases a text check looks for: each is a regular expression, matched case-insensitively and on word boundaries, against the primary, context and note joined by spaces. They are English only, and they are a first screen, not a judgement of meaning.",
+  "note": "The register of audit findings. Every finding an implementation reports must use a code from this register, with the severity given here. A code is never reused for a different rule, even after the rule is withdrawn. 'blocks_level' is the conformance level a record cannot reach while it has the finding; null means the finding does not block any level. 'patterns' lists the phrases a text check looks for, by language: each is a regular expression, matched case-insensitively and on word boundaries, against the primary, context and note joined by spaces. They are a first screen, not a judgement of meaning. English is specified; French is a draft awaiting native review.",
   "rules": [
     {
       "code": "E001",
@@ -35,6 +35,25 @@
           "results? from",
           "led to",
           "the reason"
+        ],
+        "fr": [
+          "parce que",
+          "à cause de",
+          "en raison de",
+          "du fait de",
+          "causée? par",
+          "dû à",
+          "due à",
+          "dus à",
+          "dues à",
+          "grâce à",
+          "à la suite de",
+          "par suite de",
+          "provoquée? par",
+          "entraînée? par",
+          "résulte de",
+          "résultent de",
+          "la raison"
         ]
       }
     },
@@ -96,6 +115,19 @@
           "try to",
           "make sure",
           "ought to"
+        ],
+        "fr": [
+          "vous devriez",
+          "vous devez",
+          "il vous faut",
+          "nous recommandons",
+          "nous vous conseillons",
+          "il faut",
+          "essayez de",
+          "pensez à",
+          "envisagez de",
+          "il vaut mieux",
+          "assurez-vous"
         ]
       }
     },
@@ -128,6 +160,19 @@
           "forecast",
           "likely to",
           "going to"
+        ],
+        "fr": [
+          "va (augmenter|baisser|monter|chuter|diminuer|continuer|reculer|progresser|grimper)",
+          "vont (augmenter|baisser|monter|chuter|diminuer|continuer|reculer|progresser|grimper)",
+          "(augmentera|baissera|montera|chutera|diminuera|continuera|reculera|progressera|grimpera)",
+          "(augmenteront|baisseront|monteront|chuteront|diminueront|continueront|reculeront|progresseront|grimperont)",
+          "devrait",
+          "devraient",
+          "prévision",
+          "prévisions",
+          "on s'attend à",
+          "il est probable que",
+          "risque de"
         ]
       }
     },
@@ -144,6 +189,69 @@
       "blocks_level": null,
       "record_rule": 9,
       "statement": "A real figure or a triggered stressor comes with the inputs needed to recompute it."
+    },
+    {
+      "code": "E011",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 10,
+      "statement": "When a record states a measure, the value follows from the inputs it carries, to within the measure's tolerance."
+    },
+    {
+      "code": "E012",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 11,
+      "statement": "An exposure names an area of the record's economy and a primitive that the area is exposed to in the register."
+    },
+    {
+      "code": "E013",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 12,
+      "statement": "A peer comparison is made against a group of at least the minimum size set in the register."
+    },
+    {
+      "code": "E014",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 12,
+      "statement": "A peer group is defined by no more than the maximum number of attributes set in the register."
+    },
+    {
+      "code": "E015",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 12,
+      "statement": "A peer comparison draws only on operators who have consented to it."
+    },
+    {
+      "code": "E016",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 13,
+      "statement": "A measure is stated only in an economy for which the register defines it."
+    },
+    {
+      "code": "W007",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": 11,
+      "statement": "An exposure names a primitive that the record does not use as a reading."
+    },
+    {
+      "code": "W008",
+      "severity": "warning",
+      "blocks_level": null,
+      "record_rule": 14,
+      "statement": "The record is in a language that has no phrase lists in this release, so its text was not checked for causes, advice or predictions."
+    },
+    {
+      "code": "E017",
+      "severity": "error",
+      "blocks_level": 2,
+      "record_rule": 15,
+      "statement": "A record about one stressor does not list that same stressor among the others that triggered. Several stressors are reported side by side, never merged into one cause."
     }
   ]
 }

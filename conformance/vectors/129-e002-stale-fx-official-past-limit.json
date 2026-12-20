@@ -1,0 +1,45 @@
+{
+  "id": "e002-stale-fx-official-past-limit",
+  "rules": [
+    "E002"
+  ],
+  "description": "A fx-official reading 6 days old is past its limit and the record is still current.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e002-stale-fx-official-past-limit",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "fx",
+        "as_of": "2026-12-04",
+        "stale_after": "2026-12-20",
+        "value": 1.0,
+        "unit": "percent",
+        "variant": "official"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current"
+  },
+  "expect": {
+    "errors": [
+      "E002"
+    ],
+    "warnings": []
+  }
+}

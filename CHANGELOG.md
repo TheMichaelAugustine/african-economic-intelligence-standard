@@ -1,6 +1,44 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
+
+The Economic-Life Intelligence Standard. A complete specification of economic life, ready for independent review. The standard keeps its name, repository and package. This edition is called the Economic-Life Intelligence Standard because it specifies the whole of an operator's economic life, not one reading at a time.
+
+**The specification**
+
+- All twelve primitives are specified: definition, unit, family, economies, geography, variants, freshness limits, movement test, publication lag, binding to the operator's records, source types and known limits. Variants were added for prices, rates, rent, fuel, supply, wages, markets, demand, policy and infrastructure. A reading that names no variant uses `default`, so records written to 0.2 stay valid. FX and Markets still need a named variant. Markets gains `fixed_income`.
+- The register records the relationships between primitives, and the four families: costs, income and trade, money and environment.
+- Twenty areas of economic life, in `spec/economy-areas.json`: four in the Personal Economy and sixteen in the Business Economy, with the primitives each is exposed to, the measures that apply and a depth of full or light.
+- The Exposure model: records can state an `exposure`, with the area, the primitive, a share and a basis. New rules E012 and W007.
+- Sixteen recomputable measures, in `spec/measures.json`, each with a formula, inputs, bounds and a tolerance. Records can state `measures`. New rules E011 and E016.
+- All eight stressors carry a description, a default window (30 days, and 60 for demand shift and 90 for seasonality), thresholds for every signalling primitive and the areas they reach. Records can name other stressors in `stressor.also_triggered`. New rule E017.
+- Peer rules: a minimum group size of 20, at most 3 defining attributes and consent. Records with a `peer_group` comparator state the group. New rules E013, E014 and E015.
+- Evidence statuses (proposed, sourced, tested) on every limit, test and threshold. All are proposed.
+- A language register, `spec/languages.json`, and a `language` field on the record. French phrase lists for E003, W001 and W004 as a draft. New warning W008 for a registered language without phrase lists.
+- Country profiles for Ghana and Kenya, and a complete Nigeria profile covering all twelve primitives. A `review` field on every profile. The two new profiles are unreviewed and say so.
+- Four record fields were added to the schema: `language`, `measures`, `exposure` and `peer_group`, along with the comparator type `peer_group`. The schema now rejects variants a primitive does not have, measures with missing or extra inputs and inputs a formula would divide by zero on.
+
+**Documentation**
+
+- Rewritten: overview, primitives, stressors, the record, plain language, country profiles, the two economies, conformance and the roadmap.
+- New: the Exposure model, measures, sources and evidence, peers and privacy, languages, review and testing (the Level 3 protocol and the operator testing protocol), and a guide to implementing the standard.
+- The roadmap now has gates for v1.0.
+
+**Engine and tests**
+
+- New `aeis.measures` module, with the formula for every measure. New commands `aeis measure` and `aeis areas`.
+- The audit takes its phrase lists by language and its stressor window from the register.
+- 172 conformance vectors, up from 42. Every expected result was written by hand before the engine was run on it.
+- New tests for the registers, the areas, the measures, the profiles, the languages and the versions. Among them: the areas and measures agree both ways; every stressor `touches` entry is backed by an exposure; no area is exposed only to money; no language but English is marked specified; no threshold is marked tested.
+
+**What 0.5 does not do**
+
+- It has not been reviewed by an independent reviewer, and operators have not tested it. Every threshold is proposed.
+- It does not publish calibrated weights or models of effect.
+- Ghana and Kenya have not been checked by anyone in those countries.
+- French has not been reviewed by a native speaker.
+
+**Carried over from work since 0.2.0 that was not released before**
 
 - New `CREDITS.md`: authorship, technical execution, and how to cite the standard.
 - The specification is now shipped inside the package. Before this change, `pip install .` (without `-e`) gave a tool that could not find its own register and crashed on every audit. CI now tests an installed copy.

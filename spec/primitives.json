@@ -1,185 +1,790 @@
 {
-  "version": "0.2.0",
+  "version": "0.5.0",
   "status": "draft",
-  "note": "Stale-after limits are the initial values. They are proposals to be tested and revised, not settled constants. A null day count means the reading stays current until a newer notice replaces it.",
+  "note": "All twelve primitives are specified in this release. Stale-after limits, movement tests and the peer rules are proposals: each carries an evidence status of proposed, sourced or tested, and none is yet tested. A null day count means the reading stays current until a newer notice replaces it.",
+  "families": {
+    "costs": "What it costs to live and to operate.",
+    "income": "What is earned, traded and held.",
+    "money": "The price of money and of other currencies.",
+    "environment": "The rules and services the operator depends on."
+  },
+  "evidence_statuses": {
+    "proposed": "A value chosen from reasoning and the cadence of the source. Not yet checked against data.",
+    "sourced": "A value that follows from a named, published source or method.",
+    "tested": "A value checked against real readings or operator use, with the result published."
+  },
+  "relationships": [
+    {
+      "from": [
+        "prices",
+        "wages"
+      ],
+      "to": "real income",
+      "effect": "Prices and wages together make real income: pay that rises slower than prices buys less."
+    },
+    {
+      "from": [
+        "fx"
+      ],
+      "to": "prices and supply",
+      "effect": "A move in the exchange rate changes the price of imported goods and the cost and availability of inputs."
+    },
+    {
+      "from": [
+        "fuel"
+      ],
+      "to": "prices, supply and infrastructure",
+      "effect": "Fuel is an input to transport, power and production, so it feeds the cost of goods, their availability and the cost of services."
+    },
+    {
+      "from": [
+        "policy"
+      ],
+      "to": "prices, rates, fuel and wages",
+      "effect": "Taxes, subsidies and regulation move what things cost, what money costs, what fuel costs and what work pays."
+    },
+    {
+      "from": [
+        "wages",
+        "prices"
+      ],
+      "to": "demand",
+      "effect": "What people earn and what things cost set what they can buy."
+    },
+    {
+      "from": [
+        "rates"
+      ],
+      "to": "borrowing cost, savings return and the pace of demand",
+      "effect": "The price of money changes repayments, what savings earn and how fast buying slows or quickens."
+    }
+  ],
   "primitives": [
     {
       "id": "prices",
       "name": "Prices",
+      "family": "costs",
+      "specified_in": "0.1.0",
       "measures": "Price level and change by category, applied to the operator's own basket.",
+      "definition": "The change in what a defined basket of goods and services costs, by category and place, from a published price statistic, applied with the weights of the operator's own spending or buying.",
+      "unit": "Index points, and percent change over a stated period.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 50,
-          "description": "50 days"
+          "description": "50 days",
+          "definition": "A price index or price change for the categories in the operator's own basket."
+        },
+        {
+          "variant": "food",
+          "days": 50,
+          "description": "50 days",
+          "definition": "Average prices of named food items, by state or region, from a published food price survey."
         }
       ],
       "refresh": "Checked monthly, on each release of the underlying price statistics.",
-      "specified_in_v0_1": true
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 12,
+        "basis": "Month on month and year on year, by category.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 16,
+      "binding": "Weights come from the operator's own recorded spending (personal) or purchases and sales (business). Where the operator has no history, the statistic's published weights are used and the record says so.",
+      "source_types": [
+        "National statistics office consumer price release",
+        "National statistics office food price survey",
+        "Published category weights and base year"
+      ],
+      "known_limits": "A national or state index is not the operator's own price. A rebase changes the base year and may change the categories. A reading must name its base year.",
+      "rules": {
+        "name_base_year": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "fx",
       "name": "FX",
+      "family": "money",
+      "specified_in": "0.1.0",
       "measures": "The local currency against the currencies that holdings, inputs or remittances touch, official and parallel.",
+      "definition": "The price of one unit of a foreign currency in the local currency, for each rate that is published or observed in the market, each with its own date.",
+      "unit": "Local currency per unit of foreign currency, and percent change over a stated period.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national"
+      ],
       "stale_after": [
         {
           "variant": "official",
           "days": 5,
-          "description": "5 days"
+          "description": "5 days",
+          "definition": "The official reference rate published by the central bank, named by its method (for example volume-weighted average)."
         },
         {
           "variant": "parallel",
           "days": 3,
-          "description": "3 days"
+          "description": "3 days",
+          "definition": "A rate observed outside the official market, from a named provider, with the method and market covered stated."
         }
       ],
       "refresh": "Official rate daily. Parallel rate pulled hourly and cached.",
-      "specified_in_v0_1": true
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 12,
+        "basis": "Day on day and over the stressor window, for each variant separately.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 1,
+      "binding": "The currencies the operator actually holds, owes, imports, exports or receives. A reading for a currency the operator does not touch is not an exposure.",
+      "source_types": [
+        "Central bank published official rate",
+        "Observed parallel-market quotations",
+        "Independent cross-check of the official rate"
+      ],
+      "known_limits": "The parallel rate is a private observation, not a rate anyone is guaranteed. When both rates are shown, each carries its own date and neither replaces the other. A cross-check source never produces the official rate.",
+      "rules": {
+        "show_both_when_different": true,
+        "name_method": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "rates",
       "name": "Rates",
+      "family": "money",
+      "specified_in": "0.1.0",
       "measures": "Policy, lending and deposit rates.",
+      "definition": "The interest rates set or published by the central bank and by lenders and deposit-takers, and the dates they take effect.",
+      "unit": "Percent per year, and basis points of change.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 3,
-          "description": "3 days from the last check"
+          "description": "3 days from the last check",
+          "definition": "The policy rate, checked on each decision and at least every 3 days. A policy rate stays current until a newer decision replaces it."
+        },
+        {
+          "variant": "policy",
+          "days": 3,
+          "description": "3 days from the last check",
+          "definition": "The central bank's policy rate."
+        },
+        {
+          "variant": "lending",
+          "days": 40,
+          "description": "40 days",
+          "definition": "Published lending rates of banks, by product where given."
+        },
+        {
+          "variant": "deposit",
+          "days": 40,
+          "description": "40 days",
+          "definition": "Published deposit and savings rates of banks, by product where given."
         }
       ],
       "refresh": "Checked on each policy decision, and at least every 3 days.",
-      "specified_in_v0_1": true
+      "movement_test": {
+        "rule": "any_change",
+        "basis": "Any change in the policy rate is a movement. For lending and deposit rates, a reading beyond the 12-month range.",
+        "history_months": 12,
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 0,
+      "binding": "The operator's own loans, overdrafts, savings and investments that carry an interest rate, and the rate each actually carries.",
+      "source_types": [
+        "Central bank policy rate announcement",
+        "Published bank lending and deposit rates"
+      ],
+      "known_limits": "A policy rate is not the rate the operator pays. The record names which rate it uses.",
+      "rules": {
+        "each_reading_shows_last_check_date": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "rent",
       "name": "Rent",
+      "family": "costs",
+      "specified_in": "0.5.0",
       "measures": "Housing and commercial rent.",
+      "definition": "What it costs to occupy a home or a place of business, by type and place, from published surveys, listings or rent indices.",
+      "unit": "Local currency per month or per year, and percent change.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city",
+        "district"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 183,
-          "description": "6 months"
+          "description": "6 months",
+          "definition": "Any rent reading not named below."
+        },
+        {
+          "variant": "housing",
+          "days": 183,
+          "description": "6 months",
+          "definition": "Rent for homes, by type of dwelling and place."
+        },
+        {
+          "variant": "commercial",
+          "days": 183,
+          "description": "6 months",
+          "definition": "Rent for shops, offices, workshops and warehouses, by place."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked quarterly, and on each release of a rent survey or index.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 24,
+        "basis": "Year on year. Rent moves slowly, so a longer history is used.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 90,
+      "binding": "The operator's own rent, if they pay one, and the rent of comparable places in the same area. An owner-occupier is exposed to rent only as a measure of the value of the property.",
+      "source_types": [
+        "Published rent survey or index",
+        "Property listing data with stated method",
+        "National statistics office housing component"
+      ],
+      "known_limits": "Rent data in many places is thin and uneven. Asking rents are not paid rents. A reading says which it is.",
+      "rules": {
+        "state_asking_or_paid": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "fuel",
       "name": "Fuel",
+      "family": "costs",
+      "specified_in": "0.5.0",
       "measures": "Fuel and transport fares.",
+      "definition": "The pump or delivered price of fuels used for transport, power and cooking, and the fares charged for moving people and goods.",
+      "unit": "Local currency per litre, per kilogram or per trip, and percent change.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 21,
-          "description": "3 weeks"
+          "description": "3 weeks",
+          "definition": "Any fuel or fare reading not named below."
+        },
+        {
+          "variant": "petrol",
+          "days": 21,
+          "description": "3 weeks",
+          "definition": "Pump price of petrol."
+        },
+        {
+          "variant": "diesel",
+          "days": 21,
+          "description": "3 weeks",
+          "definition": "Pump or delivered price of diesel."
+        },
+        {
+          "variant": "cooking_gas",
+          "days": 35,
+          "description": "5 weeks",
+          "definition": "Price of cooking gas by cylinder size or by weight."
+        },
+        {
+          "variant": "transport_fare",
+          "days": 50,
+          "description": "50 days",
+          "definition": "Fares for public or commercial transport on named routes or in a named city."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked weekly where a regulator or survey publishes weekly, otherwise monthly.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 12,
+        "basis": "Week on week for fuels, month on month for fares.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 14,
+      "binding": "The fuels and fares the operator actually buys: commuting and household transport, generator fuel, delivery and logistics, cooking gas.",
+      "source_types": [
+        "Regulator or statistics office fuel price watch",
+        "Published fare survey",
+        "Observed pump prices with stated method"
+      ],
+      "known_limits": "Pump prices differ by place and by station. A reading names its geography. Fuel feeds Prices, Supply and Infrastructure, so it is also an input to those stressors.",
+      "rules": {},
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "supply",
       "name": "Supply",
+      "family": "costs",
+      "specified_in": "0.5.0",
       "measures": "Availability, lead times and input prices for goods the operator buys.",
+      "definition": "Whether the goods and inputs an operator depends on can be had, how long they take to arrive, and what they cost at the point of purchase.",
+      "unit": "Days of lead time, an availability rating from a stated scale, and percent change in input price.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city",
+        "market"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 28,
-          "description": "4 weeks"
+          "description": "4 weeks",
+          "definition": "Any supply reading not named below."
+        },
+        {
+          "variant": "availability",
+          "days": 28,
+          "description": "4 weeks",
+          "definition": "Whether a named good can be had in a named place, on a stated scale."
+        },
+        {
+          "variant": "lead_time",
+          "days": 28,
+          "description": "4 weeks",
+          "definition": "Days from order to delivery for a named good or supplier route."
+        },
+        {
+          "variant": "input_price",
+          "days": 28,
+          "description": "4 weeks",
+          "definition": "The price the operator or comparable buyers pay for a named input."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked weekly where a source exists, and at least every 4 weeks.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 12,
+        "basis": "Against the operator's own usual lead time or input price, and against the market's.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 14,
+      "binding": "The goods and inputs the operator buys, taken from their own purchase and stock records, and the suppliers and routes they use.",
+      "source_types": [
+        "Market price survey by commodity",
+        "Supplier or wholesaler price lists with stated method",
+        "Port, border or logistics lead-time reports",
+        "The operator's own purchase records"
+      ],
+      "known_limits": "Outside supply data is often weak. The operator's own purchase records are often the best source, and the record says when it relies on them.",
+      "rules": {},
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "wages",
       "name": "Wages",
+      "family": "income",
+      "specified_in": "0.5.0",
       "measures": "Pay benchmarks by occupation and sector.",
+      "definition": "What people are paid for a defined kind of work, by occupation, sector and place, and the legal minimum where one is set.",
+      "unit": "Local currency per month, and percent change.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 183,
-          "description": "6 months"
+          "description": "6 months",
+          "definition": "Any wage reading not named below."
+        },
+        {
+          "variant": "occupation",
+          "days": 183,
+          "description": "6 months",
+          "definition": "Pay for a named occupation, from a survey or a published benchmark."
+        },
+        {
+          "variant": "sector",
+          "days": 183,
+          "description": "6 months",
+          "definition": "Average pay in a named sector."
+        },
+        {
+          "variant": "minimum_wage",
+          "days": null,
+          "description": "Until the next notice",
+          "definition": "The legal minimum wage. It stays current until a newer notice replaces it."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked on each release of a labour or pay survey, and at least every 6 months.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 24,
+        "basis": "Year on year. The minimum wage counts as moved on any change.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 180,
+      "binding": "The operator's own pay (personal) or the pay of their staff and of the local labour market for the same work (business).",
+      "source_types": [
+        "National labour force or household survey",
+        "Published pay benchmark with stated method",
+        "Minimum wage notice"
+      ],
+      "known_limits": "Wage data is usually slow and coarse, and much work is informal and unmeasured. A benchmark is not what any one person earns. Wages with Prices make real income.",
+      "rules": {},
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "markets",
       "name": "Markets",
+      "family": "income",
+      "specified_in": "0.5.0",
       "measures": "Investment index level, volatility, yields and asset values.",
+      "definition": "The level and movement of traded and non-traded asset prices that the operator's investments and assets depend on.",
+      "unit": "Index points, percent change, yield in percent per year.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "regional",
+        "global"
+      ],
       "stale_after": [
         {
           "variant": "trading",
           "days": 3,
-          "description": "3 days"
+          "description": "3 days",
+          "definition": "Prices and index levels of instruments that trade daily."
+        },
+        {
+          "variant": "fixed_income",
+          "days": 7,
+          "description": "1 week",
+          "definition": "Yields on government and other bonds and bills."
         },
         {
           "variant": "property",
           "days": 183,
-          "description": "6 months"
+          "description": "6 months",
+          "definition": "Estimated values of property by type and place."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Trading daily, fixed income weekly, property at least every 6 months.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 12,
+        "basis": "Percent change over the stressor window, against the 12-month range of that instrument.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 1,
+      "binding": "The instruments and assets the operator actually holds, with the quantity held. A market reading for something they do not hold is not an exposure.",
+      "source_types": [
+        "Exchange or market operator published prices",
+        "Central bank or debt office published yields",
+        "Published property value index with stated method"
+      ],
+      "known_limits": "Past movement does not say what comes next. The standard describes what a market did to what the operator holds. It does not forecast, and it gives no advice.",
+      "rules": {
+        "no_forecast": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "demand",
       "name": "Demand",
+      "family": "income",
+      "specified_in": "0.5.0",
       "measures": "Trading conditions in the operator's sector: buying activity, seasons, competitors.",
+      "definition": "How much people and businesses are buying in the operator's sector and place, how that changes through the year, and how crowded the field is.",
+      "unit": "Index or percent change in sales activity, and counts of comparable businesses.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city",
+        "market"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 28,
-          "description": "4 weeks"
+          "description": "4 weeks",
+          "definition": "Any demand reading not named below."
+        },
+        {
+          "variant": "sector",
+          "days": 28,
+          "description": "4 weeks",
+          "definition": "Buying activity in a named sector and place."
+        },
+        {
+          "variant": "seasonal",
+          "days": 365,
+          "description": "1 year",
+          "definition": "The usual seasonal shape of demand for a named sector, built from a full year or more of history."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked monthly, and on each release of a sector or retail activity measure.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 24,
+        "basis": "Against the same period in earlier years for seasonal series, and against the 12-month range otherwise.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 30,
+      "binding": "For a business, its own sales, orders and bookings by period and the sector they belong to. For a person, the demand for the kind of work their income rests on.",
+      "source_types": [
+        "Sector or retail activity survey",
+        "Aggregated and anonymised transaction activity with stated method",
+        "The operator's own sales, orders and bookings"
+      ],
+      "known_limits": "Demand is the hardest primitive to measure from outside. The operator's own records are usually the main evidence, and the record says so.",
+      "rules": {},
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "peers",
       "name": "Peers",
+      "family": "income",
+      "specified_in": "0.5.0",
       "measures": "Anonymised comparison groups of similar households, earners or businesses.",
+      "definition": "A group of similar operators, formed without identifying any of them, against which one operator's figure can be set.",
+      "unit": "A group figure such as a median, a range or a percentile, with the size of the group.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 90,
-          "description": "90 days"
+          "description": "90 days",
+          "definition": "A comparison group figure, recomputed at least every 90 days."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Recomputed at least every 90 days.",
+      "movement_test": {
+        "rule": "not_applicable",
+        "basis": "A peer figure is a comparator. It is not tested for movement.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 30,
+      "binding": "The operator is placed in a group by a small number of stated attributes, never by identity.",
+      "source_types": [
+        "Aggregated and anonymised records of consenting operators",
+        "Published survey groups with stated size"
+      ],
+      "known_limits": "A small group can reveal a person. The group-size, attribute and consent rules in this register are checked by the audit and are not optional.",
+      "rules": {
+        "minimum_group_size": 20,
+        "maximum_attributes": 3,
+        "consent_required": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "policy",
       "name": "Policy",
+      "family": "environment",
+      "specified_in": "0.5.0",
       "measures": "Taxes, levies, subsidies, fees and regulation that apply to the operator.",
+      "definition": "A rule made by a government or regulator that changes what the operator pays, receives, may do or must report, and the date it takes effect.",
+      "unit": "A rule, a rate or an amount, with an effective date.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "local"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": null,
-          "description": "Until the next notice"
+          "description": "Until the next notice",
+          "definition": "Any policy reading not named below."
+        },
+        {
+          "variant": "tax",
+          "days": null,
+          "description": "Until the next notice",
+          "definition": "A tax or levy rate or base."
+        },
+        {
+          "variant": "subsidy",
+          "days": null,
+          "description": "Until the next notice",
+          "definition": "A subsidy or support payment."
+        },
+        {
+          "variant": "fee",
+          "days": null,
+          "description": "Until the next notice",
+          "definition": "A fee set by a regulator or authority."
+        },
+        {
+          "variant": "regulation",
+          "days": null,
+          "description": "Until the next notice",
+          "definition": "A rule about what the operator may or must do."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked on each official notice, finance act, circular or regulation.",
+      "movement_test": {
+        "rule": "any_change",
+        "basis": "A new notice with an effective date is a movement. A notice announced but not yet in effect is reported as announced.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 0,
+      "binding": "The taxes, levies, fees and regulations that apply to this operator by kind, place and size, and the dates they apply from.",
+      "source_types": [
+        "Official gazette, finance act or regulator circular",
+        "Tax authority notice",
+        "Published fee schedule"
+      ],
+      "known_limits": "A policy stays in force until a notice replaces it, so it is never stale by age. A reading says whether the rule is announced, in effect or withdrawn.",
+      "rules": {
+        "state_effective_date": true
+      },
+      "evidence_status": "proposed",
+      "status": "specified"
     },
     {
       "id": "infrastructure",
       "name": "Infrastructure",
+      "family": "environment",
+      "specified_in": "0.5.0",
       "measures": "Power, connectivity, payment rails and logistics: cost, reliability, fees.",
+      "definition": "The cost and reliability of the services the operator depends on to trade and live: electricity, internet and mobile data, payment systems and the movement of goods.",
+      "unit": "Local currency per unit of service, hours of outage, a reliability rate, a fee in percent or an amount.",
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "state",
+        "city",
+        "district"
+      ],
       "stale_after": [
         {
           "variant": "default",
           "days": 42,
-          "description": "6 weeks"
+          "description": "6 weeks",
+          "definition": "Any infrastructure reading not named below."
+        },
+        {
+          "variant": "power",
+          "days": 42,
+          "description": "6 weeks",
+          "definition": "Electricity tariff and hours of supply."
+        },
+        {
+          "variant": "connectivity",
+          "days": 42,
+          "description": "6 weeks",
+          "definition": "Cost of data and connection, and network reliability."
+        },
+        {
+          "variant": "payment_rails",
+          "days": 42,
+          "description": "6 weeks",
+          "definition": "Fees and success rates of payment systems."
+        },
+        {
+          "variant": "logistics",
+          "days": 42,
+          "description": "6 weeks",
+          "definition": "Cost and reliability of moving goods on named routes."
         }
       ],
-      "refresh": null,
-      "specified_in_v0_1": false
+      "refresh": "Checked at least every 6 weeks, and on each tariff notice or published performance report.",
+      "movement_test": {
+        "rule": "beyond_range",
+        "history_months": 12,
+        "basis": "Tariffs and fees against their 12-month range. Outages against the operator's usual hours of supply.",
+        "evidence_status": "proposed"
+      },
+      "typical_lag_days": 30,
+      "binding": "The services the operator actually uses: the tariff band they are in, the networks and payment rails they accept and the routes they ship on.",
+      "source_types": [
+        "Regulator tariff order",
+        "Regulator or operator performance report",
+        "Published payment system fee schedule and success rates",
+        "The operator's own outage and fee records"
+      ],
+      "known_limits": "Reliability varies by street and by day. A reading names the place and the period it covers.",
+      "rules": {},
+      "evidence_status": "proposed",
+      "status": "specified"
     }
   ]
 }

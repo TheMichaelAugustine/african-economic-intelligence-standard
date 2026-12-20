@@ -1,0 +1,79 @@
+{
+  "version": "0.5.0",
+  "status": "draft",
+  "note": "A record names its language in 'language' (default 'en'). The text checks (E003, W001 and W004) run only for a language that has phrase lists. For any other registered language the audit reports W008 and does not claim to have checked the text. A language is 'specified' when its phrase lists and plain-language examples have been reviewed by a native speaker who is not the author. No language other than English is specified yet: French has phrase lists written for review.",
+  "languages": [
+    {
+      "id": "en",
+      "name": "English",
+      "status": "specified",
+      "phrase_lists": true,
+      "native_review": "not applicable",
+      "note": "The reference language of the standard."
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "status": "draft",
+      "phrase_lists": true,
+      "native_review": "pending",
+      "note": "Phrase lists written for review. Needed for francophone adopters."
+    },
+    {
+      "id": "sw",
+      "name": "Swahili",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "For East Africa. Phrase lists not yet written."
+    },
+    {
+      "id": "pcm",
+      "name": "Nigerian Pidgin",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "Widely understood across Nigeria. Needs a native review of its causal and advice forms."
+    },
+    {
+      "id": "yo",
+      "name": "Yoruba",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "Phrase lists not yet written."
+    },
+    {
+      "id": "ha",
+      "name": "Hausa",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "Phrase lists not yet written."
+    },
+    {
+      "id": "ig",
+      "name": "Igbo",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "Phrase lists not yet written."
+    },
+    {
+      "id": "tw",
+      "name": "Twi",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "For Ghana. Phrase lists not yet written."
+    },
+    {
+      "id": "gaa",
+      "name": "Ga",
+      "status": "planned",
+      "phrase_lists": false,
+      "native_review": "pending",
+      "note": "For Ghana. Phrase lists not yet written."
+    }
+  ]
+}

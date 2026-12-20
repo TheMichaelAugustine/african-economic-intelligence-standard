@@ -1,0 +1,419 @@
+{
+  "version": "0.5.0",
+  "status": "draft",
+  "note": "Recomputable measures. A record that states a measure carries its inputs and its value, and the audit works the value out again. A value counts as following from its inputs when it is within the tolerance. Tolerances are in the unit of the measure. An input that a formula divides by must be above its stated bound, so no measure divides by zero.",
+  "measures": [
+    {
+      "id": "real_amount",
+      "name": "Real amount",
+      "formula": "nominal * index_then / index_now",
+      "inputs": [
+        "nominal",
+        "index_then",
+        "index_now"
+      ],
+      "input_bounds": {
+        "index_then": {
+          "exclusive_minimum": 0
+        },
+        "index_now": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "currency",
+      "tolerance": 1.0,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "lifestyle",
+        "assets",
+        "personal_finance",
+        "records",
+        "reports",
+        "invoicing"
+      ],
+      "description": "What an amount held now buys, in the prices of the earlier date. The same rule as the real figure in a record."
+    },
+    {
+      "id": "real_wage_change_percent",
+      "name": "Real change in pay",
+      "formula": "((pay_now / pay_then) / (index_now / index_then) - 1) * 100",
+      "inputs": [
+        "pay_then",
+        "pay_now",
+        "index_then",
+        "index_now"
+      ],
+      "input_bounds": {
+        "pay_then": {
+          "exclusive_minimum": 0
+        },
+        "index_then": {
+          "exclusive_minimum": 0
+        },
+        "index_now": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "personal_finance",
+        "team"
+      ],
+      "description": "How much more or less pay buys than it did, after prices. A negative figure means the same pay buys less."
+    },
+    {
+      "id": "margin_percent",
+      "name": "Margin",
+      "formula": "(revenue - cost) / revenue * 100",
+      "inputs": [
+        "revenue",
+        "cost"
+      ],
+      "input_bounds": {
+        "revenue": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "catalogue",
+        "services",
+        "orders",
+        "records"
+      ],
+      "description": "What is left of revenue after the cost of what was sold, as a share of revenue."
+    },
+    {
+      "id": "margin_change_points",
+      "name": "Change in margin",
+      "formula": "margin_now - margin_then",
+      "inputs": [
+        "margin_then",
+        "margin_now"
+      ],
+      "input_bounds": {},
+      "unit": "percentage points",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "catalogue",
+        "services",
+        "orders",
+        "records"
+      ],
+      "description": "The change in margin between two periods, in percentage points."
+    },
+    {
+      "id": "import_cost_local",
+      "name": "Cost of an imported item in the local currency",
+      "formula": "foreign_amount * rate",
+      "inputs": [
+        "foreign_amount",
+        "rate"
+      ],
+      "input_bounds": {},
+      "unit": "currency",
+      "tolerance": 1.0,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "catalogue",
+        "online_identity",
+        "growth",
+        "assets"
+      ],
+      "description": "What an amount priced in a foreign currency costs in the local currency at a stated rate."
+    },
+    {
+      "id": "replacement_cost_change_percent",
+      "name": "Change in replacement cost",
+      "formula": "(rate_now / rate_then - 1) * 100",
+      "inputs": [
+        "rate_then",
+        "rate_now"
+      ],
+      "input_bounds": {
+        "rate_then": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "catalogue",
+        "orders"
+      ],
+      "description": "How much more the same imported stock costs to replace, when only the exchange rate has changed."
+    },
+    {
+      "id": "currency_exposure_percent",
+      "name": "Share held or owed in a foreign currency",
+      "formula": "foreign_amount / total_amount * 100",
+      "inputs": [
+        "foreign_amount",
+        "total_amount"
+      ],
+      "input_bounds": {
+        "total_amount": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "assets",
+        "investments",
+        "personal_finance",
+        "banking",
+        "invoicing"
+      ],
+      "description": "How much of a total is in a foreign currency, valued in the local currency at the same date."
+    },
+    {
+      "id": "runway_days",
+      "name": "Runway",
+      "formula": "cash / (monthly_outflow / 30)",
+      "inputs": [
+        "cash",
+        "monthly_outflow"
+      ],
+      "input_bounds": {
+        "monthly_outflow": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "days",
+      "tolerance": 0.5,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "personal_finance",
+        "banking",
+        "records"
+      ],
+      "description": "How many days the cash on hand covers at the current rate of spending."
+    },
+    {
+      "id": "debt_service_ratio_percent",
+      "name": "Share of income that goes to repayments",
+      "formula": "repayments / income * 100",
+      "inputs": [
+        "repayments",
+        "income"
+      ],
+      "input_bounds": {
+        "income": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "personal_finance",
+        "banking"
+      ],
+      "description": "Repayments in a period as a share of income in the same period."
+    },
+    {
+      "id": "monthly_interest",
+      "name": "Monthly interest",
+      "formula": "balance * annual_rate_percent / 100 / 12",
+      "inputs": [
+        "balance",
+        "annual_rate_percent"
+      ],
+      "input_bounds": {},
+      "unit": "currency",
+      "tolerance": 1.0,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "personal_finance",
+        "banking"
+      ],
+      "description": "The interest on a balance for one month at a stated annual rate."
+    },
+    {
+      "id": "real_return_percent",
+      "name": "Real return",
+      "formula": "((1 + nominal_return_percent / 100) / (1 + inflation_percent / 100) - 1) * 100",
+      "inputs": [
+        "nominal_return_percent",
+        "inflation_percent"
+      ],
+      "input_bounds": {
+        "inflation_percent": {
+          "exclusive_minimum": -100
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "investments",
+        "personal_finance"
+      ],
+      "description": "What a return is worth after prices rose over the same period."
+    },
+    {
+      "id": "receivable_days",
+      "name": "Days of sales owed",
+      "formula": "receivables / revenue * period_days",
+      "inputs": [
+        "receivables",
+        "revenue",
+        "period_days"
+      ],
+      "input_bounds": {
+        "revenue": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "days",
+      "tolerance": 0.5,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "customers",
+        "collections",
+        "invoicing"
+      ],
+      "description": "How many days of sales are still unpaid, from the amount owed and the revenue of the period."
+    },
+    {
+      "id": "stock_cover_days",
+      "name": "Days of stock held",
+      "formula": "stock_value / (cost_of_sales / period_days)",
+      "inputs": [
+        "stock_value",
+        "cost_of_sales",
+        "period_days"
+      ],
+      "input_bounds": {
+        "cost_of_sales": {
+          "exclusive_minimum": 0
+        },
+        "period_days": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "days",
+      "tolerance": 0.5,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "catalogue",
+        "orders"
+      ],
+      "description": "How many days the stock on hand lasts at the current rate of sales."
+    },
+    {
+      "id": "payroll_share_percent",
+      "name": "Payroll as a share of revenue",
+      "formula": "payroll / revenue * 100",
+      "inputs": [
+        "payroll",
+        "revenue"
+      ],
+      "input_bounds": {
+        "revenue": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "team",
+        "records"
+      ],
+      "description": "The cost of staff in a period as a share of revenue in the same period."
+    },
+    {
+      "id": "effective_tax_rate_percent",
+      "name": "Effective tax rate",
+      "formula": "tax_paid / taxable_base * 100",
+      "inputs": [
+        "tax_paid",
+        "taxable_base"
+      ],
+      "input_bounds": {
+        "taxable_base": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "personal",
+        "business"
+      ],
+      "areas": [
+        "tax"
+      ],
+      "description": "Tax paid as a share of the amount it was charged on."
+    },
+    {
+      "id": "booking_utilisation_percent",
+      "name": "Share of available slots booked",
+      "formula": "booked_slots / available_slots * 100",
+      "inputs": [
+        "booked_slots",
+        "available_slots"
+      ],
+      "input_bounds": {
+        "available_slots": {
+          "exclusive_minimum": 0
+        }
+      },
+      "unit": "percent",
+      "tolerance": 0.1,
+      "economies": [
+        "business"
+      ],
+      "areas": [
+        "bookings",
+        "services"
+      ],
+      "description": "How much of the capacity on offer was booked in a period."
+    }
+  ]
+}

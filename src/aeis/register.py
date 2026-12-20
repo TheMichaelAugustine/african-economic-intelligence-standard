@@ -39,6 +39,44 @@ def load_record_schema() -> dict:
     return json.loads((spec_dir() / "intelligence-record.schema.json").read_text(encoding="utf-8"))
 
 
+def load_measures() -> dict:
+    """The register of recomputable measures, keyed by id."""
+    data = json.loads((spec_dir() / "measures.json").read_text(encoding="utf-8"))
+    return {m["id"]: m for m in data["measures"]}
+
+
+def load_areas() -> dict:
+    """The 20 areas of economic life, keyed by id."""
+    data = json.loads((spec_dir() / "economy-areas.json").read_text(encoding="utf-8"))
+    return {a["id"]: a for a in data["areas"]}
+
+
+def load_languages() -> dict:
+    """The languages the standard knows, keyed by id."""
+    data = json.loads((spec_dir() / "languages.json").read_text(encoding="utf-8"))
+    return {l["id"]: l for l in data["languages"]}
+
+
+def get_stressor(stressor_id: str) -> dict:
+    for stressor in load_stressors()["stressors"]:
+        if stressor["id"] == stressor_id:
+            return stressor
+    raise KeyError(f"unknown stressor '{stressor_id}'")
+
+
+def stressor_window_days(stressor_id: str) -> int:
+    """The window for a stressor when the record does not state one."""
+    return get_stressor(stressor_id).get("default_window_days") or load_stressors()["trigger_rule"]["default_window_days"]
+
+
+def peer_rules() -> dict:
+    """The rules for peer comparisons, from the peers primitive."""
+    for primitive in load_primitives()["primitives"]:
+        if primitive["id"] == "peers":
+            return primitive["rules"]
+    raise KeyError("the register has no peers primitive")
+
+
 def primitive_ids() -> list:
     return [p["id"] for p in load_primitives()["primitives"]]
 

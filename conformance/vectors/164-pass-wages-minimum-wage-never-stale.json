@@ -1,0 +1,42 @@
+{
+  "id": "pass-wages-minimum-wage-never-stale",
+  "rules": [
+    "E002"
+  ],
+  "description": "The minimum wage stays current until a newer notice replaces it.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-wages-minimum-wage-never-stale",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "wages",
+        "variant": "minimum_wage",
+        "as_of": "2020-01-01",
+        "value": 30000,
+        "unit": "currency"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

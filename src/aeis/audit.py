@@ -10,7 +10,9 @@ from datetime import date
 from typing import List
 
 from .record import MAX_SENTENCES, card_sentence_count, parse_date, structure_errors
-from .register import country_codes, is_stale, load_rules, load_stressors
+from .measures import compute, tolerance
+from .register import (country_codes, is_stale, load_areas, load_languages, load_measures, load_rules,
+                       peer_rules, stressor_window_days)
 from .stressors import evaluate_path, get_path, real_value
 
 PRICE_LINKED = {"prices", "fx"}
@@ -33,14 +35,23 @@ RULES = load_rules()
 
 
 def _patterns(code: str, language: str = "en"):
-    """Compile a rule's phrase list from the register into one case-insensitive expression."""
-    phrases = RULES[code]["patterns"][language]
+    """Compile a rule's phrase list from the register into one case-insensitive expression.
+
+    Returns None when the rule has no phrase list for the language.
+    """
+    phrases = RULES[code]["patterns"].get(language)
+    if not phrases:
+        return None
     return re.compile(r"\b(" + "|".join(phrases) + r")\b", re.IGNORECASE)
 
 
-CAUSAL = _patterns("E003")
-ADVICE = _patterns("W001")
-PREDICTION = _patterns("W004")
+def _text_checks(language: str):
+    """The three phrase checks for a language, or None when the language has no phrase lists."""
+    checks = tuple(_patterns(code, language) for code in ("E003", "W001", "W004"))
+    return checks if all(checks) else None
+
+
+_CHECKS = {lang: _text_checks(lang) for lang in load_languages()}
 
 
 def finding(code: str, message: str) -> Finding:
@@ -74,7 +85,15 @@ def audit(record: dict, today: date) -> List[Finding]:
     # E003: a cause may be named only when a stressor trigger rule was met.
     stressor = record.get("stressor")
     triggered = bool(stressor and stressor.get("triggered"))
-    if CAUSAL.search(text) and not triggered:
+    language = record.get("language", "en")
+    checks = _CHECKS.get(language)
+    if checks is None:
+        findings.append(finding("W008",
+            f"There are no phrase lists for the language '{language}' in this release, so the text was not checked."))
+        causal = advice = prediction = None
+    else:
+        causal, advice, prediction = checks
+    if causal and causal.search(text) and not triggered:
         findings.append(finding("E003",
             "The text names a cause, but no stressor trigger rule was met. State co-movement instead."))
     if stressor and stressor.get("triggered") and len(stressor.get("links_triggered", [])) < 2:
@@ -105,10 +124,10 @@ def audit(record: dict, today: date) -> List[Finding]:
             f"There is no country profile for '{country}'. Add one before claiming conformance."))
 
     # W001 and W002: advice, prediction, nominal figures without a real figure.
-    if ADVICE.search(text):
+    if advice and advice.search(text):
         findings.append(finding("W001", "The text may give advice. Describe, do not advise."))
-    if PREDICTION.search(text):
-        findings.append(finding("W004", "The text may predict. Predictions are out of scope in v0.2."))
+    if prediction and prediction.search(text):
+        findings.append(finding("W004", "The text may predict. Predictions are out of scope."))
     figures = record.get("figures")
     linked = PRICE_LINKED & {item["primitive"] for item in record["primitives"]}
     if figures and linked and "real" not in figures:
@@ -118,7 +137,73 @@ def audit(record: dict, today: date) -> List[Finding]:
     # E009, E010 and W006: recompute what the record claims, from the inputs it carries.
     findings.extend(_recompute_real(figures))
     findings.extend(_recompute_stressor(record))
+    # E017: several stressors are reported side by side, never merged.
+    if stressor and stressor["id"] in stressor.get("also_triggered", []):
+        findings.append(finding("E017",
+            f"The record is about {stressor['id']} and also lists it among the other stressors that triggered."))
+    findings.extend(_check_measures(record))
+    findings.extend(_check_exposure(record))
+    findings.extend(_check_peers(record))
     return findings
+
+
+def _check_measures(record: dict) -> List[Finding]:
+    """E011 and E016: a stated measure follows from its inputs and belongs to the record's economy."""
+    out: List[Finding] = []
+    register = load_measures()
+    economy = record.get("economy")
+    for item in record.get("measures", []):
+        spec = register[item["measure"]]
+        if economy not in spec["economies"]:
+            out.append(finding("E016",
+                f"The measure {item['measure']} is not defined for the {economy} economy."))
+            continue
+        expected = compute(item["measure"], item["inputs"])
+        if abs(item["value"] - expected) > tolerance(item["measure"]):
+            out.append(finding("E011",
+                f"The measure {item['measure']} is stated as {item['value']}, but its inputs give {expected:.2f}."))
+    return out
+
+
+def _check_exposure(record: dict) -> List[Finding]:
+    """E012 and W007: an exposure binds only what the register allows, and only to what the record reads."""
+    out: List[Finding] = []
+    areas = load_areas()
+    economy = record.get("economy")
+    used = {item["primitive"] for item in record["primitives"]}
+    cross = record.get("cross_economy")
+    for item in record.get("exposure", []):
+        area = areas[item["area"]]
+        if area["economy"] != economy and not cross:
+            out.append(finding("E012",
+                f"The area '{item['area']}' belongs to the {area['economy']} economy, and the record is in the {economy} economy."))
+            continue
+        if item["primitive"] not in {b["primitive"] for b in area["exposed_to"]}:
+            out.append(finding("E012",
+                f"The area '{item['area']}' is not exposed to {item['primitive']} in the register."))
+            continue
+        if item["primitive"] not in used:
+            out.append(finding("W007",
+                f"The exposure to {item['primitive']} in '{item['area']}' is stated, but the record has no reading of {item['primitive']}."))
+    return out
+
+
+def _check_peers(record: dict) -> List[Finding]:
+    """E013, E014 and E015: a peer group is large enough, loosely defined, and consenting."""
+    group = record.get("peer_group")
+    if not group:
+        return []
+    rules = peer_rules()
+    out: List[Finding] = []
+    if group["size"] < rules["minimum_group_size"]:
+        out.append(finding("E013",
+            f"The peer group has {group['size']} members. The minimum is {rules['minimum_group_size']}."))
+    if len(group["attributes"]) > rules["maximum_attributes"]:
+        out.append(finding("E014",
+            f"The peer group is defined by {len(group['attributes'])} attributes. The maximum is {rules['maximum_attributes']}."))
+    if rules["consent_required"] and group["consent"] is not True:
+        out.append(finding("E015", "The peer group includes operators who have not consented to the comparison."))
+    return out
 
 
 def _recompute_real(figures) -> List[Finding]:
@@ -156,7 +241,7 @@ def _recompute_stressor(record: dict) -> List[Finding]:
             f"{', '.join(off_path)}.")]
     parsed = {link: {"moved": obs["moved"], "on": parse_date(obs["on"], "on") if "on" in obs else None}
               for link, obs in observations.items()}
-    window = stressor.get("window_days") or load_stressors()["trigger_rule"]["default_window_days"]
+    window = stressor.get("window_days") or stressor_window_days(stressor["id"])
     result = evaluate_path(path, parsed, window)
     if result["triggered"] != stressor["triggered"]:
         stated = "triggered" if stressor["triggered"] else "not triggered"

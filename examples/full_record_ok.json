@@ -1,0 +1,89 @@
+{
+  "record_id": "full-record-example",
+  "standard_version": "0.5",
+  "illustrative": true,
+  "country": "NG",
+  "economy": "business",
+  "kind": "contextual",
+  "primary": "Your sales in November were 8% above your usual month.",
+  "context": "Over the same period prices in your state rose 2%.",
+  "note": "Your imported stock costs 10% more to replace because the dollar rose.",
+  "primitives": [
+    {
+      "primitive": "fx",
+      "as_of": "2026-12-09",
+      "stale_after": "2027-01-09",
+      "value": 1.0,
+      "unit": "percent",
+      "variant": "official"
+    },
+    {
+      "primitive": "peers",
+      "as_of": "2026-11-20",
+      "stale_after": "2027-02-18",
+      "value": 31.0,
+      "unit": "percent"
+    }
+  ],
+  "comparator": {
+    "type": "peer_group",
+    "description": "Businesses of your size in your state",
+    "period": "this quarter"
+  },
+  "as_of": "2026-12-05",
+  "confidence": "medium",
+  "stressor": {
+    "id": "currency_move",
+    "triggered": true,
+    "links_triggered": [
+      "local currency",
+      "import cost"
+    ],
+    "observations": {
+      "local currency": {
+        "moved": true,
+        "on": "2026-11-10",
+        "threshold": "beyond its range"
+      },
+      "import cost": {
+        "moved": true,
+        "on": "2026-11-20",
+        "threshold": "beyond its range"
+      }
+    },
+    "window_days": 30,
+    "also_triggered": [
+      "price_shock"
+    ]
+  },
+  "figures": null,
+  "status": "current",
+  "peer_group": {
+    "size": 40,
+    "attributes": [
+      "sector",
+      "state",
+      "size band"
+    ],
+    "consent": true
+  },
+  "language": "en",
+  "measures": [
+    {
+      "measure": "replacement_cost_change_percent",
+      "inputs": {
+        "rate_then": 1500,
+        "rate_now": 1650
+      },
+      "value": 10
+    }
+  ],
+  "exposure": [
+    {
+      "area": "catalogue",
+      "primitive": "fx",
+      "share": 0.4,
+      "basis": "Imported stock is 40% of units sold"
+    }
+  ]
+}

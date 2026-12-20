@@ -1,0 +1,56 @@
+{
+  "id": "pass-exposure-cross-economy",
+  "rules": [
+    "E012",
+    "E008"
+  ],
+  "description": "A personal record that draws on a business area, with the operator's authorisation.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-exposure-cross-economy",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "personal",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "fx",
+        "as_of": "2026-12-09",
+        "stale_after": "2027-01-09",
+        "value": 1.0,
+        "unit": "percent",
+        "variant": "official"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "cross_economy": {
+      "authorised": true,
+      "description": "The operator asked for both views"
+    },
+    "exposure": [
+      {
+        "area": "catalogue",
+        "primitive": "fx",
+        "share": 0.4,
+        "basis": "Imported stock"
+      }
+    ]
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

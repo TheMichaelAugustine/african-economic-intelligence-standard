@@ -1,0 +1,52 @@
+{
+  "id": "e012-primitive-not-bound-to-area",
+  "rules": [
+    "E012"
+  ],
+  "description": "The website area is not exposed to fuel in the register.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e012-primitive-not-bound-to-area",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "fuel",
+        "as_of": "2026-12-09",
+        "stale_after": "2027-01-09",
+        "value": 1.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "exposure": [
+      {
+        "area": "website",
+        "primitive": "fuel",
+        "share": 0.2,
+        "basis": "Delivery cost"
+      }
+    ]
+  },
+  "expect": {
+    "errors": [
+      "E012"
+    ],
+    "warnings": []
+  }
+}

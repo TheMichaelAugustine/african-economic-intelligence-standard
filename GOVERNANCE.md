@@ -1,6 +1,6 @@
 # Governance
 
-This is a v0.2 proposal. The maintainer will confirm these rules in writing before v1.0.
+This is a v0.5 proposal. The maintainer will confirm these rules in writing before v1.0.
 
 ## Maintainer
 
@@ -14,3 +14,10 @@ Michael Augustine maintains the repository. He is also the founder of Juliana Sy
 - **No vendor veto.** After v1.0, no single company, including Juliana Systems Limited, has a veto over the published text.
 - **Disagreement is visible.** Where a reviewer and the maintainer disagree, the disagreement and the decision are recorded in the issue.
 - **Data.** This repository holds no operator data. Research findings published here are anonymised and shared with participants' consent.
+
+## What 0.5 says about itself
+
+- **Review has not happened.** v0.5 is complete and ready for review. No independent reviewer has reviewed it, and no operator has tested it. The protocols for both are in [review and testing](docs/15-review-and-testing.md). Results will be published in `docs/reviews/` and `docs/testing/`.
+- **Evidence status.** Every threshold, limit and window is marked proposed. A value is marked tested only after a result is published.
+- **The Exposure model.** The standard defines how an exposure is stated and audited. It publishes no calibrated weights, learned effects or models of effect. The maintainer's company keeps its own calibrations private. That is stated here so that reviewers can weigh it, and it does not give the company any say over the published text.
+- **Countries and languages.** A country profile or a language is not marked reviewed or specified until a person from outside the maintainer's company has reviewed it and the review is recorded.

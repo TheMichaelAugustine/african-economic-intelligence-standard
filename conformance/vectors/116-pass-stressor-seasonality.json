@@ -1,0 +1,63 @@
+{
+  "id": "pass-stressor-seasonality",
+  "rules": [
+    "E010",
+    "E003"
+  ],
+  "description": "The seasonality stressor triggers on two links in order, 10 days apart.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-stressor-seasonality",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your margin fell because your costs rose after prices did.",
+    "primitives": [
+      {
+        "primitive": "prices",
+        "as_of": "2026-11-30",
+        "stale_after": "2027-01-19",
+        "value": 2.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": {
+      "id": "seasonality",
+      "triggered": true,
+      "links_triggered": [
+        "seasonal demand",
+        "stock"
+      ],
+      "observations": {
+        "seasonal demand": {
+          "moved": true,
+          "on": "2026-11-10",
+          "threshold": "beyond its range"
+        },
+        "stock": {
+          "moved": true,
+          "on": "2026-11-20",
+          "threshold": "beyond its range"
+        }
+      },
+      "window_days": 30
+    },
+    "figures": null,
+    "status": "current"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

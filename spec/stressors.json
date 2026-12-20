@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
+  "version": "0.5.0",
   "status": "draft",
-  "note": "Credit squeeze is carried by Rate move. Thresholds and windows below are initial values, to be tested.",
+  "note": "Credit squeeze is carried by Rate move. Thresholds and windows are initial values, to be tested: each carries an evidence status. 'touches' lists the economy areas through which the stressor reaches an operator, and every area listed is exposed to at least one primitive that signals the stressor.",
   "trigger_rule": {
     "min_links_moved": 2,
     "same_window": true,
@@ -9,14 +9,46 @@
     "default_window_days": 30,
     "initial_threshold": "The outside primitive has moved beyond its own 12-month range, and the operator's own figure has moved beyond its normal range for the same window."
   },
+  "compound_rule": {
+    "statement": "When more than one stressor triggers in the same window, each is reported with its own observations. Effects are never added together or merged into one cause. A record is about one stressor, and names the others in also_triggered.",
+    "also_triggered_must_differ_from_primary": true
+  },
   "stressors": [
     {
       "id": "price_shock",
       "name": "Price shock",
+      "description": "Prices a person or business pays rise sharply, so what the same money buys falls.",
       "signalled_by": [
         "prices",
         "fuel",
         "rent"
+      ],
+      "default_window_days": 30,
+      "thresholds": [
+        {
+          "primitive": "prices",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "fuel",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "rent",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -33,13 +65,41 @@
           "price resistance",
           "demand"
         ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle",
+          "personal_finance",
+          "assets"
+        ],
+        "business": [
+          "catalogue",
+          "services",
+          "orders",
+          "bookings",
+          "customers",
+          "team",
+          "records"
+        ]
       }
     },
     {
       "id": "rate_move",
       "name": "Rate move",
+      "description": "The price of money changes: borrowing costs more or less and savings earn more or less. Credit squeeze is carried by this stressor.",
       "signalled_by": [
         "rates"
+      ],
+      "default_window_days": 30,
+      "thresholds": [
+        {
+          "primitive": "rates",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -56,13 +116,37 @@
           "stock held",
           "growth capacity"
         ]
+      },
+      "touches": {
+        "personal": [
+          "personal_finance",
+          "investments"
+        ],
+        "business": [
+          "banking",
+          "records",
+          "invoicing",
+          "customers"
+        ]
       }
     },
     {
       "id": "currency_move",
       "name": "Currency move",
+      "description": "The local currency moves against a foreign currency that the person or business holds, owes, buys in or earns in.",
       "signalled_by": [
         "fx"
+      ],
+      "default_window_days": 30,
+      "thresholds": [
+        {
+          "primitive": "fx",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -78,15 +162,62 @@
           "collections",
           "cash"
         ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle",
+          "assets",
+          "investments",
+          "personal_finance"
+        ],
+        "business": [
+          "catalogue",
+          "orders",
+          "records",
+          "banking",
+          "collections",
+          "invoicing",
+          "online_identity",
+          "growth",
+          "tax"
+        ]
       }
     },
     {
       "id": "demand_shift",
       "name": "Demand shift",
+      "description": "Buying activity in the person's or business's sector rises or falls, or the means of those who buy change.",
       "signalled_by": [
         "demand",
         "wages",
         "prices"
+      ],
+      "default_window_days": 60,
+      "thresholds": [
+        {
+          "primitive": "demand",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "wages",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "prices",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -101,14 +232,54 @@
           "revenue",
           "capacity"
         ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle",
+          "personal_finance"
+        ],
+        "business": [
+          "catalogue",
+          "services",
+          "orders",
+          "bookings",
+          "website",
+          "customers",
+          "support",
+          "team",
+          "reports",
+          "growth",
+          "collections",
+          "invoicing"
+        ]
       }
     },
     {
       "id": "supply_constraint",
       "name": "Supply constraint",
+      "description": "What the person or business buys becomes harder to get, slower to arrive or dearer at the point of purchase.",
       "signalled_by": [
         "supply",
         "fuel"
+      ],
+      "default_window_days": 30,
+      "thresholds": [
+        {
+          "primitive": "supply",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "fuel",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -122,15 +293,53 @@
           "lost sales",
           "lost customers"
         ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle"
+        ],
+        "business": [
+          "catalogue",
+          "orders",
+          "services"
+        ]
       }
     },
     {
       "id": "seasonality",
       "name": "Seasonality",
+      "description": "A recurring part of the year changes what people spend, earn or need, and the operator's commitments follow it.",
       "signalled_by": [
         "prices",
         "fuel",
         "demand"
+      ],
+      "default_window_days": 90,
+      "thresholds": [
+        {
+          "primitive": "prices",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "fuel",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "demand",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -145,15 +354,58 @@
           "cash cycle",
           "payroll"
         ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle",
+          "personal_finance"
+        ],
+        "business": [
+          "catalogue",
+          "services",
+          "orders",
+          "bookings",
+          "team",
+          "banking",
+          "records"
+        ]
       }
     },
     {
       "id": "policy_change",
       "name": "Policy change",
+      "description": "A tax, levy, subsidy, fee or regulation changes what the operator pays, receives or may do.",
       "signalled_by": [
         "policy",
         "rates",
         "fuel"
+      ],
+      "default_window_days": 30,
+      "thresholds": [
+        {
+          "primitive": "policy",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "rates",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "fuel",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -167,14 +419,55 @@
           "price",
           "demand"
         ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle",
+          "personal_finance",
+          "assets",
+          "investments"
+        ],
+        "business": [
+          "tax",
+          "team",
+          "catalogue",
+          "services",
+          "orders",
+          "records",
+          "invoicing",
+          "banking",
+          "collections",
+          "website",
+          "online_identity"
+        ]
       }
     },
     {
       "id": "infrastructure_disruption",
       "name": "Infrastructure disruption",
+      "description": "Power, connectivity, payment systems or logistics fail or become much dearer.",
       "signalled_by": [
         "infrastructure",
         "fuel"
+      ],
+      "default_window_days": 30,
+      "thresholds": [
+        {
+          "primitive": "infrastructure",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        },
+        {
+          "primitive": "fuel",
+          "outside_test": "beyond_range",
+          "history_months": 12,
+          "operator_test": "beyond_normal",
+          "k": 2.0,
+          "evidence_status": "proposed"
+        }
       ],
       "paths": {
         "personal": [
@@ -187,6 +480,23 @@
           "delivery and trading",
           "lost sales",
           "cash"
+        ]
+      },
+      "touches": {
+        "personal": [
+          "lifestyle",
+          "personal_finance"
+        ],
+        "business": [
+          "orders",
+          "bookings",
+          "website",
+          "support",
+          "collections",
+          "online_identity",
+          "growth",
+          "banking",
+          "services"
         ]
       }
     }

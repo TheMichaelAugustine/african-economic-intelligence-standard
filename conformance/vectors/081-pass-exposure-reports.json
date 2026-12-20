@@ -1,0 +1,51 @@
+{
+  "id": "pass-exposure-reports",
+  "rules": [
+    "E012",
+    "W007"
+  ],
+  "description": "The reports area is exposed to peers and the record reads peers.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-exposure-reports",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "peers",
+        "as_of": "2026-12-09",
+        "stale_after": "2027-01-09",
+        "value": 1.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "exposure": [
+      {
+        "area": "reports",
+        "primitive": "peers",
+        "share": 0.3,
+        "basis": "Share of the area's records that depend on this reading"
+      }
+    ]
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

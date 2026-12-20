@@ -1,0 +1,245 @@
+{
+  "country": "GH",
+  "name": "Ghana",
+  "version": "0.5.0",
+  "status": "draft",
+  "currency": {
+    "code": "GHS",
+    "symbol": "GH₵"
+  },
+  "languages": {
+    "specified": [
+      "en"
+    ],
+    "planned": [
+      "tw",
+      "gaa"
+    ]
+  },
+  "primitives": [
+    {
+      "id": "prices",
+      "geography": [
+        "national",
+        "region"
+      ],
+      "cadence": "Monthly, on each release of the national consumer price statistics.",
+      "source_types": [
+        "National statistics office consumer price release",
+        "National statistics office food price survey",
+        "Published category weights and base year"
+      ],
+      "notes": "Applied to the operator's own basket where the operator has one. A reading names its base year."
+    },
+    {
+      "id": "fx",
+      "variants": [
+        "official",
+        "parallel"
+      ],
+      "geography": [
+        "national"
+      ],
+      "cadence": "Official rate daily. Parallel rate checked hourly and cached.",
+      "source_types": [
+        "Central bank published official rate",
+        "Observed parallel-market quotations",
+        "Independent cross-check of the official rate"
+      ],
+      "notes": "Both rates are shown when they differ, each with its own date. A cross-check source never produces the official rate."
+    },
+    {
+      "id": "rates",
+      "variants": [
+        "policy",
+        "lending",
+        "deposit"
+      ],
+      "geography": [
+        "national"
+      ],
+      "cadence": "On each announcement, checked at least every 3 days. Lending and deposit rates monthly.",
+      "source_types": [
+        "Central bank policy rate announcement",
+        "Published bank lending and deposit rates"
+      ],
+      "notes": "A policy rate stays current until a newer announcement replaces it."
+    },
+    {
+      "id": "rent",
+      "variants": [
+        "housing",
+        "commercial"
+      ],
+      "geography": [
+        "region",
+        "city"
+      ],
+      "cadence": "Quarterly, and on each release of a rent survey or index.",
+      "source_types": [
+        "Published rent survey or index",
+        "Property listing data with stated method",
+        "National statistics office housing component"
+      ],
+      "notes": "Asking rents and paid rents are kept apart. Coverage is uneven outside the largest cities."
+    },
+    {
+      "id": "fuel",
+      "variants": [
+        "petrol",
+        "diesel",
+        "cooking_gas",
+        "transport_fare"
+      ],
+      "geography": [
+        "national",
+        "region"
+      ],
+      "cadence": "Weekly where a regulator or survey publishes weekly, otherwise monthly.",
+      "source_types": [
+        "Regulator or statistics office fuel price watch",
+        "Published fare survey",
+        "Observed pump prices with stated method"
+      ],
+      "notes": "Pump prices differ by place. A reading names its geography."
+    },
+    {
+      "id": "supply",
+      "variants": [
+        "availability",
+        "lead_time",
+        "input_price"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "market"
+      ],
+      "cadence": "Weekly where a source exists, and at least every 4 weeks.",
+      "source_types": [
+        "Market price survey by commodity",
+        "Port, border or logistics lead-time reports",
+        "The operator's own purchase records"
+      ],
+      "notes": "The operator's own purchase records are often the best evidence and the record says when it relies on them."
+    },
+    {
+      "id": "wages",
+      "variants": [
+        "occupation",
+        "sector",
+        "minimum_wage"
+      ],
+      "geography": [
+        "national",
+        "region"
+      ],
+      "cadence": "On each labour or pay survey, and at least every 6 months. Minimum wage on each notice.",
+      "source_types": [
+        "National labour force or household survey",
+        "Published pay benchmark with stated method",
+        "Minimum wage notice"
+      ],
+      "notes": "Much work is informal and unmeasured. A benchmark is not what any one person earns."
+    },
+    {
+      "id": "markets",
+      "variants": [
+        "trading",
+        "fixed_income",
+        "property"
+      ],
+      "geography": [
+        "national"
+      ],
+      "cadence": "Trading daily, fixed income weekly, property at least every 6 months.",
+      "source_types": [
+        "Exchange or market operator published prices",
+        "Central bank or debt office published yields",
+        "Published property value index with stated method"
+      ],
+      "notes": "Described and never forecast."
+    },
+    {
+      "id": "demand",
+      "variants": [
+        "sector",
+        "seasonal"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "city"
+      ],
+      "cadence": "Monthly, and on each release of a sector or retail activity measure.",
+      "source_types": [
+        "Sector or retail activity survey",
+        "Aggregated and anonymised transaction activity with stated method",
+        "The operator's own sales, orders and bookings"
+      ],
+      "notes": "The operator's own records are usually the main evidence."
+    },
+    {
+      "id": "peers",
+      "geography": [
+        "national",
+        "region",
+        "state"
+      ],
+      "cadence": "Recomputed at least every 90 days.",
+      "source_types": [
+        "Aggregated and anonymised records of consenting operators",
+        "Published survey groups with stated size"
+      ],
+      "notes": "The group-size, attribute and consent rules of the register apply."
+    },
+    {
+      "id": "policy",
+      "variants": [
+        "tax",
+        "subsidy",
+        "fee",
+        "regulation"
+      ],
+      "geography": [
+        "national",
+        "district"
+      ],
+      "cadence": "On each official notice, finance act, circular or regulation.",
+      "source_types": [
+        "Official gazette, finance act or regulator circular",
+        "Tax authority notice",
+        "Published fee schedule"
+      ],
+      "notes": "A reading says whether a rule is announced, in effect or withdrawn."
+    },
+    {
+      "id": "infrastructure",
+      "variants": [
+        "power",
+        "connectivity",
+        "payment_rails",
+        "logistics"
+      ],
+      "geography": [
+        "national",
+        "region",
+        "city"
+      ],
+      "cadence": "At least every 6 weeks, and on each tariff notice or published performance report.",
+      "source_types": [
+        "Regulator tariff order",
+        "Regulator or operator performance report",
+        "Published payment system fee schedule and success rates",
+        "The operator's own outage and fee records"
+      ],
+      "notes": "Reliability varies by street and by day. A reading names the place and the period."
+    }
+  ],
+  "not_yet_specified": [],
+  "review": {
+    "in_country_review": "pending",
+    "notes": "Written from the structure of the Nigeria profile and general knowledge of the country's institutions. It has not been checked by anyone in Ghana. Awaiting review."
+  },
+  "notes": "The profile lists source types, not named providers. Choosing and licensing sources is up to each adopter. Added in 0.5 to test that the standard is not tied to one country."
+}

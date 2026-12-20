@@ -7,7 +7,9 @@ Thank you for reading the standard closely. Challenges are as useful as agreemen
 - **Review.** Read a document and open an issue where a rule is unclear, wrong or untestable.
 - **Test.** Try the audit checker on readings from your own product and report what it misses or flags wrongly.
 - **Adopt.** Tell us how you used the standard and what you had to change.
-- **Translate.** Help test the plain-language standard in Yoruba, Hausa, Igbo, Nigerian Pidgin and other languages operators use.
+- **Translate.** Help write and review phrase lists and plain-language examples in Swahili, Nigerian Pidgin, Yoruba, Hausa, Igbo, Twi, Ga, French and other languages operators use. See [languages](docs/14-languages.md).
+- **Review a country.** Check a country profile, or write one, if you work with operators there. See [country profiles](docs/06-country-profiles.md).
+- **Review as an independent reviewer.** See [review and testing](docs/15-review-and-testing.md).
 - **Improve the code.** Fix bugs, add tests, extend the starter readings.
 
 ## Pull requests

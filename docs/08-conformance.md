@@ -18,7 +18,7 @@ The reference tool can confirm Levels 1 and 2. It cannot confirm Level 3. It say
 - Level 2 passes when no record has any error, and every record's `country` has a profile in the specification.
 - Warnings do not block a level. They are listed so that a person can look.
 
-Every finding code, its severity and the level it blocks are listed in [`spec/rules.json`](../spec/rules.json). A code is never reused for a different rule.
+Every finding code, its severity and the level it blocks are listed in [`spec/rules.json`](../spec/rules.json) and in [the record page](04-intelligence-record.md). A code is never reused for a different rule.
 
 ## Running it
 
@@ -29,14 +29,18 @@ aeis conformance my-records/ --minimum 2
 
 The second command exits with a non-zero code when the records fall below Level 2, so it can run in a build.
 
+## Level 3
+
+Level 3 needs an independent reviewer, a sample, a hand recomputation and a published report. The protocol is in [review and testing](15-review-and-testing.md). A Level 3 claim names the version, the adopter, the date and a link to the report, and lasts 12 months or until the standard's minor version changes.
+
 ## Testing your own implementation
 
-You can write your own audit, in any language, instead of using the reference tool. The [conformance vectors](../conformance) show whether it agrees with the standard. Each vector is a record, a day and the findings the audit must report. An implementation that reports exactly those findings for every vector audits records the way the reference tool does.
+You can write your own audit, in any language, instead of using the reference tool. The [conformance vectors](../conformance) show whether it agrees with the standard. There are 172. Each is a record, a day and the findings the audit must report. An implementation that reports exactly those findings for every vector audits records the way the reference tool does. See [implementing the standard](16-implementing.md).
 
 ## Making a claim
 
-A claim names the version of the standard and the level, for example: "Follows the African Economic Intelligence Standard v0.2, Level 2, tested on 2026-12-10 against the sample published at this link." A claim without a published sample is not a Level 2 claim.
+A claim names the version of the standard and the level, for example: "Follows the African Economic Intelligence Standard v0.5, Level 2, tested on 2026-12-10 against the sample published at this link." A claim without a published sample is not a Level 2 claim.
 
 ## What conformance does not mean
 
-It does not mean the figures are right. It means the output follows the standard's rules about evidence, comparison, freshness, causes and language. Whether a data source is accurate is the adopter's responsibility.
+It does not mean the figures are right. It means the output follows the standard's rules about evidence, comparison, freshness, causes, exposure, peers and language. Whether a data source is accurate is the adopter's responsibility.

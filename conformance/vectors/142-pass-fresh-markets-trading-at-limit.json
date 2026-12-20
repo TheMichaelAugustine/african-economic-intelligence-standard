@@ -1,0 +1,43 @@
+{
+  "id": "pass-fresh-markets-trading-at-limit",
+  "rules": [
+    "E002"
+  ],
+  "description": "A markets-trading reading 3 days old is at its limit and is not stale.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-fresh-markets-trading-at-limit",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "markets",
+        "as_of": "2026-12-07",
+        "stale_after": "2026-12-20",
+        "value": 1.0,
+        "unit": "percent",
+        "variant": "trading"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current"
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

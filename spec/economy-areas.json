@@ -1,0 +1,805 @@
+{
+  "version": "0.5.0",
+  "status": "draft",
+  "note": "The 20 areas of economic life that the standard covers: four in the Personal Economy and sixteen in the Business Economy. Each area says what records it holds, which primitives it is exposed to and how, and which recomputable measures apply. 'full' depth means the area is specified to the same detail as the others; 'light' means its economic exposure is thinner and the specification is shorter on purpose. The names are plain. A product's own names for these areas are mapped in the documentation, not here.",
+  "groups": {
+    "personal": "The four states of a person's economic life.",
+    "commerce": "How a business sells and serves.",
+    "organisation": "How a business is staffed, known and run.",
+    "money": "How a business is paid, pays and keeps its books."
+  },
+  "areas": [
+    {
+      "id": "lifestyle",
+      "economy": "personal",
+      "group": "personal",
+      "name": "Lifestyle",
+      "depth": "full",
+      "description": "How the person lives and what that costs: the basket, the home, the commute and the bills.",
+      "holds": [
+        "Spending by category",
+        "Recurring commitments and bills",
+        "Household size and composition",
+        "Housing and transport costs",
+        "Where and how the person lives"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "prices",
+          "how": "Weights come from the person's own spending by category."
+        },
+        {
+          "primitive": "rent",
+          "how": "Rent or the cost of housing."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Transport, generator fuel and cooking gas."
+        },
+        {
+          "primitive": "supply",
+          "how": "Whether the essentials the household buys can be had."
+        },
+        {
+          "primitive": "fx",
+          "how": "Imported goods and foreign-currency subscriptions the household pays for."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Electricity, data and payment fees the household pays."
+        },
+        {
+          "primitive": "policy",
+          "how": "Taxes, levies and fees that fall on the household."
+        }
+      ],
+      "measures": [
+        "real_amount"
+      ]
+    },
+    {
+      "id": "assets",
+      "economy": "personal",
+      "group": "personal",
+      "name": "Assets",
+      "depth": "full",
+      "description": "What the person owns and what it is worth.",
+      "holds": [
+        "Property, land and vehicles",
+        "Equipment and durable goods",
+        "Estimated values and the dates they were set",
+        "Insurance and ownership documents",
+        "Rental income from assets"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "markets",
+          "how": "Estimated value of property and other assets."
+        },
+        {
+          "primitive": "rent",
+          "how": "Rent earned from property the person lets out."
+        },
+        {
+          "primitive": "prices",
+          "how": "Cost of upkeep, repair and replacement."
+        },
+        {
+          "primitive": "fx",
+          "how": "Assets held or priced in a foreign currency."
+        },
+        {
+          "primitive": "policy",
+          "how": "Property taxes, levies and rules on ownership."
+        }
+      ],
+      "measures": [
+        "real_amount",
+        "currency_exposure_percent",
+        "import_cost_local"
+      ]
+    },
+    {
+      "id": "investments",
+      "economy": "personal",
+      "group": "personal",
+      "name": "Investments",
+      "depth": "full",
+      "description": "What the person has put to work and what it has done, described and never advised.",
+      "holds": [
+        "Holdings and quantities held",
+        "Cost, current value and yield",
+        "Deposits and interest-bearing products",
+        "Contributions and withdrawals"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "markets",
+          "how": "Prices, indices and yields of what is held."
+        },
+        {
+          "primitive": "rates",
+          "how": "Interest paid on deposits and on rate-linked products."
+        },
+        {
+          "primitive": "fx",
+          "how": "Holdings in a foreign currency."
+        },
+        {
+          "primitive": "prices",
+          "how": "What returns are worth after prices rose."
+        },
+        {
+          "primitive": "policy",
+          "how": "Taxes and rules on gains and income from investments."
+        }
+      ],
+      "measures": [
+        "real_return_percent",
+        "currency_exposure_percent"
+      ]
+    },
+    {
+      "id": "personal_finance",
+      "economy": "personal",
+      "group": "personal",
+      "name": "Finance",
+      "depth": "full",
+      "description": "How money moves through the person's life: what comes in, what is owed and what is kept.",
+      "holds": [
+        "Income and its sources",
+        "Accounts, balances and transfers",
+        "Debts and repayments",
+        "Savings and goals",
+        "Money sent or received from abroad"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "prices",
+          "how": "What the person's income buys."
+        },
+        {
+          "primitive": "wages",
+          "how": "Pay for the work the person does, against comparable work."
+        },
+        {
+          "primitive": "rates",
+          "how": "Cost of borrowing and return on savings."
+        },
+        {
+          "primitive": "fx",
+          "how": "Remittances and obligations in a foreign currency."
+        },
+        {
+          "primitive": "policy",
+          "how": "Taxes, fees and rules that apply to income and accounts."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Fees and reliability of payment rails."
+        },
+        {
+          "primitive": "peers",
+          "how": "Comparison with similar households or earners, under the peer rules."
+        },
+        {
+          "primitive": "demand",
+          "how": "Demand for the kind of work the person's income rests on."
+        }
+      ],
+      "measures": [
+        "real_amount",
+        "real_wage_change_percent",
+        "runway_days",
+        "debt_service_ratio_percent",
+        "monthly_interest",
+        "real_return_percent",
+        "currency_exposure_percent"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Products and catalogue",
+      "depth": "full",
+      "description": "What the business sells and what it costs to have it to sell.",
+      "holds": [
+        "Products and categories",
+        "Catalogue, variants and unit costs",
+        "Prices set and their history",
+        "Stock on hand and its value"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "prices",
+          "how": "Input costs and selling prices in the product's categories."
+        },
+        {
+          "primitive": "supply",
+          "how": "Availability, lead time and price of what the business buys in."
+        },
+        {
+          "primitive": "fx",
+          "how": "Imported stock and inputs priced in a foreign currency."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Cost of moving stock."
+        },
+        {
+          "primitive": "demand",
+          "how": "Buying activity for the products."
+        },
+        {
+          "primitive": "policy",
+          "how": "Duties, levies and rules on the products."
+        }
+      ],
+      "measures": [
+        "margin_percent",
+        "margin_change_points",
+        "import_cost_local",
+        "replacement_cost_change_percent",
+        "stock_cover_days"
+      ]
+    },
+    {
+      "id": "services",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Services",
+      "depth": "full",
+      "description": "What the business does for customers and what it costs to do it.",
+      "holds": [
+        "Services offered and their rates",
+        "Time and materials per service",
+        "Staff and capacity assigned"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "wages",
+          "how": "What the labour that delivers the service costs and what competitors pay."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Travel and generator fuel to deliver the service."
+        },
+        {
+          "primitive": "demand",
+          "how": "Buying activity for the service."
+        },
+        {
+          "primitive": "prices",
+          "how": "Cost of materials and overheads."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Power and connectivity the service depends on."
+        },
+        {
+          "primitive": "policy",
+          "how": "Rules and levies on delivering the service."
+        }
+      ],
+      "measures": [
+        "margin_percent",
+        "margin_change_points",
+        "booking_utilisation_percent"
+      ]
+    },
+    {
+      "id": "orders",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Orders",
+      "depth": "full",
+      "description": "What customers have asked for and how it is filled.",
+      "holds": [
+        "Orders received and their size",
+        "Fulfilment status and delivery",
+        "Returns and cancellations"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "demand",
+          "how": "Order volume and size against the sector."
+        },
+        {
+          "primitive": "supply",
+          "how": "Whether orders can be filled from what is available."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Cost of delivery."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Reliability and cost of logistics routes."
+        },
+        {
+          "primitive": "prices",
+          "how": "What it costs to fill the orders."
+        },
+        {
+          "primitive": "fx",
+          "how": "Imported goods in orders."
+        }
+      ],
+      "measures": [
+        "margin_percent",
+        "margin_change_points",
+        "stock_cover_days",
+        "replacement_cost_change_percent"
+      ]
+    },
+    {
+      "id": "bookings",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Bookings",
+      "depth": "full",
+      "description": "What has been reserved and how much capacity is left.",
+      "holds": [
+        "Bookings and slots",
+        "Deposits and cancellations",
+        "Capacity by period"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "demand",
+          "how": "Booking activity against the season and the sector."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Cost of reaching customers or of customers reaching the business."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Power and connectivity at the point of service."
+        },
+        {
+          "primitive": "wages",
+          "how": "Cost of the staff that bookings need."
+        },
+        {
+          "primitive": "prices",
+          "how": "Cost of delivering each booking."
+        },
+        {
+          "primitive": "policy",
+          "how": "Rules and levies on the activity booked."
+        }
+      ],
+      "measures": [
+        "booking_utilisation_percent"
+      ]
+    },
+    {
+      "id": "website",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Website",
+      "depth": "light",
+      "description": "The business's online presence as a source of orders and a cost to run.",
+      "holds": [
+        "The business website and its pages",
+        "Traffic and conversions",
+        "Checkout and payments on the site"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "infrastructure",
+          "how": "Connectivity, hosting cost and payment rails behind the site."
+        },
+        {
+          "primitive": "demand",
+          "how": "Visits and conversions against the sector."
+        },
+        {
+          "primitive": "policy",
+          "how": "Rules on selling and collecting data online."
+        }
+      ],
+      "measures": []
+    },
+    {
+      "id": "customers",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Customers",
+      "depth": "full",
+      "description": "Who the business sells to and how they are doing.",
+      "holds": [
+        "Customers and their history",
+        "Balances owed",
+        "Repeat and concentration of revenue"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "demand",
+          "how": "Customers' buying activity against the sector."
+        },
+        {
+          "primitive": "wages",
+          "how": "What customers earn, where the customers are people."
+        },
+        {
+          "primitive": "prices",
+          "how": "What customers can afford as prices move."
+        },
+        {
+          "primitive": "rates",
+          "how": "Cost of credit to customers who buy on credit."
+        },
+        {
+          "primitive": "peers",
+          "how": "Comparison with similar businesses, under the peer rules."
+        }
+      ],
+      "measures": [
+        "receivable_days"
+      ]
+    },
+    {
+      "id": "support",
+      "economy": "business",
+      "group": "commerce",
+      "name": "Customer support",
+      "depth": "light",
+      "description": "How the business answers its customers.",
+      "holds": [
+        "Enquiries and tickets",
+        "Response times",
+        "Refunds and complaints"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "infrastructure",
+          "how": "Connectivity and power behind the support channels."
+        },
+        {
+          "primitive": "demand",
+          "how": "Enquiry volume against sales and the season."
+        },
+        {
+          "primitive": "wages",
+          "how": "Cost of the staff who answer."
+        }
+      ],
+      "measures": []
+    },
+    {
+      "id": "team",
+      "economy": "business",
+      "group": "organisation",
+      "name": "Team",
+      "depth": "full",
+      "description": "The people who work in the business and what they cost.",
+      "holds": [
+        "Staff, roles and pay",
+        "Attendance and leave",
+        "Payroll and statutory deductions"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "wages",
+          "how": "Pay against the market for the same work."
+        },
+        {
+          "primitive": "prices",
+          "how": "Cost of living that staff face."
+        },
+        {
+          "primitive": "policy",
+          "how": "Minimum wage, pension and statutory rules."
+        },
+        {
+          "primitive": "fuel",
+          "how": "Transport costs that staff and allowances depend on."
+        },
+        {
+          "primitive": "peers",
+          "how": "Comparison of payroll with similar businesses, under the peer rules."
+        }
+      ],
+      "measures": [
+        "payroll_share_percent",
+        "real_wage_change_percent"
+      ]
+    },
+    {
+      "id": "online_identity",
+      "economy": "business",
+      "group": "organisation",
+      "name": "Domain and email",
+      "depth": "light",
+      "description": "The business's professional identity online and what it costs to keep.",
+      "holds": [
+        "Domains and mailboxes",
+        "Renewals and their currency",
+        "Subscriptions the business runs on"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "fx",
+          "how": "Subscriptions and renewals priced in a foreign currency."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Connectivity behind the services."
+        },
+        {
+          "primitive": "policy",
+          "how": "Taxes on digital services."
+        }
+      ],
+      "measures": [
+        "import_cost_local"
+      ]
+    },
+    {
+      "id": "reports",
+      "economy": "business",
+      "group": "organisation",
+      "name": "Reports",
+      "depth": "light",
+      "description": "How the business reads its own numbers.",
+      "holds": [
+        "Reports and the periods they cover",
+        "Comparisons over time",
+        "Targets set"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "prices",
+          "how": "Real figures beside nominal ones."
+        },
+        {
+          "primitive": "demand",
+          "how": "Sector context beside the business's own trend."
+        },
+        {
+          "primitive": "peers",
+          "how": "Comparison with similar businesses, under the peer rules."
+        }
+      ],
+      "measures": [
+        "real_amount"
+      ]
+    },
+    {
+      "id": "growth",
+      "economy": "business",
+      "group": "organisation",
+      "name": "Growth and visibility",
+      "depth": "full",
+      "description": "How the business gets known and what that costs.",
+      "holds": [
+        "Campaigns and spend",
+        "Reach, listings and conversions",
+        "Channels used"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "demand",
+          "how": "Buying activity that campaigns are meant to reach."
+        },
+        {
+          "primitive": "fx",
+          "how": "Advertising and tools priced in a foreign currency."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Cost and reliability of the channels."
+        },
+        {
+          "primitive": "prices",
+          "how": "Cost of media and materials."
+        },
+        {
+          "primitive": "peers",
+          "how": "Comparison with similar businesses, under the peer rules."
+        }
+      ],
+      "measures": [
+        "import_cost_local"
+      ]
+    },
+    {
+      "id": "banking",
+      "economy": "business",
+      "group": "money",
+      "name": "Business banking",
+      "depth": "full",
+      "description": "Where the business's money sits and what it costs to hold or borrow.",
+      "holds": [
+        "Accounts and balances",
+        "Credit lines and loans",
+        "Fees and charges"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "rates",
+          "how": "Cost of borrowing and return on balances."
+        },
+        {
+          "primitive": "fx",
+          "how": "Balances and obligations in a foreign currency."
+        },
+        {
+          "primitive": "infrastructure",
+          "how": "Fees and reliability of payment rails."
+        },
+        {
+          "primitive": "policy",
+          "how": "Rules on accounts, reserves and charges."
+        },
+        {
+          "primitive": "prices",
+          "how": "What the business's cash buys."
+        }
+      ],
+      "measures": [
+        "runway_days",
+        "monthly_interest",
+        "debt_service_ratio_percent",
+        "currency_exposure_percent"
+      ]
+    },
+    {
+      "id": "records",
+      "economy": "business",
+      "group": "money",
+      "name": "Finance and records",
+      "depth": "full",
+      "description": "The business's books.",
+      "holds": [
+        "Ledger of income and expenses",
+        "Assets and liabilities",
+        "Periods and closing balances"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "prices",
+          "how": "Real figures beside nominal ones."
+        },
+        {
+          "primitive": "fx",
+          "how": "Items booked in a foreign currency."
+        },
+        {
+          "primitive": "rates",
+          "how": "Interest costs and income."
+        },
+        {
+          "primitive": "policy",
+          "how": "Accounting, reporting and levy rules."
+        },
+        {
+          "primitive": "wages",
+          "how": "Payroll against the market."
+        }
+      ],
+      "measures": [
+        "real_amount",
+        "margin_percent",
+        "margin_change_points",
+        "runway_days",
+        "payroll_share_percent"
+      ]
+    },
+    {
+      "id": "collections",
+      "economy": "business",
+      "group": "money",
+      "name": "Payments and collections",
+      "depth": "full",
+      "description": "How the business gets paid.",
+      "holds": [
+        "Payments received and by what method",
+        "Failed and delayed payments",
+        "Settlement times"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "infrastructure",
+          "how": "Fees and success rates of the payment rails."
+        },
+        {
+          "primitive": "fx",
+          "how": "Payments in a foreign currency."
+        },
+        {
+          "primitive": "demand",
+          "how": "Payment behaviour against the season and the sector."
+        },
+        {
+          "primitive": "policy",
+          "how": "Rules and charges on collecting payments."
+        }
+      ],
+      "measures": [
+        "receivable_days"
+      ]
+    },
+    {
+      "id": "invoicing",
+      "economy": "business",
+      "group": "money",
+      "name": "Invoices",
+      "depth": "full",
+      "description": "What the business has billed and is waiting to be paid.",
+      "holds": [
+        "Invoices raised and their terms",
+        "Ageing of what is owed",
+        "Currency of each invoice"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "fx",
+          "how": "Invoices raised or owed in a foreign currency."
+        },
+        {
+          "primitive": "prices",
+          "how": "Whether prices on open invoices still cover costs."
+        },
+        {
+          "primitive": "rates",
+          "how": "Cost of waiting to be paid."
+        },
+        {
+          "primitive": "demand",
+          "how": "Customers' ability to pay on time."
+        },
+        {
+          "primitive": "policy",
+          "how": "Taxes charged on invoices."
+        }
+      ],
+      "measures": [
+        "receivable_days",
+        "real_amount",
+        "currency_exposure_percent"
+      ]
+    },
+    {
+      "id": "tax",
+      "economy": "business",
+      "group": "money",
+      "name": "Tax",
+      "depth": "full",
+      "description": "What the business owes the state and when.",
+      "holds": [
+        "Obligations and due dates",
+        "Filings and payments",
+        "Withholding and deductions"
+      ],
+      "exposed_to": [
+        {
+          "primitive": "policy",
+          "how": "Rates, bases, reliefs and due dates."
+        },
+        {
+          "primitive": "prices",
+          "how": "How price changes move the tax base."
+        },
+        {
+          "primitive": "wages",
+          "how": "Payroll taxes that follow pay."
+        },
+        {
+          "primitive": "fx",
+          "how": "Foreign-currency items in the tax base."
+        },
+        {
+          "primitive": "rates",
+          "how": "Interest and penalty rates on late tax."
+        }
+      ],
+      "measures": [
+        "effective_tax_rate_percent"
+      ]
+    }
+  ]
+}

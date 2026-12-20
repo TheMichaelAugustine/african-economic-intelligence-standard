@@ -1,0 +1,56 @@
+{
+  "id": "e011-real-wage-change-wrong-sign",
+  "rules": [
+    "E011"
+  ],
+  "description": "Pay rose 15% while prices rose 20%, so real pay fell. The record states +15.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e011-real-wage-change-wrong-sign",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "personal",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "prices",
+        "as_of": "2026-11-30",
+        "stale_after": "2027-01-19",
+        "value": 2.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "measures": [
+      {
+        "measure": "real_wage_change_percent",
+        "inputs": {
+          "pay_then": 200000,
+          "pay_now": 230000,
+          "index_then": 100,
+          "index_now": 120
+        },
+        "value": 15
+      }
+    ]
+  },
+  "expect": {
+    "errors": [
+      "E011"
+    ],
+    "warnings": []
+  }
+}

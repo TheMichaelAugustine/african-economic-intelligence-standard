@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Intelligence record (v0.2 draft)",
+  "title": "Intelligence record (v0.5 draft)",
   "type": "object",
   "required": [
     "record_id",
@@ -111,6 +111,299 @@
               ]
             },
             "description": "FX and Markets have no default variant, so a reading of either names its variant."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "prices"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "food"
+                  ]
+                }
+              }
+            },
+            "description": "prices variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "fx"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "official",
+                    "parallel"
+                  ]
+                }
+              }
+            },
+            "description": "fx variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "rates"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "policy",
+                    "lending",
+                    "deposit"
+                  ]
+                }
+              }
+            },
+            "description": "rates variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "rent"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "housing",
+                    "commercial"
+                  ]
+                }
+              }
+            },
+            "description": "rent variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "fuel"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "petrol",
+                    "diesel",
+                    "cooking_gas",
+                    "transport_fare"
+                  ]
+                }
+              }
+            },
+            "description": "fuel variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "supply"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "availability",
+                    "lead_time",
+                    "input_price"
+                  ]
+                }
+              }
+            },
+            "description": "supply variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "wages"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "occupation",
+                    "sector",
+                    "minimum_wage"
+                  ]
+                }
+              }
+            },
+            "description": "wages variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "markets"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "trading",
+                    "fixed_income",
+                    "property"
+                  ]
+                }
+              }
+            },
+            "description": "markets variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "demand"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "sector",
+                    "seasonal"
+                  ]
+                }
+              }
+            },
+            "description": "demand variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "peers"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default"
+                  ]
+                }
+              }
+            },
+            "description": "peers variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "policy"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "tax",
+                    "subsidy",
+                    "fee",
+                    "regulation"
+                  ]
+                }
+              }
+            },
+            "description": "policy variants come from the register."
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "infrastructure"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "default",
+                    "power",
+                    "connectivity",
+                    "payment_rails",
+                    "logistics"
+                  ]
+                }
+              }
+            },
+            "description": "infrastructure variants come from the register."
           }
         ]
       }
@@ -128,6 +421,7 @@
             "own_usual",
             "outside_reading",
             "previous_period",
+            "peer_group",
             "none"
           ]
         },
@@ -225,6 +519,23 @@
               ]
             }
           }
+        },
+        "also_triggered": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "price_shock",
+              "rate_move",
+              "currency_move",
+              "demand_shift",
+              "supply_constraint",
+              "seasonality",
+              "policy_change",
+              "infrastructure_disruption"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Other stressors that triggered in the same window, each with its own record. Never the stressor the record is about."
         }
       }
     },
@@ -308,6 +619,710 @@
         }
       },
       "description": "Present only when the record draws on both economies. It is allowed only when the operator has authorised it."
+    },
+    "language": {
+      "enum": [
+        "en",
+        "fr",
+        "sw",
+        "pcm",
+        "yo",
+        "ha",
+        "ig",
+        "tw",
+        "gaa"
+      ],
+      "default": "en",
+      "description": "The language the text is written in. The text checks run only for a language with phrase lists."
+    },
+    "measures": {
+      "type": "array",
+      "description": "Recomputable measures the record states. Each carries its inputs, so the audit can work the value out again.",
+      "items": {
+        "type": "object",
+        "required": [
+          "measure",
+          "inputs",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "measure": {
+            "enum": [
+              "real_amount",
+              "real_wage_change_percent",
+              "margin_percent",
+              "margin_change_points",
+              "import_cost_local",
+              "replacement_cost_change_percent",
+              "currency_exposure_percent",
+              "runway_days",
+              "debt_service_ratio_percent",
+              "monthly_interest",
+              "real_return_percent",
+              "receivable_days",
+              "stock_cover_days",
+              "payroll_share_percent",
+              "effective_tax_rate_percent",
+              "booking_utilisation_percent"
+            ]
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "real_amount"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "nominal",
+                    "index_then",
+                    "index_now"
+                  ],
+                  "properties": {
+                    "nominal": {
+                      "type": "number"
+                    },
+                    "index_then": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "index_now": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "real_wage_change_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "pay_then",
+                    "pay_now",
+                    "index_then",
+                    "index_now"
+                  ],
+                  "properties": {
+                    "pay_then": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "pay_now": {
+                      "type": "number"
+                    },
+                    "index_then": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "index_now": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "margin_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "revenue",
+                    "cost"
+                  ],
+                  "properties": {
+                    "revenue": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "cost": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "margin_change_points"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "margin_then",
+                    "margin_now"
+                  ],
+                  "properties": {
+                    "margin_then": {
+                      "type": "number"
+                    },
+                    "margin_now": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "import_cost_local"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "foreign_amount",
+                    "rate"
+                  ],
+                  "properties": {
+                    "foreign_amount": {
+                      "type": "number"
+                    },
+                    "rate": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "replacement_cost_change_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "rate_then",
+                    "rate_now"
+                  ],
+                  "properties": {
+                    "rate_then": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "rate_now": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "currency_exposure_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "foreign_amount",
+                    "total_amount"
+                  ],
+                  "properties": {
+                    "foreign_amount": {
+                      "type": "number"
+                    },
+                    "total_amount": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "runway_days"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "cash",
+                    "monthly_outflow"
+                  ],
+                  "properties": {
+                    "cash": {
+                      "type": "number"
+                    },
+                    "monthly_outflow": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "debt_service_ratio_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "repayments",
+                    "income"
+                  ],
+                  "properties": {
+                    "repayments": {
+                      "type": "number"
+                    },
+                    "income": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "monthly_interest"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "balance",
+                    "annual_rate_percent"
+                  ],
+                  "properties": {
+                    "balance": {
+                      "type": "number"
+                    },
+                    "annual_rate_percent": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "real_return_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "nominal_return_percent",
+                    "inflation_percent"
+                  ],
+                  "properties": {
+                    "nominal_return_percent": {
+                      "type": "number"
+                    },
+                    "inflation_percent": {
+                      "type": "number",
+                      "exclusiveMinimum": -100
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "receivable_days"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "receivables",
+                    "revenue",
+                    "period_days"
+                  ],
+                  "properties": {
+                    "receivables": {
+                      "type": "number"
+                    },
+                    "revenue": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "period_days": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "stock_cover_days"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "stock_value",
+                    "cost_of_sales",
+                    "period_days"
+                  ],
+                  "properties": {
+                    "stock_value": {
+                      "type": "number"
+                    },
+                    "cost_of_sales": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "period_days": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "payroll_share_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "payroll",
+                    "revenue"
+                  ],
+                  "properties": {
+                    "payroll": {
+                      "type": "number"
+                    },
+                    "revenue": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "effective_tax_rate_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "tax_paid",
+                    "taxable_base"
+                  ],
+                  "properties": {
+                    "tax_paid": {
+                      "type": "number"
+                    },
+                    "taxable_base": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "measure": {
+                  "const": "booking_utilisation_percent"
+                }
+              },
+              "required": [
+                "measure"
+              ]
+            },
+            "then": {
+              "properties": {
+                "inputs": {
+                  "type": "object",
+                  "required": [
+                    "booked_slots",
+                    "available_slots"
+                  ],
+                  "properties": {
+                    "booked_slots": {
+                      "type": "number"
+                    },
+                    "available_slots": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "exposure": {
+      "type": "array",
+      "description": "How outside conditions touch this operator's own records: which area of the operator's economic life, which primitive, what share, and the basis for that share.",
+      "items": {
+        "type": "object",
+        "required": [
+          "area",
+          "primitive",
+          "share",
+          "basis"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "enum": [
+              "lifestyle",
+              "assets",
+              "investments",
+              "personal_finance",
+              "catalogue",
+              "services",
+              "orders",
+              "bookings",
+              "website",
+              "customers",
+              "support",
+              "team",
+              "online_identity",
+              "reports",
+              "growth",
+              "banking",
+              "records",
+              "collections",
+              "invoicing",
+              "tax"
+            ]
+          },
+          "primitive": {
+            "enum": [
+              "prices",
+              "fx",
+              "rates",
+              "rent",
+              "fuel",
+              "supply",
+              "wages",
+              "markets",
+              "demand",
+              "peers",
+              "policy",
+              "infrastructure"
+            ]
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "peer_group": {
+      "type": "object",
+      "required": [
+        "size",
+        "attributes",
+        "consent"
+      ],
+      "additionalProperties": false,
+      "description": "The group a peer comparison is made against. Its size, the attributes that define it and the consent of its members are checked against the peers primitive.",
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "consent": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "allOf": [
@@ -333,6 +1348,57 @@
         }
       },
       "description": "Record rule 1: a contextual or external reading names at least one primitive."
+    },
+    {
+      "if": {
+        "properties": {
+          "comparator": {
+            "properties": {
+              "type": {
+                "const": "peer_group"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "comparator"
+        ]
+      },
+      "then": {
+        "required": [
+          "peer_group"
+        ]
+      },
+      "description": "A peer comparison names the group it was made against."
+    },
+    {
+      "if": {
+        "required": [
+          "exposure"
+        ]
+      },
+      "then": {
+        "required": [
+          "economy"
+        ]
+      },
+      "description": "An exposure is read against the areas of one economy, so the record names it."
+    },
+    {
+      "if": {
+        "required": [
+          "measures"
+        ]
+      },
+      "then": {
+        "required": [
+          "economy"
+        ]
+      },
+      "description": "A measure is defined for an economy, so the record names it."
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "id": "pass-peer-group",
+  "rules": [
+    "E013",
+    "E014",
+    "E015"
+  ],
+  "description": "A group of 40 defined by three attributes, all consenting.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-pass-peer-group",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "peers",
+        "as_of": "2026-11-20",
+        "stale_after": "2027-02-18",
+        "value": 31.0,
+        "unit": "percent"
+      }
+    ],
+    "comparator": {
+      "type": "peer_group",
+      "description": "Businesses of your size in your state",
+      "period": "this quarter"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "peer_group": {
+      "size": 40,
+      "attributes": [
+        "sector",
+        "state",
+        "size band"
+      ],
+      "consent": true
+    }
+  },
+  "expect": {
+    "errors": [],
+    "warnings": []
+  }
+}

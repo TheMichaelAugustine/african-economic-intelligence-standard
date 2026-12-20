@@ -15,6 +15,7 @@ A reading is written in three parts, in this order.
 - Five sentences at most across the three parts.
 - Complete sentences, in plain words. No fragments.
 - Figures are shown with their unit and period.
+- Names for areas, cards and readings are plain and instantly understandable. They are never metaphors.
 
 ## The note
 
@@ -29,7 +30,7 @@ Drop the note when any value it depends on is missing. A reading without a note 
 ## What a reading refuses to do
 
 - Investment advice.
-- Predictions, in v0.1.
+- Predictions.
 - Comparison with another named operator.
 - Opinions on how the operator spends.
 - Medical, legal or tax advice.
@@ -41,4 +42,8 @@ Calm, plain and honest. A reading interprets behaviour and never character. An a
 
 ## Languages
 
-v0.1 is written in English. Testing the standard in other languages used by operators is planned. Contributions are welcome, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+English is the reference language. A record names its language, and the audit's text checks run in that language. French has phrase lists written for review. Swahili, Nigerian Pidgin, Yoruba, Hausa, Igbo, Twi and Ga are registered and planned. See [languages](14-languages.md).
+
+The same reading in French, as an example:
+
+> Vos ventes de novembre étaient supérieures de 8% à votre mois habituel. Sur la même période, les prix dans votre région ont augmenté de 2%. Vos ventes ont augmenté plus vite que les prix.

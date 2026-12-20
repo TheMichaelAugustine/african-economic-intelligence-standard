@@ -3,7 +3,8 @@
 import re
 from datetime import date
 
-from .register import load_primitives, load_record_schema, load_stressors
+from .measures import measure_input_errors
+from .register import load_areas, load_languages, load_primitives, load_record_schema, load_stressors
 
 # The allowed values are read from the record schema, so the schema is the one place
 # they are defined.
@@ -109,6 +110,62 @@ def structure_errors(record) -> list:
             errors.append("cross_economy must state authorised as true or false.")
     if record["kind"] in ("contextual", "external") and record["primitives"] == []:
         errors.append("A contextual or external reading must name at least one primitive.")
+    errors.extend(_v05_errors(record))
+    return errors
+
+
+def _v05_errors(record: dict) -> list:
+    """Checks on the fields added in 0.5: language, measures, exposure and peer groups."""
+    errors = []
+    if "language" in record and record["language"] not in load_languages():
+        errors.append(f"language must be one of {', '.join(load_languages())}.")
+    stressor = record.get("stressor")
+    if isinstance(stressor, dict) and "also_triggered" in stressor:
+        ids = {s["id"] for s in load_stressors()["stressors"]}
+        also = stressor["also_triggered"]
+        if not isinstance(also, list) or any(x not in ids for x in also) or len(set(map(str, also))) != len(also):
+            errors.append("stressor.also_triggered must be a list of distinct, known stressors.")
+    if "measures" in record:
+        if "economy" not in record:
+            errors.append("A record that states measures names its economy.")
+        if not isinstance(record["measures"], list):
+            errors.append("measures must be a list.")
+        else:
+            for item in record["measures"]:
+                if not isinstance(item, dict) or not _is_number(item.get("value")) or "measure" not in item:
+                    errors.append("Each measure needs a measure id, its inputs and a numeric value.")
+                    continue
+                errors.extend(measure_input_errors(item["measure"], item.get("inputs")))
+    if "exposure" in record:
+        if "economy" not in record:
+            errors.append("A record that states an exposure names its economy.")
+        if not isinstance(record["exposure"], list):
+            errors.append("exposure must be a list.")
+        else:
+            areas = load_areas()
+            primitives = {p["id"] for p in load_primitives()["primitives"]}
+            for item in record["exposure"]:
+                if not isinstance(item, dict):
+                    errors.append("Each exposure must be an object.")
+                    continue
+                if item.get("area") not in areas:
+                    errors.append(f"Unknown area '{item.get('area')}' in an exposure.")
+                if item.get("primitive") not in primitives:
+                    errors.append(f"Unknown primitive '{item.get('primitive')}' in an exposure.")
+                share = item.get("share")
+                if not _is_number(share) or not 0 <= share <= 1:
+                    errors.append("An exposure share must be a number from 0 to 1.")
+                if not isinstance(item.get("basis"), str) or not item["basis"].strip():
+                    errors.append("An exposure needs a basis: how its share was worked out.")
+    group = record.get("peer_group")
+    if "peer_group" in record:
+        if (not isinstance(group, dict) or not isinstance(group.get("size"), int) or isinstance(group.get("size"), bool)
+                or group["size"] < 1 or not isinstance(group.get("attributes"), list)
+                or not all(isinstance(a, str) and a.strip() for a in group["attributes"])
+                or not isinstance(group.get("consent"), bool)):
+            errors.append("peer_group needs a size of at least 1, a list of attributes and consent as true or false.")
+    if isinstance(record["comparator"], dict) and record["comparator"].get("type") == "peer_group" and "peer_group" not in record:
+        errors.append("A peer comparison must name its peer_group.")
     return errors
 
 

@@ -13,22 +13,29 @@ The schema is [`spec/country-profile.schema.json`](../spec/country-profile.schem
 | `country`, `name` | The ISO code and the country's name |
 | `currency` | The currency code and symbol |
 | `languages` | The languages specified in this release and the languages planned |
-| `primitives` | One entry for each primitive the profile specifies: its geography, publication cadence, source types and any variants |
-| `not_yet_specified` | The primitives this profile does not yet cover. Every primitive is either specified or listed here |
+| `primitives` | One entry for each of the twelve primitives: its geography, publication cadence, source types and the variants that apply |
+| `not_yet_specified` | The primitives this profile does not yet cover. In v0.5 every profile specifies all twelve, so it is empty |
 | `status` | `draft`, `reviewed` or `stable` |
+| `review` | Whether someone in the country, independent of the maintainer, has reviewed the profile: `pending`, `in_progress` or `complete` |
 
-A primitive's freshness limit comes from the [primitive register](02-primitives.md) and applies in every country. A profile can describe a variant, such as the official and parallel exchange rate, but it cannot loosen a limit. Changing a limit is a change to the standard.
+A primitive's freshness limit comes from the [primitive register](02-primitives.md) and applies in every country. A profile can say which variants apply, such as the official and parallel exchange rate, but it cannot loosen a limit. Changing a limit is a change to the standard.
 
-## Nigeria
+## The three profiles
 
-Nigeria (`NG`) is the first complete profile. It specifies Prices, FX and Rates, which are the three primitives live in the reference engine. The other nine are listed as not yet specified. See [`spec/countries/NG.json`](../spec/countries/NG.json).
+| Country | Code | Currency | Languages specified | Languages planned | In-country review |
+| --- | --- | --- | --- | --- | --- |
+| Nigeria | `NG` | NGN | English | Nigerian Pidgin, Yoruba, Hausa, Igbo | Pending |
+| Ghana | `GH` | GHS | English | Twi, Ga | Pending |
+| Kenya | `KE` | KES | English | Swahili | Pending |
+
+Nigeria is the reference country: the standard was first written against its sources. Ghana and Kenya were added in 0.5 to test that the standard is not tied to one country. They were written from the structure of the Nigeria profile and general knowledge of each country's institutions. Nobody in Ghana or Kenya has checked them, and they say so in their `review` field. A profile does not move to `reviewed` until a person who works in that country, and who does not work for the maintainer's company, has reviewed it.
 
 ## Adding a country
 
 1. Copy `NG.json` to a new file named with the country's code.
 2. Fill in the currency and the languages.
-3. For each primitive you can specify, state the geography, the cadence and the source types. List the rest in `not_yet_specified`.
-4. Run the tests. They check that the profile matches the schema and that no primitive is missing or listed twice.
-5. Open a pull request. A profile enters as `draft`, and a person who works in that country should review it before it moves to `reviewed`.
+3. For each of the twelve primitives, state the geography, the cadence, the source types and the variants that apply.
+4. Run the tests. They check that the profile matches the schema, that every primitive is specified once, and that every variant exists in the register.
+5. Open a pull request. A profile enters as `draft` with `in_country_review` of `pending`.
 
 A record names its country in the `country` field. The audit checker warns when a record names a country that has no profile.

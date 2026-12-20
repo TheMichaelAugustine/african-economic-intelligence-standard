@@ -151,12 +151,15 @@ class CountryTests(unittest.TestCase):
     def test_profile_limits_match_the_register(self):
         profile = load_country("NG")
         ids = {item["id"] for item in profile["primitives"]}
-        self.assertEqual(ids, {"prices", "fx", "rates"})
-        self.assertEqual(len(ids) + len(profile["not_yet_specified"]), 12)
+        self.assertEqual(len(ids), 12)
+        self.assertEqual(profile["not_yet_specified"], [])
 
     def test_inconsistent_profile_is_caught(self):
         profile = load_country("NG")
-        profile["not_yet_specified"].remove("rent")
+        profile["primitives"] = [p for p in profile["primitives"] if p["id"] != "rent"]
+        self.assertTrue(country_profile_errors(profile))
+        profile = load_country("NG")
+        profile["not_yet_specified"] = ["rent"]
         self.assertTrue(country_profile_errors(profile))
 
     def test_unknown_country(self):
@@ -453,3 +456,282 @@ class RobustnessTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --------------------------------------------------------------------------------------------
+# 0.5: the full register, the 20 areas, measures, exposure, peers and languages
+# --------------------------------------------------------------------------------------------
+from aeis.measures import FORMULAS, compute, measure_input_errors
+from aeis.register import (load_areas, load_languages, load_measures, peer_rules, stressor_window_days)
+
+SPEC = ROOT / "spec"
+PRIMITIVE_FIELDS = ("id", "name", "family", "status", "specified_in", "measures", "definition", "unit", "economies", "geography",
+                    "stale_after", "refresh", "movement_test", "typical_lag_days", "binding", "source_types", "known_limits",
+                    "rules", "evidence_status")
+
+
+class FullRegisterTests(unittest.TestCase):
+    def test_every_primitive_is_fully_specified(self):
+        data = load_primitives()
+        for p in data["primitives"]:
+            with self.subTest(primitive=p["id"]):
+                for field in PRIMITIVE_FIELDS:
+                    self.assertIn(field, p)
+                self.assertEqual(p["status"], "specified")
+                self.assertTrue(p["refresh"])
+                self.assertIn(p["family"], data["families"])
+                self.assertTrue(set(p["economies"]) <= {"personal", "business"})
+
+    def test_evidence_statuses_are_honest(self):
+        data = load_primitives()
+        for p in data["primitives"]:
+            self.assertIn(p["evidence_status"], data["evidence_statuses"])
+            self.assertIn(p["movement_test"]["evidence_status"], data["evidence_statuses"])
+            # No threshold has been tested against real readings yet. This test is changed
+            # only when a published test result exists for the value.
+            self.assertEqual(p["evidence_status"], "proposed", p["id"])
+        for s in load_stressors()["stressors"]:
+            for th in s["thresholds"]:
+                self.assertEqual(th["evidence_status"], "proposed", s["id"])
+
+    def test_variants_are_unique_and_described(self):
+        for p in load_primitives()["primitives"]:
+            names = [v["variant"] for v in p["stale_after"]]
+            self.assertEqual(len(names), len(set(names)), p["id"])
+            for v in p["stale_after"]:
+                self.assertTrue(v["definition"], (p["id"], v["variant"]))
+
+    def test_finance_is_a_minority_of_the_register(self):
+        families = [p["family"] for p in load_primitives()["primitives"]]
+        self.assertEqual(families.count("money"), 2)
+        self.assertEqual(len(families), 12)
+
+    def test_relationships_name_known_primitives(self):
+        ids = set(p["id"] for p in load_primitives()["primitives"])
+        for rel in load_primitives()["relationships"]:
+            self.assertTrue(set(rel["from"]) <= ids)
+
+    def test_peer_rules(self):
+        rules = peer_rules()
+        self.assertEqual(rules["minimum_group_size"], 20)
+        self.assertEqual(rules["maximum_attributes"], 3)
+        self.assertTrue(rules["consent_required"])
+
+    def test_back_compat_default_variants(self):
+        """A reading written to 0.2 with no variant still works wherever 0.2 allowed it."""
+        for pid in ("prices", "rates", "rent", "fuel", "supply", "wages", "demand", "peers", "policy", "infrastructure"):
+            stale_after_days(pid)  # raises KeyError if the default variant has been removed
+
+
+class AreaTests(unittest.TestCase):
+    def test_twenty_areas(self):
+        areas = load_areas()
+        self.assertEqual(len(areas), 20)
+        self.assertEqual(sum(a["economy"] == "personal" for a in areas.values()), 4)
+        self.assertEqual(sum(a["economy"] == "business" for a in areas.values()), 16)
+        self.assertEqual(sorted(a["id"] for a in areas.values() if a["depth"] == "light"),
+                         ["online_identity", "reports", "support", "website"])
+
+    def test_groups(self):
+        areas = load_areas()
+        count = {}
+        for a in areas.values():
+            count[a["group"]] = count.get(a["group"], 0) + 1
+        self.assertEqual(count, {"personal": 4, "commerce": 7, "organisation": 4, "money": 5})
+
+    def test_names_are_plain(self):
+        for a in load_areas().values():
+            self.assertNotIn("Juliana", json.dumps(a))
+
+    def test_exposures_name_real_primitives(self):
+        ids = {p["id"] for p in load_primitives()["primitives"]}
+        for a in load_areas().values():
+            self.assertTrue(a["exposed_to"], a["id"])
+            for b in a["exposed_to"]:
+                self.assertIn(b["primitive"], ids)
+                self.assertTrue(b["how"])
+
+    def test_areas_and_measures_agree(self):
+        areas, measures = load_areas(), load_measures()
+        for a in areas.values():
+            for m in a["measures"]:
+                self.assertIn(a["id"], measures[m]["areas"], (a["id"], m))
+                self.assertIn(a["economy"], measures[m]["economies"], (a["id"], m))
+        for m in measures.values():
+            for area in m["areas"]:
+                self.assertIn(m["id"], areas[area]["measures"], (m["id"], area))
+
+    def test_every_area_is_reached_by_a_stressor(self):
+        reached = set()
+        for s in load_stressors()["stressors"]:
+            for econ, ids in s["touches"].items():
+                reached.update(ids)
+        self.assertEqual(reached, set(load_areas()))
+
+    def test_stressor_touches_follow_exposure(self):
+        areas = load_areas()
+        for s in load_stressors()["stressors"]:
+            for econ, ids in s["touches"].items():
+                for area in ids:
+                    with self.subTest(stressor=s["id"], area=area):
+                        self.assertEqual(areas[area]["economy"], econ)
+                        bound = {b["primitive"] for b in areas[area]["exposed_to"]}
+                        self.assertTrue(bound & set(s["signalled_by"]))
+
+    def test_no_area_is_finance_only(self):
+        """Money primitives (fx and rates) are never all of an area's exposure, except where the area is about money."""
+        money_areas = {"banking", "invoicing", "investments", "personal_finance", "records"}
+        for a in load_areas().values():
+            if a["id"] in money_areas:
+                continue
+            bound = {b["primitive"] for b in a["exposed_to"]}
+            self.assertTrue(bound - {"fx", "rates"}, a["id"])
+
+
+class MeasureTests(unittest.TestCase):
+    def test_every_measure_has_a_formula_and_the_same_inputs(self):
+        measures = load_measures()
+        self.assertEqual(set(FORMULAS), set(measures))
+        for mid, spec in measures.items():
+            inputs = {name: 2.0 for name in spec["inputs"]}
+            self.assertEqual(measure_input_errors(mid, inputs), [], mid)
+            compute(mid, inputs)  # the formula reads exactly the register's inputs
+
+    def test_known_values(self):
+        cases = {
+            "real_amount": (dict(nominal=100000, index_then=100, index_now=125), 80000),
+            "margin_percent": (dict(revenue=500000, cost=380000), 24),
+            "runway_days": (dict(cash=900000, monthly_outflow=300000), 90),
+            "monthly_interest": (dict(balance=1200000, annual_rate_percent=24), 24000),
+            "receivable_days": (dict(receivables=450000, revenue=900000, period_days=30), 15),
+        }
+        for mid, (inputs, value) in cases.items():
+            self.assertAlmostEqual(compute(mid, inputs), value, places=6, msg=mid)
+
+    def test_real_amount_agrees_with_real_value(self):
+        self.assertAlmostEqual(compute("real_amount", dict(nominal=48200, index_then=100, index_now=103)),
+                               real_value(48200, 100, 103))
+
+    def test_divisors_must_be_above_their_bound(self):
+        with self.assertRaises(ValueError):
+            compute("margin_percent", dict(revenue=0, cost=1))
+        with self.assertRaises(ValueError):
+            compute("real_return_percent", dict(nominal_return_percent=5, inflation_percent=-100))
+
+    def test_wrong_inputs_are_reported(self):
+        self.assertTrue(measure_input_errors("margin_percent", {"revenue": 1}))
+        self.assertTrue(measure_input_errors("margin_percent", dict(revenue=1, cost=1, extra=2)))
+        self.assertTrue(measure_input_errors("not_a_measure", {}))
+
+    def test_cli_measure_and_areas(self):
+        self.assertEqual(main(["measure", "margin_percent", "--input", "revenue=100", "--input", "cost=80"]), 0)
+        self.assertEqual(main(["measure", "margin_percent", "--input", "revenue=0", "--input", "cost=80"]), 2)
+        self.assertEqual(main(["areas"]), 0)
+        self.assertEqual(main(["areas", "--measures"]), 0)
+
+
+class StressorRegisterTests(unittest.TestCase):
+    def test_thresholds_cover_the_signals(self):
+        for s in load_stressors()["stressors"]:
+            self.assertEqual([t["primitive"] for t in s["thresholds"]], s["signalled_by"], s["id"])
+
+    def test_default_windows(self):
+        self.assertEqual(stressor_window_days("price_shock"), 30)
+        self.assertEqual(stressor_window_days("demand_shift"), 60)
+        self.assertEqual(stressor_window_days("seasonality"), 90)
+
+    def test_compound_rule_is_stated(self):
+        self.assertIn("never added together", load_stressors()["compound_rule"]["statement"])
+
+    def test_paths_still_run_to_the_record_schema(self):
+        enum = load_record_schema()["properties"]["stressor"]["properties"]["id"]["enum"]
+        self.assertEqual(enum, [s["id"] for s in load_stressors()["stressors"]])
+
+
+class CountryV05Tests(unittest.TestCase):
+    def test_three_countries(self):
+        self.assertEqual(country_codes(), ["GH", "KE", "NG"])
+
+    def test_each_profile_specifies_every_primitive(self):
+        register = {p["id"]: p for p in load_primitives()["primitives"]}
+        for code in country_codes():
+            profile = load_country(code)
+            with self.subTest(country=code):
+                self.assertEqual(country_profile_errors(profile), [])
+                self.assertEqual(profile["not_yet_specified"], [])
+                self.assertEqual({p["id"] for p in profile["primitives"]}, set(register))
+                for item in profile["primitives"]:
+                    allowed = {v["variant"] for v in register[item["id"]]["stale_after"]}
+                    self.assertTrue(set(item.get("variants", [])) <= allowed, (code, item["id"]))
+                self.assertIn("review", profile)
+
+    def test_unreviewed_profiles_say_so(self):
+        for code in ("GH", "KE"):
+            self.assertEqual(load_country(code)["review"]["in_country_review"], "pending")
+
+    def test_profiles_name_no_provider(self):
+        for code in country_codes():
+            text = json.dumps(load_country(code))
+            for name in ("Juliana", "Anchor", "Mono", "AbokiFX", "Frankfurter"):
+                self.assertNotIn(name, text)
+
+
+class LanguageTests(unittest.TestCase):
+    def test_register(self):
+        langs = load_languages()
+        self.assertEqual(langs["en"]["status"], "specified")
+        self.assertEqual(langs["fr"]["status"], "draft")
+        self.assertIn(langs["sw"]["status"], ("planned",))
+
+    def test_phrase_lists_match_the_register(self):
+        rules = load_rules()
+        for lang, info in load_languages().items():
+            have = all(lang in rules[code]["patterns"] for code in ("E003", "W001", "W004"))
+            self.assertEqual(have, info["phrase_lists"], lang)
+
+    def test_no_language_beyond_english_is_marked_specified(self):
+        for lang, info in load_languages().items():
+            if lang != "en":
+                self.assertNotEqual(info["status"], "specified", lang)
+
+    def test_schema_language_enum_matches_register(self):
+        enum = load_record_schema()["properties"]["language"]["enum"]
+        self.assertEqual(enum, list(load_languages()))
+
+
+class SpecVersionTests(unittest.TestCase):
+    def test_every_spec_file_is_at_the_same_version(self):
+        from aeis import __version__
+        for name in ("primitives", "stressors", "measures", "economy-areas", "languages", "rules"):
+            data = json.loads((SPEC / f"{name}.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["version"], "0.5.0", name)
+        self.assertEqual(__version__, "0.5.0")
+        for code in country_codes():
+            self.assertEqual(load_country(code)["version"], "0.5.0", code)
+
+    def test_no_em_dashes_in_the_specification(self):
+        for path in list(SPEC.rglob("*.json")) + list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]:
+            self.assertNotIn("\u2014", path.read_text(encoding="utf-8"), str(path))
+
+    def test_the_word_live_is_not_used_as_a_status(self):
+        for path in (ROOT / "docs").glob("*.md"):
+            text = path.read_text(encoding="utf-8").lower()
+            self.assertNotIn("is live", text, str(path))
+            self.assertNotIn("went live", text, str(path))
+
+
+class ExampleTests(unittest.TestCase):
+    def test_every_good_example_passes_the_audit_and_the_schema(self):
+        try:
+            import jsonschema
+        except ImportError:
+            jsonschema = None
+        schema = load_record_schema()
+        paths = sorted((ROOT / "examples").glob("*_ok.json"))
+        self.assertGreaterEqual(len(paths), 9)
+        for path in paths:
+            with self.subTest(example=path.name):
+                record = example(path.name)
+                self.assertEqual([f.code for f in audit(record, TODAY) if f.level == "error"], [])
+                if jsonschema:
+                    jsonschema.validate(record, schema, format_checker=jsonschema.FormatChecker())

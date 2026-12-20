@@ -1,0 +1,53 @@
+{
+  "id": "e001-exposure-unknown-area",
+  "rules": [
+    "E001"
+  ],
+  "description": "An area that is not one of the 20.",
+  "today": "2026-12-10",
+  "record": {
+    "record_id": "vector-e001-exposure-unknown-area",
+    "standard_version": "0.5",
+    "illustrative": true,
+    "country": "NG",
+    "economy": "business",
+    "kind": "contextual",
+    "primary": "Your sales in November were 8% above your usual month.",
+    "context": "Over the same period prices in your state rose 2%.",
+    "note": "Your sales rose faster than prices.",
+    "primitives": [
+      {
+        "primitive": "fx",
+        "as_of": "2026-12-09",
+        "stale_after": "2027-01-09",
+        "value": 1.0,
+        "unit": "percent",
+        "variant": "official"
+      }
+    ],
+    "comparator": {
+      "type": "own_usual",
+      "description": "Your average monthly sales over the previous six months",
+      "period": "6 months"
+    },
+    "as_of": "2026-12-05",
+    "confidence": "medium",
+    "stressor": null,
+    "figures": null,
+    "status": "current",
+    "exposure": [
+      {
+        "area": "garden",
+        "primitive": "fx",
+        "share": 0.4,
+        "basis": "Imported stock"
+      }
+    ]
+  },
+  "expect": {
+    "errors": [
+      "E001"
+    ],
+    "warnings": []
+  }
+}

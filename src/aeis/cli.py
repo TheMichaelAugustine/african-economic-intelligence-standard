@@ -1,4 +1,4 @@
-"""Command line: aeis audit PATH... | aeis real-value ..."""
+"""Command line: aeis audit | conformance | real-value | measure | areas."""
 
 import argparse
 import json
@@ -8,6 +8,8 @@ from pathlib import Path
 
 from .audit import audit, has_errors
 from .conformance import level_for
+from .measures import compute
+from .register import load_areas, load_measures
 from .stressors import real_value
 
 
@@ -65,6 +67,38 @@ def cmd_real_value(args) -> int:
     return 0
 
 
+def cmd_measure(args) -> int:
+    """Work out a measure from its inputs, given as name=value."""
+    inputs = {}
+    for pair in args.input:
+        name, _, value = pair.partition("=")
+        try:
+            inputs[name] = float(value)
+        except ValueError:
+            print(f"Input {pair!r} must be written name=number.", file=sys.stderr)
+            return 2
+    try:
+        value = compute(args.measure, inputs)
+    except ValueError as err:
+        print(str(err), file=sys.stderr)
+        return 2
+    print(round(value, 2))
+    return 0
+
+
+def cmd_areas(args) -> int:
+    """List the areas of economic life, or the measures of the register."""
+    if args.measures:
+        for m in load_measures().values():
+            print(f"{m['id']}: {m['name']} ({', '.join(m['inputs'])})")
+        return 0
+    for a in load_areas().values():
+        if args.economy and a["economy"] != args.economy:
+            continue
+        print(f"{a['economy']:9} {a['group']:13} {a['id']:17} {a['depth']:5} {a['name']}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="aeis", description="African Economic Intelligence Standard tools")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -84,6 +118,14 @@ def main(argv=None) -> int:
     r.add_argument("--index-then", type=float, required=True)
     r.add_argument("--index-now", type=float, required=True)
     r.set_defaults(func=cmd_real_value)
+    m = sub.add_parser("measure", help="work out a recomputable measure from its inputs")
+    m.add_argument("measure", help="a measure id from spec/measures.json")
+    m.add_argument("--input", action="append", default=[], metavar="NAME=VALUE", help="an input, repeated for each one")
+    m.set_defaults(func=cmd_measure)
+    ar = sub.add_parser("areas", help="list the 20 areas of economic life, or the measures")
+    ar.add_argument("--economy", choices=["personal", "business"])
+    ar.add_argument("--measures", action="store_true", help="list the measures instead")
+    ar.set_defaults(func=cmd_areas)
     args = parser.parse_args(argv)
     return args.func(args)
 
